@@ -18,7 +18,7 @@ export type AppState = {
 
 function init(): AppState {
   const { progress, corrupted } = loadProgress();
-  const state = progress ?? emptyProgress(contentVersion, Date.now());
+  const state = progress ?? emptyProgress(contentVersion);
   return { progress: state, corrupted, dispatch: () => {} };
 }
 

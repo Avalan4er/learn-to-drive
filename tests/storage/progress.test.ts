@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, test } from "vitest";
-import { localDate } from "../../src/domain/time";
 import type { Progress } from "../../src/domain/types";
 import { exportJson, parseImport } from "../../src/storage/export";
 import {
@@ -130,12 +129,12 @@ describe("export and import", () => {
     ).toEqual({ error: "bad-shape" });
   });
 
-  test("a fresh install starts with an empty progress and today's date", () => {
-    const fresh = emptyProgress("2026.11", NOW);
+  test("a fresh install starts empty and with no streak", () => {
+    const fresh = emptyProgress("2026.11");
     expect(fresh.items).toEqual({});
     expect(fresh.xp).toBe(0);
     expect(fresh.streak.current).toBe(0);
-    expect(fresh.streak.lastStudyDate).toBe(localDate(NOW));
+    expect(fresh.streak.lastStudyDate).toBe("");
     saveProgress(fresh);
     expect(loadProgress().progress).toEqual(fresh);
   });

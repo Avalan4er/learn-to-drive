@@ -35,7 +35,7 @@ const items = [lesson1, lesson2, lesson3].flatMap((lesson) =>
 );
 
 function progressWith(seeded: Record<string, Partial<ItemProgress>>): Progress {
-  const base = emptyProgress("v", NOW);
+  const base = emptyProgress("v");
   for (const [itemId, patch] of Object.entries(seeded)) {
     base.items[itemId] = {
       itemId,
@@ -51,12 +51,7 @@ function progressWith(seeded: Record<string, Partial<ItemProgress>>): Progress {
 
 describe("buildSession", () => {
   test("a first run gets the first lesson, capped at six items", () => {
-    const questions = buildSession(
-      emptyProgress("v", NOW),
-      lessons,
-      items,
-      NOW,
-    );
+    const questions = buildSession(emptyProgress("v"), lessons, items, NOW);
     expect(questions.map((q) => q.itemId)).toEqual(lesson1.itemIds);
     expect(questions.every((q) => q.formId.endsWith(".meaning"))).toBe(true);
   });
@@ -89,7 +84,7 @@ describe("buildSession", () => {
 
   test("items are capped per session", () => {
     const questions = buildSession(
-      emptyProgress("v", NOW),
+      emptyProgress("v"),
       [lesson1, lesson2],
       items,
       NOW,

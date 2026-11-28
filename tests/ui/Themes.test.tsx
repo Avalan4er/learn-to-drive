@@ -9,7 +9,7 @@ const NOW = 1_700_000_000_000;
 const DAY = 86_400_000;
 
 function progressWithLearned(itemIds: string[]) {
-  const progress = emptyProgress("2026.11-seed1", NOW);
+  const progress = emptyProgress("2026.11-seed1");
   for (const itemId of itemIds) {
     const item: ItemProgress = {
       itemId,
@@ -33,6 +33,6 @@ test("counts learned items per theme", () => {
 });
 
 test("an untouched theme shows 0/6", () => {
-  render(<Themes progress={emptyProgress("2026.11-seed1", NOW)} />);
+  render(<Themes progress={emptyProgress("2026.11-seed1")} />);
   expect(screen.getByText(strings.themes.count(0, 6))).toBeInTheDocument();
 });

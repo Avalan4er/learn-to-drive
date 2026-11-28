@@ -1,5 +1,4 @@
-import { localDate } from "../domain/time";
-import type { ItemProgress, Progress, Timestamp } from "../domain/types";
+import type { ItemProgress, Progress } from "../domain/types";
 
 export const PROGRESS_KEY = "ltd.v1.progress";
 export const SCHEMA_VERSION = 1;
@@ -97,15 +96,12 @@ export function corruptKeys(storage: Storage = localStorage): string[] {
 }
 
 /** Empty state for a fresh install or a reset. */
-export function emptyProgress(
-  contentVersion: string,
-  now: Timestamp,
-): Progress {
+export function emptyProgress(contentVersion: string): Progress {
   return {
     schemaVersion: SCHEMA_VERSION,
     contentVersion,
     items: {},
-    streak: { current: 0, lastStudyDate: localDate(now) },
+    streak: { current: 0, lastStudyDate: "" },
     xp: 0,
     sessionsCompleted: 0,
   };

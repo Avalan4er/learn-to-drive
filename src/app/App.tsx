@@ -2,6 +2,7 @@ import { useState } from "react";
 import { contentVersion, items, lessons } from "../content/index";
 import { buildSession, type Question } from "../domain/session";
 import { grade, newItem } from "../domain/srs";
+import { bumpStreak } from "../domain/streak";
 import { type Progress, XP_PER_CORRECT, XP_PER_SESSION } from "../domain/types";
 import { exportJson, parseImport } from "../storage/export";
 import { emptyProgress } from "../storage/progress";
@@ -76,6 +77,7 @@ function Shell() {
   function finish(stats: SessionStats) {
     dispatch({
       ...progress,
+      streak: bumpStreak(progress.streak, Date.now()),
       xp: progress.xp + stats.correct * XP_PER_CORRECT + XP_PER_SESSION,
       sessionsCompleted: progress.sessionsCompleted + 1,
     });
@@ -129,7 +131,7 @@ function Shell() {
           contentVersion={contentVersion}
           onExport={() => downloadProgress(progress)}
           onImport={importProgress}
-          onReset={() => dispatch(emptyProgress(contentVersion, Date.now()))}
+          onReset={() => dispatch(emptyProgress(contentVersion))}
         />
       )}
       <nav aria-label={strings.navLabel}>

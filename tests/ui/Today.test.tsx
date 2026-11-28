@@ -10,7 +10,7 @@ const NOW = 1_700_000_000_000;
 const DAY = 86_400_000;
 
 function withItems(seeded: Record<string, Partial<ItemProgress>>): Progress {
-  const base = emptyProgress("2026.11-seed1", NOW);
+  const base = emptyProgress("2026.11-seed1");
   for (const [itemId, patch] of Object.entries(seeded)) {
     base.items[itemId] = {
       itemId,
@@ -27,7 +27,7 @@ function withItems(seeded: Record<string, Partial<ItemProgress>>): Progress {
 test("first run offers the first lesson", () => {
   render(
     <Today
-      progress={emptyProgress("2026.11-seed1", NOW)}
+      progress={emptyProgress("2026.11-seed1")}
       now={NOW}
       onStart={vi.fn()}
     />,
@@ -75,7 +75,7 @@ test("the CTA starts a session", () => {
   const onStart = vi.fn();
   render(
     <Today
-      progress={emptyProgress("2026.11-seed1", NOW)}
+      progress={emptyProgress("2026.11-seed1")}
       now={NOW}
       onStart={onStart}
     />,

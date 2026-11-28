@@ -419,14 +419,14 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Wire learned/mastery calculations to the UI; Themes list with progress bars.
 
 **Acceptance:**
-- [ ] Item learned only at 2 forms / 2 days; theme mastery correct.
-- [ ] Read-only; Russian.
+- [x] Item learned only at 2 forms / 2 days; theme mastery correct.
+- [x] Read-only; Russian.
 
 **Verify:** RTL test; manual check.
 
 **Dependencies:** 11, 14, 22.
 
-**Files:** `src/ui/screens/Themes.tsx`, `src/ui/screens/Themes.test.tsx`, `src/ui/components/ThemeRow.tsx`, `src/app/selectors.ts`.
+**Files:** `src/ui/screens/Themes.tsx`, `tests/ui/Themes.test.tsx`, `src/app/selectors.ts`.
 
 **Scope:** M.
 
@@ -435,14 +435,14 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Settings screen: export JSON, import with validation, reset double-confirm, about/sources; corrupt-data notice.
 
 **Acceptance:**
-- [ ] Export/import round-trip; invalid import rejected.
-- [ ] Reset requires confirmation; corrupt data backed up; tests.
+- [x] Export/import round-trip; invalid import rejected.
+- [x] Reset requires confirmation; corrupt data backed up; tests.
 
 **Verify:** RTL test; manual check.
 
 **Dependencies:** 13, 14.
 
-**Files:** `src/ui/screens/Settings.tsx`, `src/ui/screens/Settings.test.tsx`, `src/storage/export.ts`, `src/app/state.tsx`.
+**Files:** `src/ui/screens/Settings.tsx`, `tests/ui/Settings.test.tsx`, `src/storage/export.ts`, `src/app/state.tsx`.
 
 **Scope:** M.
 
@@ -451,7 +451,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Gherkin: wrong-answer retry, day rollover via clock, export → reset → import.
 
 **Acceptance:**
-- [ ] Scenarios pass on mobile; no sleeps; stable selectors.
+- [x] Scenarios pass on mobile; no sleeps; stable selectors.
 
 **Verify:** `npm run e2e`.
 
@@ -463,9 +463,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C5
 
-- [ ] Daily loop works end-to-end.
-- [ ] Wrong-answer retry and day rollover pass.
-- [ ] Export/import round-trip passes.
+- [x] Daily loop works end-to-end.
+- [x] Wrong-answer retry and day rollover pass.
+- [x] Export/import round-trip passes.
 
 ## Phase 6: Content pipeline
 
