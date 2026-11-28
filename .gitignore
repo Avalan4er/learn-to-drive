@@ -5,6 +5,7 @@ playwright-report/
 test-results/
 .features-gen/
 .opencode/vendor/
+.venv-tools/
 .env
 .DS_Store
 
