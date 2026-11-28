@@ -74,9 +74,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Write `docs/research/anki.md`: how Anki works, SRS mechanics, user stories, what to borrow/avoid.
 
 **Acceptance:**
-- [ ] Covers the four sections with sources.
-- [ ] Recommends concrete SRS choices for this app.
-- [ ] Does not contradict the spec.
+- [x] Covers the four sections with sources.
+- [x] Recommends concrete SRS choices for this app.
+- [x] Does not contradict the spec.
 
 **Verify:** doc review.
 
@@ -91,9 +91,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** `docs/research/duolingo.md`: lesson structure, gamification, user stories, what to borrow/avoid.
 
 **Acceptance:**
-- [ ] Covers the four sections with sources.
-- [ ] Recommends lesson shape and gamification choices.
-- [ ] Does not contradict the spec.
+- [x] Covers the four sections with sources.
+- [x] Recommends lesson shape and gamification choices.
+- [x] Does not contradict the spec.
 
 **Verify:** doc review.
 
@@ -108,9 +108,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** `docs/learning-architecture.md`: synthesize T4/T5 + spec; define the four forms, session shape, mastery, SRS constants; list open issues.
 
 **Acceptance:**
-- [ ] Maps each spec learning rule to a lesson type.
-- [ ] Validates or flags the SRS constants.
-- [ ] No spec contradictions.
+- [x] Maps each spec learning rule to a lesson type.
+- [x] Validates or flags the SRS constants.
+- [x] No spec contradictions.
 
 **Verify:** doc review; spec cross-check.
 
