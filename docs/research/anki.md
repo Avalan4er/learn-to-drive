@@ -1,6 +1,6 @@
 # Research: Anki — LearnToDrive
 
-Task T4. Validates and refines `spec/SPEC.md`; it does not re-open approved decisions and adds no scope.
+Task T4. Validates and refines `docs/SPEC.md`; it does not re-open approved decisions and adds no scope.
 
 ## 1. How Anki works
 

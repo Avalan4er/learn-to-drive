@@ -1,7 +1,7 @@
 # Task List: LearnToDrive MVP
 
 Source plan: `tasks/plan.md`
-Source spec: `spec/SPEC.md`
+Source spec: `docs/SPEC.md`
 Status: approved 2026-11-28 — execution started (Phase 0 done, CI/Pages verification pending owner)
 
 Scope: `S` = 1–2 files, `M` = 3–5 files, `L` = 6+ (split before starting).
@@ -41,7 +41,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 1.
 
-**Files:** `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `playwright.visual.config.ts`, `tests/App.test.tsx`, `visual/screens.spec.ts`, `e2e/features/smoke.feature`, `e2e/steps/smoke.steps.ts`.
+**Files:** `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `playwright.visual.config.ts`, `tests/App.test.tsx`, `tests/visual/screens.spec.ts`, `tests/e2e/features/smoke.feature`, `tests/e2e/steps/smoke.steps.ts`.
 
 **Scope:** M.
 
@@ -330,7 +330,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 17.
 
-**Files:** `e2e/features/first-lesson.feature`, `e2e/steps/first-lesson.steps.ts`.
+**Files:** `tests/e2e/features/first-lesson.feature`, `tests/e2e/steps/first-lesson.steps.ts`.
 
 **Scope:** M.
 
@@ -386,7 +386,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 19, 20.
 
-**Files:** `e2e/features/offline.feature`, `e2e/steps/offline.steps.ts`, `playwright.config.ts`.
+**Files:** `tests/e2e/features/offline.feature`, `tests/e2e/steps/offline.steps.ts`, `playwright.config.ts`.
 
 **Scope:** S.
 
@@ -457,7 +457,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 18, 22, 23, 24.
 
-**Files:** `e2e/features/daily-loop.feature`, `e2e/features/storage.feature`, `e2e/steps/daily-loop.steps.ts`, `e2e/steps/storage.steps.ts`.
+**Files:** `tests/e2e/features/daily-loop.feature`, `tests/e2e/features/storage.feature`, `tests/e2e/steps/daily-loop.steps.ts`, `tests/e2e/steps/storage.steps.ts`.
 
 **Scope:** M.
 
@@ -553,7 +553,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 9, 25.
 
-**Files:** `src/ui/...`, `src/ui/styles/...`, `e2e/features/accessibility.feature`.
+**Files:** `src/ui/...`, `src/ui/styles/...`, `tests/e2e/features/accessibility.feature`.
 
 **Scope:** M.
 

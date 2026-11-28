@@ -13,7 +13,7 @@ A personal, offline-first PWA that teaches Russian driving rules from zero for r
 - **Approach:** short daily lessons (3–5 min) built from the local reference material; active recall with item-level spaced repetition; mastery proven by answering the same fact in different forms on different days.
 - **MVP done:** the daily loop works end-to-end with a small seed curriculum produced by a documented extraction pipeline, installs as a PWA, works offline, and is usable every day. The pipeline — not a large hand-authored course — is the scalable deliverable.
 
-The research and design phases in `IDEA.md` remain plan tasks; this spec is the product contract they feed.
+The research and design phases in `docs/IDEA.md` remain plan tasks; this spec is the product contract they feed.
 
 ## Assumptions (correct before approval)
 
@@ -63,20 +63,17 @@ Deploy: push to `main` → `.github/workflows/deploy.yml` builds and publishes t
 ## Project Structure
 
 ```
-literature/                 local reference material and working notes - gitignored, never shipped
-docs/intent/                confirmed intent
-docs/adr/                   architecture decisions (only when a decision changes)
-docs/content/reviews/       extraction review reports (original wording only)
-spec/                       this spec + future delta specs
+index.html                  app shell - Vite requires the build entry at the project root
+public/                     favicon, PWA icon
 src/
-  domain/                   pure logic: srs.ts, session.ts, mastery.ts, types.ts, rng.ts
+  domain/                   pure logic: srs.ts, session.ts, mastery.ts, streak.ts, types.ts, rng.ts, time.ts
   content/
     themes.ts               theme list + order
     lessons/                lesson + item data, grouped by theme
     assets/signs/           SVG sign library
     assets/scenes/          SVG scene diagrams
-    assets/LICENSE.md       third-party asset sources and licenses
-  storage/                  progress repository, migrations, export/import
+    assets/LICENSE.md       where every asset came from and how it is licensed
+  storage/                  progress repository, export/import
   ui/
     screens/                Today, Session, Summary, Themes, Settings
     components/             shared widgets, added when screens need them
@@ -86,14 +83,16 @@ src/
   strings.ts                all Russian UI strings
   main.tsx
 tests/                      unit + component tests, mirroring src/ (`tests/domain/srs.test.ts`)
-e2e/features/               Gherkin features
-e2e/steps/                  step definitions
-visual/                     Playwright screenshot regression (baselines gitignored)
-public/                     favicon, PWA icons
+  e2e/features/             Gherkin features
+  e2e/steps/                step definitions
+  visual/                   Playwright screenshot regression (baselines gitignored)
+docs/                       intent, this spec, research, design, content pipeline and reviews
+tasks/                      plan and task list
+literature/                 local reference material and working notes - gitignored, never shipped
 .github/workflows/deploy.yml
 ```
 
-Project-local agent skills (unslop, control-ui, pdf, content-extraction) live in `.opencode/skills/` and are tooling, not shipped code. `content-extraction` documents the pipeline.
+Project-local agent skills live in `.opencode/skills/` (vendored ones are gitignored; `content-extraction` is tracked and documents the pipeline).
 
 ## Architecture
 
@@ -317,8 +316,8 @@ Review checklist:
 - **Content validation (Vitest):** every invariant in Data Model; runs in `npm test`.
 - **Architecture test:** domain imports only from domain.
 - **Component (RTL):** player feedback, Today states, import error handling.
-- **E2E (Gherkin via `playwright-bdd`, mobile viewport):** features in `e2e/features/`, steps in `e2e/steps/`.
-- **Visual regression (Playwright screenshots, mobile viewport):** `visual/screens.spec.ts` captures every screen state; baselines stay local and gitignored (`npm run visual`, `npm run visual:update`).
+- **E2E (Gherkin via `playwright-bdd`, mobile viewport):** features in `tests/e2e/features/`, steps in `tests/e2e/steps/`.
+- **Visual regression (Playwright screenshots, mobile viewport):** `tests/visual/screens.spec.ts` captures every screen state; baselines stay local and gitignored (`npm run visual`, `npm run visual:update`).
   1. first run → complete a lesson → summary → reload → progress persists;
   2. wrong answer → item reappears later in the session;
   3. advance the clock a day → reviews are due;

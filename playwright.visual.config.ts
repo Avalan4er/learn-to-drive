@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 /** Visual regression, local only: snapshots are gitignored and OS-specific. */
 export default defineConfig({
-  testDir: "visual",
+  testDir: "tests/visual",
   reporter: "html",
   updateSnapshots: "none",
   use: {

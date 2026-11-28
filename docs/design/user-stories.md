@@ -1,6 +1,6 @@
 # User Stories — LearnToDrive V1
 
-Task T8. Maps the spec's screens and rules to stories. No new scope: every story below is implementable inside `spec/SPEC.md`.
+Task T8. Maps the spec's screens and rules to stories. No new scope: every story below is implementable inside `docs/SPEC.md`.
 Date: 2026-11-28. Screens: Today, Session, Summary, Themes, Settings.
 
 ## 1. First run

@@ -1,6 +1,6 @@
 # Research: Duolingo — LearnToDrive
 
-Task T5. Validates and refines `spec/SPEC.md`; it does not re-open approved decisions and adds no scope.
+Task T5. Validates and refines `docs/SPEC.md`; it does not re-open approved decisions and adds no scope.
 
 ## 1. How Duolingo works
 

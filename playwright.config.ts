@@ -2,8 +2,8 @@ import { defineConfig } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
 const testDir = defineBddConfig({
-  features: "e2e/features/*.feature",
-  steps: "e2e/steps/*.ts",
+  features: "tests/e2e/features/*.feature",
+  steps: "tests/e2e/steps/*.ts",
 });
 
 export default defineConfig({

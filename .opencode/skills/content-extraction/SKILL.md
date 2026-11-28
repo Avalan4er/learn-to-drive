@@ -16,7 +16,7 @@ One batch = one lesson file + assets + registration + validation. Read `docs/con
 
 ## Workflow
 
-1. Read `spec/SPEC.md` (themes, MVP scope) and `literature/lesson-map.md` (facts + sources for the lesson).
+1. Read `docs/SPEC.md` (themes, MVP scope) and `literature/lesson-map.md` (facts + sources for the lesson).
 2. Pick 4–8 facts for one theme in teaching order.
 3. Write `src/content/lessons/lN-<slug>.ts` with a `Lesson` and `Item[]` matching `src/content/types.ts`:
    - item: `id`, `lessonId`, `concept`, `explanation` (one original Russian line), `forms`.

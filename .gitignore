@@ -5,7 +5,11 @@ playwright-report/
 test-results/
 .features-gen/
 *-snapshots/
-.opencode/vendor/
+# Agent tooling: vendored skills stay local, the project's own skill is tracked.
+.opencode/*
+!.opencode/skills/
+.opencode/skills/*
+!.opencode/skills/content-extraction/
 .venv-tools/
 .env
 .DS_Store

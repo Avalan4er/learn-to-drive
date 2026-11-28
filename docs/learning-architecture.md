@@ -1,6 +1,6 @@
 # Learning Architecture — LearnToDrive V1
 
-Task T6. Synthesizes `docs/research/anki.md`, `docs/research/duolingo.md` and `spec/SPEC.md`.
+Task T6. Synthesizes `docs/research/anki.md`, `docs/research/duolingo.md` and `docs/SPEC.md`.
 Date: 2026-11-28. The spec is the contract: nothing here re-opens an approved decision.
 
 ## SRS constants — verdicts

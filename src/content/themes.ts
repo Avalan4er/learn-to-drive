@@ -1,6 +1,6 @@
 import type { Theme } from "./types";
 
-/** Curriculum order from `spec/SPEC.md`. Themes may stay empty until their batch lands. */
+/** Curriculum order from `docs/SPEC.md`. Themes may stay empty until their batch lands. */
 export const themes: Theme[] = [
   {
     id: "signs",

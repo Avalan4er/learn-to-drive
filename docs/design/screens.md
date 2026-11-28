@@ -1,6 +1,6 @@
 # Screen Design — LearnToDrive V1
 
-Task T9. Mobile-first wireframes (360 × 640 base) for the five screens in `spec/SPEC.md`, their states, and the navigation path. Labels are the real Russian UI strings. Date: 2026-11-28.
+Task T9. Mobile-first wireframes (360 × 640 base) for the five screens in `docs/SPEC.md`, their states, and the navigation path. Labels are the real Russian UI strings. Date: 2026-11-28.
 
 ## Visual direction
 
