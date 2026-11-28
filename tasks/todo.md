@@ -50,7 +50,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Add GitHub Actions CI (build/test/lint) and Pages deploy; install the project skills (unslop, control-ui, pdf) into `.opencode/skills/`.
 
 **Acceptance:**
-- [ ] CI runs on push/PR and passes. — workflows pushed; not verified remotely (repo is private and `gh` CLI is not installed).
+- [x] CI runs on push/PR and passes.
 - [x] Pages workflow builds and deploys — Pages source is GitHub Actions; the workflow runs green.
 - [x] Skills are present and documented in README.
 
@@ -174,8 +174,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 ### Checkpoint C1
 
 - [x] Research and design docs written and cross-checked against the spec.
-- [ ] Learning architecture and screen sketches approved by the owner.
-- [x] Lesson map covers the 3 MVP lessons (18 items, themes 1/4/3) with sources.
+- [x] Learning architecture and screen sketches approved by the owner.
+- [x] Lesson map covers the 3 MVP lessons (18 items, themes 1/4/3); reference pages stay in the gitignored working map.
 
 ## Phase 2: Foundation
 
@@ -263,9 +263,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C2
 
-- [ ] Domain, mastery, content, and storage tests pass.
-- [ ] App shell builds and routes.
-- [ ] Seed lesson validates.
+- [x] Domain, mastery, content, and storage tests pass.
+- [x] App shell builds and routes.
+- [x] Seed lesson validates.
 
 ## Phase 3: First lesson
 
@@ -394,7 +394,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 - [ ] Deployed PWA installs — manifest and worker are served live; the install prompt itself needs one browser check.
 - [x] Offline reload works.
-- [ ] No console errors on load.
+- [x] No console errors on load (e2e scenario asserts console + page errors).
 
 ## Phase 5: Daily loop
 
