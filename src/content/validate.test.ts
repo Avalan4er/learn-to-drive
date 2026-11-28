@@ -1,0 +1,175 @@
+import { describe, expect, test } from "vitest";
+import { assetPath, items, lessons, themes } from "./index";
+import type { ImageRef, Item } from "./types";
+
+/** Book ids from `docs/content/lesson-map.md`. */
+const KNOWN_BOOKS = [
+  "pdd-commented",
+  "pdd-fingers",
+  "signs-markings",
+  "intersections",
+  "traffic-lights",
+  "road-traps",
+  "parking",
+  "rules-2026",
+  "accident-guide",
+  "cop-stop",
+  "violations",
+];
+
+const CYRILLIC = /[А-Яа-яЁё]/;
+
+const assetFiles = Object.keys(
+  import.meta.glob("./assets/**/*.svg", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
+);
+const licenseText = Object.values(
+  import.meta.glob("./assets/LICENSE.md", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
+).join("");
+
+function refsOf(item: Item): ImageRef[] {
+  const refs: ImageRef[] = [];
+  for (const form of item.forms) {
+    if (form.image) refs.push(form.image);
+    for (const option of form.options)
+      if (option.image) refs.push(option.image);
+  }
+  return refs;
+}
+
+describe("themes", () => {
+  test("the ten spec themes exist in order", () => {
+    expect(themes.map((t) => t.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(new Set(themes.map((t) => t.id)).size).toBe(themes.length);
+    for (const theme of themes) {
+      expect(theme.title).toMatch(CYRILLIC);
+      expect(theme.description.length).toBeGreaterThan(10);
+    }
+  });
+});
+
+describe("lessons", () => {
+  test("lesson ids are unique and point at a known theme", () => {
+    const ids = lessons.map((l) => l.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const themeIds = new Set(themes.map((t) => t.id));
+    for (const lesson of lessons) {
+      expect(themeIds.has(lesson.themeId)).toBe(true);
+      expect(lesson.title).toMatch(CYRILLIC);
+    }
+  });
+
+  test("lessons have 4–8 items and own every listed item", () => {
+    for (const lesson of lessons) {
+      expect(lesson.itemIds.length).toBeGreaterThanOrEqual(4);
+      expect(lesson.itemIds.length).toBeLessThanOrEqual(8);
+      expect(new Set(lesson.itemIds).size).toBe(lesson.itemIds.length);
+      for (const itemId of lesson.itemIds) {
+        const item = items.find((i) => i.id === itemId);
+        expect(item?.lessonId).toBe(lesson.id);
+      }
+    }
+  });
+
+  test("every item is reachable from exactly one lesson", () => {
+    const listed = lessons.flatMap((l) => l.itemIds);
+    expect(new Set(listed).size).toBe(items.length);
+    for (const item of items) {
+      expect(listed).toContain(item.id);
+    }
+  });
+});
+
+describe("items", () => {
+  test("ids are unique", () => {
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+  });
+
+  test("original Russian explanation and a real source", () => {
+    for (const item of items) {
+      expect(item.concept).toMatch(CYRILLIC);
+      expect(item.explanation.length).toBeGreaterThanOrEqual(10);
+      expect(item.explanation).toMatch(CYRILLIC);
+      expect(KNOWN_BOOKS).toContain(item.source.book);
+      expect(Number.isInteger(item.source.page)).toBe(true);
+      expect(item.source.page).toBeGreaterThan(0);
+    }
+  });
+
+  test("at least two forms with different kinds", () => {
+    for (const item of items) {
+      expect(item.forms.length).toBeGreaterThanOrEqual(2);
+      const kinds = new Set(item.forms.map((f) => f.kind));
+      expect(kinds.size).toBeGreaterThanOrEqual(2);
+      const formIds = item.forms.map((f) => f.id);
+      expect(new Set(formIds).size).toBe(formIds.length);
+    }
+  });
+});
+
+describe("forms", () => {
+  test("every form has 3–4 options with exactly one answer", () => {
+    for (const item of items) {
+      for (const form of item.forms) {
+        expect(form.options.length).toBeGreaterThanOrEqual(3);
+        expect(form.options.length).toBeLessThanOrEqual(4);
+        expect(form.options.some((o) => o.id === form.answerId)).toBe(true);
+        const optionIds = form.options.map((o) => o.id);
+        expect(new Set(optionIds).size).toBe(optionIds.length);
+      }
+    }
+  });
+
+  test("every option has text or an image, and image options have alt text", () => {
+    for (const item of items) {
+      for (const form of item.forms) {
+        for (const option of form.options) {
+          expect(option.text !== undefined || option.image !== undefined).toBe(
+            true,
+          );
+          if (option.image) expect(option.alt).toMatch(CYRILLIC);
+        }
+        const texts = form.options
+          .map((o) => o.text)
+          .filter((t) => t !== undefined);
+        expect(new Set(texts).size).toBe(texts.length);
+      }
+    }
+  });
+
+  test("prompts are Russian; image forms carry an image", () => {
+    for (const item of items) {
+      for (const form of item.forms) {
+        expect(form.prompt).toMatch(CYRILLIC);
+        if (form.kind === "image-to-text" || form.kind === "scenario") {
+          expect(form.image).toBeDefined();
+        }
+      }
+    }
+  });
+});
+
+describe("assets", () => {
+  test("every referenced svg file exists", () => {
+    for (const item of items) {
+      for (const ref of refsOf(item)) {
+        expect(assetFiles).toContain(`./${assetPath(ref)}`);
+      }
+    }
+  });
+
+  test("every referenced asset is recorded in LICENSE.md", () => {
+    for (const item of items) {
+      for (const ref of refsOf(item)) {
+        expect(licenseText).toContain(ref.id);
+      }
+    }
+  });
+});
