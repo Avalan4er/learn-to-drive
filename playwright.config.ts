@@ -11,6 +11,7 @@ export default defineConfig({
   reporter: "html",
   use: {
     baseURL: "http://localhost:4173",
+    viewport: { width: 360, height: 640 },
   },
   webServer: {
     command: "npm run preview",

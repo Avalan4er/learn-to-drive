@@ -322,22 +322,22 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Feature + steps: first run → start → answer 6 items → summary → reload → progress persists.
 
 **Acceptance:**
-- [ ] Passes on a mobile viewport.
-- [ ] Stable selectors; no sleeps.
+- [x] Passes on a mobile viewport.
+- [x] Stable selectors; no sleeps.
 
 **Verify:** `npm run e2e`.
 
 **Dependencies:** 17.
 
-**Files:** `e2e/features/first-lesson.feature`, `e2e/steps/first-lesson.steps.ts`, `e2e/steps/fixtures.ts`.
+**Files:** `e2e/features/first-lesson.feature`, `e2e/steps/first-lesson.steps.ts`.
 
 **Scope:** M.
 
 ### Checkpoint C3
 
-- [ ] First lesson playable end-to-end.
-- [ ] Progress persists across reload.
-- [ ] Gherkin scenario green.
+- [x] First lesson playable end-to-end.
+- [x] Progress persists across reload.
+- [x] Gherkin scenario green.
 
 ## Phase 4: PWA + deploy
 
@@ -402,14 +402,14 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Build the daily session: due reviews (cap 15) + next lesson (6 new); wrong answers reinsert once after 4 items.
 
 **Acceptance:**
-- [ ] Tests for due ordering, caps, new gating, reinsert, empty state.
-- [ ] E2E wrong answer reappears.
+- [x] Tests for due ordering, caps, new gating, reinsert, empty state.
+- [x] E2E wrong answer reappears.
 
 **Verify:** `npm test -- session`; e2e.
 
 **Dependencies:** 11, 16.
 
-**Files:** `src/domain/session.ts`, `src/domain/session.test.ts`, `src/app/session.ts`.
+**Files:** `src/domain/session.ts`, `tests/domain/session.test.ts` (queue held in `src/ui/screens/Session.tsx`).
 
 **Scope:** M.
 

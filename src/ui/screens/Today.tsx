@@ -1,4 +1,5 @@
 import { dueCount, nextLesson, nextReview } from "../../app/selectors";
+import { REVIEW_CAP } from "../../domain/session";
 import type { Progress, Timestamp } from "../../domain/types";
 import { strings } from "../../strings";
 
@@ -21,17 +22,7 @@ export function Today({
   const due = dueCount(progress, now);
   const lesson = nextLesson(progress);
   const review = nextReview(progress, now);
-
-  if (due === 0 && lesson === null) {
-    return (
-      <section>
-        <p>{strings.today.allDone}</p>
-        {review !== null && (
-          <p>{strings.today.nextReview(formatDate(review))}</p>
-        )}
-      </section>
-    );
-  }
+  const finished = due === 0 && lesson === null;
 
   return (
     <section>
@@ -40,14 +31,27 @@ export function Today({
         {" · "}
         {strings.today.xp(progress.xp)}
       </p>
-      {due > 0 && <p>{strings.today.due(due)}</p>}
-      {lesson !== null && <p>{strings.today.nextLesson(lesson.title)}</p>}
-      <button type="button" onClick={onStart}>
-        {lesson !== null && due === 0
-          ? strings.today.startFirst
-          : strings.today.continue}
-      </button>
-      {due > 15 && <p>{strings.today.moreReviews(due - 15)}</p>}
+      {finished ? (
+        <>
+          <p>{strings.today.allDone}</p>
+          {review !== null && (
+            <p>{strings.today.nextReview(formatDate(review))}</p>
+          )}
+        </>
+      ) : (
+        <>
+          {due > 0 && <p>{strings.today.due(due)}</p>}
+          {lesson !== null && <p>{strings.today.nextLesson(lesson.title)}</p>}
+          <button type="button" onClick={onStart}>
+            {lesson !== null && due === 0
+              ? strings.today.startFirst
+              : strings.today.continue}
+          </button>
+          {due > REVIEW_CAP && (
+            <p>{strings.today.moreReviews(due - REVIEW_CAP)}</p>
+          )}
+        </>
+      )}
     </section>
   );
 }
