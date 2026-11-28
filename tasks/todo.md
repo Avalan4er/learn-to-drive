@@ -125,9 +125,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** `docs/content/lesson-map.md`: 10 themes → MVP lessons → candidate items with book/page refs; backlog; no copied text.
 
 **Acceptance:**
-- [ ] 3 MVP lessons identified (6 items each).
-- [ ] Every candidate has a source page.
-- [ ] No verbatim book text; themes ordered.
+- [x] 3 MVP lessons identified (6 items each).
+- [x] Every candidate has a source page (PDF page; convention documented, Громов refs marked ≈).
+- [x] No verbatim book text; themes ordered.
 
 **Verify:** doc review; spot-check sources.
 
@@ -142,9 +142,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** `docs/design/user-stories.md`: first run, daily session, wrong answer, review day, export/import, offline.
 
 **Acceptance:**
-- [ ] Stories map to spec screens.
-- [ ] Each has acceptance criteria.
-- [ ] No new scope.
+- [x] Stories map to spec screens.
+- [x] Each has acceptance criteria.
+- [x] No new scope.
 
 **Verify:** doc review.
 
@@ -159,8 +159,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** `docs/design/screens.md`: mobile-first wireframes for Today, Session, Summary, Themes, Settings; empty/error/feedback states; screen path diagram.
 
 **Acceptance:**
-- [ ] All 5 screens with states.
-- [ ] Russian labels; screen path; accessibility notes.
+- [x] All 5 screens with states.
+- [x] Russian labels; screen path; accessibility notes.
 
 **Verify:** doc review; compare with spec screens.
 
@@ -172,9 +172,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C1
 
-- [ ] Research and design docs reviewed.
-- [ ] Learning architecture and screen sketches approved.
-- [ ] Lesson map covers the 3 MVP lessons.
+- [x] Research and design docs written and cross-checked against the spec.
+- [ ] Learning architecture and screen sketches approved by the owner.
+- [x] Lesson map covers the 3 MVP lessons (18 items, themes 1/4/3) with sources.
 
 ## Phase 2: Foundation
 
