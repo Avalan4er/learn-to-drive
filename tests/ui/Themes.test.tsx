@@ -29,10 +29,10 @@ function progressWithLearned(itemIds: string[]) {
 test("counts learned items per theme", () => {
   render(<Themes progress={progressWithLearned(["sign.3.1", "sign.2.2"])} />);
   expect(screen.getByText(strings.themes.count(2, 6))).toBeInTheDocument();
-  expect(screen.getAllByText(strings.themes.noContent)).toHaveLength(9);
+  expect(screen.getAllByText(strings.themes.noContent)).toHaveLength(7);
 });
 
 test("an untouched theme shows 0/6", () => {
   render(<Themes progress={emptyProgress("2026.11-seed1")} />);
-  expect(screen.getByText(strings.themes.count(0, 6))).toBeInTheDocument();
+  expect(screen.getAllByText(strings.themes.count(0, 6))).toHaveLength(3);
 });

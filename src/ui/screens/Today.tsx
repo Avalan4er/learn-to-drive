@@ -44,7 +44,7 @@ export function Today({
           {lesson !== null && <p>{strings.today.nextLesson(lesson.title)}</p>}
           <button type="button" className="cta" onClick={onStart}>
             {lesson !== null && due === 0
-              ? strings.today.startFirst
+              ? strings.today.startLesson
               : strings.today.continue}
           </button>
           {due > REVIEW_CAP && (

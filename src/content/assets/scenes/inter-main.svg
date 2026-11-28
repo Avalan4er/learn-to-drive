@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Перекрёсток главной и второстепенной дорог</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="55" width="320" height="80" fill="#7C838C" />
+  <rect x="130" y="135" width="60" height="65" fill="#7C838C" />
+  <line x1="0" y1="95" x2="130" y2="95" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <line x1="190" y1="95" x2="320" y2="95" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="245" y="20" width="26" height="26" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <polygon points="258,23 271,33 258,43 245,33" fill="#E8B92C" stroke="#FFFFFF" stroke-width="2" />
+  <polygon points="90,142 112,142 101,162" fill="#FFFFFF" stroke="#C4302B" stroke-width="4" />
+  <rect x="196" y="66" width="36" height="16" rx="4" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="198" y="68" width="5" height="12" fill="#FFFFFF" />
+</svg>

@@ -63,7 +63,7 @@ Routes: `#/` Today, `#/session`, `#/summary`, `#/themes`, `#/settings`. Bottom n
 ```
 
 States:
-- **First run** — streak «0», due «0», next lesson «Первые знаки: запрет и приоритет», CTA «Начать первый урок».
+- **First run** — streak «0», due «0», next lesson «Первые знаки: запрет и приоритет», CTA «Начать урок».
 - **Nothing to do** — «На сегодня всё», next review «Повторения — 28 ноября», CTA disabled with the reason as text (not a tooltip).
 - **Backlog** — due count shown exactly (e.g. «18 повторений, в уроке — 15»); a short line «Остальные — завтра».
 - **Corrupt data notice** — one banner above the counts: «Файл прогресса повреждён — сохранена копия», plus a link to Settings.

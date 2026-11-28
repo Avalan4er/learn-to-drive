@@ -8,7 +8,7 @@ Date: 2026-11-28. Screens: Today, Session, Summary, Themes, Settings.
 **As a person who has never driven, I want one obvious action on the first launch, so that I start learning without configuring anything.**
 
 - Today shows streak 0, XP 0, due 0, and the next lesson title «Первые знаки: запрет и приоритет».
-- Primary CTA: «Начать первый урок». No onboarding wizard, no tutorial modal.
+- Primary CTA: «Начать урок». No onboarding wizard, no tutorial modal.
 - The lesson is 6 items; each shows a sign, a prompt, 3–4 options.
 - After the last item I see the Summary; reloading the app keeps everything.
 

@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function startSession(page: import("@playwright/test").Page) {
-  await page.getByRole("button", { name: "Начать первый урок" }).click();
+  await page.getByRole("button", { name: "Начать урок" }).click();
 }
 
 test("today, first run", async ({ page }) => {

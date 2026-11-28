@@ -15,7 +15,7 @@ Anki stores **notes** (a collection of fields) and generates **cards** from a no
 ## 3. User stories
 
 - **As a daily learner, I want to see today's due count before I start, so that I know what the session costs.** AC: due = items with `dueAt <= now`; nothing due → "На сегодня всё" plus the next review time.
-- **As a first-time user, I want one obvious action, so that I start without configuring anything.** AC: first run offers "Начать первый урок"; the summary shows correct/wrong, XP, and the next due date.
+- **As a first-time user, I want one obvious action, so that I start without configuring anything.** AC: first run offers "Начать урок"; the summary shows correct/wrong, XP, and the next due date.
 - **As a learner, I want the schedule to be visible after each answer, so that I trust it.** AC: the summary names each item's next review day (Anki prints an interval on every button; we show it once, in the summary).
 - **As a learner who answers wrong, I want the item back in the same session, so that the correction lands immediately.** AC: wrong → reinserted 4 positions later, at most once per session; a correct retry schedules the next day.
 - **As a learner who skipped several days, I want reviews to resume rather than restart, so that known rules aren't re-taught.** AC: overdue items return oldest-first, progress untouched, no reset.

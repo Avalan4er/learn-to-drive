@@ -22,7 +22,7 @@ export const strings = {
     due: (n: number) =>
       `Сегодня: ${n} ${plural(n, "повторение", "повторения", "повторений")}`,
     nextLesson: (title: string) => `Новый урок: ${title}`,
-    startFirst: "Начать первый урок",
+    startLesson: "Начать урок",
     continue: "Продолжить",
     allDone: "На сегодня всё",
     nextReview: (date: string) => `Повторения — ${date}`,

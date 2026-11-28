@@ -230,7 +230,7 @@ wrong:   step = 0;                dueAt = now + INTERVALS_MS[0]; lapses++;
 4. **Themes** — curriculum order, learned/total per theme, progress bars. Read-only in V1.
 5. **Settings** — export JSON, import JSON, reset (double confirm), about.
 
-First run: no separate onboarding; Today shows the empty state and "Начать первый урок".
+First run: no separate onboarding; Today shows the empty state and "Начать урок".
 
 Accessibility baseline: keyboard operable, visible focus, AA contrast, `role="status"` for feedback, alt text for every image. Prompt images use neutral alt that does not leak the answer.
 

@@ -9,7 +9,7 @@ Given("a fresh app", async ({ page }) => {
 });
 
 When("I start the session", async ({ page }) => {
-  await page.getByRole("button", { name: "Начать первый урок" }).click();
+  await page.getByRole("button", { name: "Начать урок" }).click();
 });
 
 When("I answer all {int} questions correctly", async ({ page }, count) => {

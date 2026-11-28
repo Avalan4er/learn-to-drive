@@ -38,7 +38,7 @@ test("first run offers the first lesson", () => {
     ),
   ).toBeInTheDocument();
   expect(
-    screen.getByRole("button", { name: strings.today.startFirst }),
+    screen.getByRole("button", { name: strings.today.startLesson }),
   ).toBeInTheDocument();
   expect(screen.getByText(/Серия 0 дней/)).toBeInTheDocument();
 });
@@ -81,7 +81,7 @@ test("the CTA starts a session", () => {
     />,
   );
   fireEvent.click(
-    screen.getByRole("button", { name: strings.today.startFirst }),
+    screen.getByRole("button", { name: strings.today.startLesson }),
   );
   expect(onStart).toHaveBeenCalled();
 });

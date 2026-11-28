@@ -3,7 +3,23 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 
 const SIGN_IDS = ["2.1", "2.2", "2.5", "3.1", "3.24", "3.27", "3.28"];
-const SCENE_IDS = ["stop-line"];
+const SCENE_IDS = [
+  "stop-line",
+  "inter-main",
+  "inter-right",
+  "turn-left",
+  "turn-ped",
+  "roundabout",
+  "inter-dark",
+  "tl-green",
+  "tl-green-blink",
+  "tl-yellow-blink",
+  "tl-red",
+  "tl-red-yellow",
+  "stop-line-red",
+  "stop-line-yellow",
+  "regulator",
+];
 
 function markup(id: string, kind: "signs" | "scenes") {
   return fs.readFileSync(
