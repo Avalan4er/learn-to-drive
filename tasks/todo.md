@@ -490,8 +490,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Run the pipeline on the lesson map; author 12 items across 2 lessons with 2 forms each, original explanations, sources, SVG/placeholder assets.
 
 **Acceptance:**
-- [ ] 12 items validate; facts checked against reference pages outside the repo.
-- [ ] No verbatim text; assets exist with alt text; integrated in curriculum order.
+- [x] 12 items validate; facts checked against the ПДД clauses outside the repo.
+- [x] No verbatim text; assets exist with alt text; integrated in curriculum order.
 
 **Verify:** `npm test -- content`; manual review.
 
