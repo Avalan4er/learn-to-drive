@@ -41,6 +41,8 @@ export type Form = {
   kind: FormKind;
   prompt: string;
   image?: ImageRef;
+  /** Alt for the prompt image: describes the drawing, never the answer. */
+  imageAlt?: string;
   options: Option[];
   answerId: OptionId;
 };

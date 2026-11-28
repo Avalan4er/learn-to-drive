@@ -273,14 +273,15 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Today screen with streak/XP/due/next lesson/CTA; empty state; start session action.
 
 **Acceptance:**
-- [ ] Renders correct states; CTA starts a session.
-- [ ] Russian strings; keyboard accessible.
+- [x] Renders correct states; CTA starts a session.
+- [x] Russian strings; keyboard accessible.
 
 **Verify:** RTL test; manual check.
 
 **Dependencies:** 9, 14.
 
-**Files:** `src/ui/screens/Today.tsx`, `src/ui/screens/Today.test.tsx`, `src/strings.ts`.
+**Files:** `src/ui/screens/Today.tsx`, `tests/ui/Today.test.tsx`, `src/app/selectors.ts`,
+`src/strings.ts`.
 
 **Scope:** S/M.
 
@@ -289,30 +290,30 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Question card, shuffled options, answer, instant feedback + explanation, progress, exit confirm.
 
 **Acceptance:**
-- [ ] Correct/wrong feedback; options shuffled.
-- [ ] Keyboard; feedback announced; exit confirm.
-- [ ] No business logic in UI.
+- [x] Correct/wrong feedback; options shuffled.
+- [x] Keyboard; feedback announced; exit confirm.
+- [x] No business logic in UI.
 
 **Verify:** RTL test; manual check.
 
 **Dependencies:** 12, 14, 15.
 
-**Files:** `src/ui/screens/Session.tsx`, `src/ui/components/QuestionCard.tsx`, `src/ui/components/OptionButton.tsx`, `src/ui/screens/Session.test.tsx`.
+**Files:** `src/ui/screens/Session.tsx`, `tests/ui/Session.test.tsx`, `src/domain/session.ts`, `src/ui/assets.ts`.
 
 **Scope:** M.
 
 ### Task 17: Summary screen
 
-**Description:** Summary with correct/wrong, XP, streak, learned, next due; return home.
+**Description:** Summary with correct/wrong, XP, streak, learned, next due; return home. Streak, learned and next-due lines arrive with task 22; V1 shows counts and XP.
 
 **Acceptance:**
-- [ ] Accurate counts; persisted state; Russian; accessible.
+- [x] Accurate counts; persisted state; Russian; accessible.
 
 **Verify:** RTL test; manual check.
 
 **Dependencies:** 16.
 
-**Files:** `src/ui/screens/Summary.tsx`, `src/ui/screens/Summary.test.tsx`.
+**Files:** `src/ui/screens/Summary.tsx`, `tests/ui/Summary.test.tsx`.
 
 **Scope:** S.
 

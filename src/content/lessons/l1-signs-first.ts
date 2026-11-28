@@ -29,6 +29,7 @@ export const items: Item[] = [
         kind: "image-to-text",
         prompt: "Что означает этот знак?",
         image: { kind: "sign", id: "3.1" },
+        imageAlt: "Красный круг с белой горизонтальной полосой",
         options: [
           {
             id: "a",
@@ -45,10 +46,26 @@ export const items: Item[] = [
         kind: "text-to-image",
         prompt: "Какой знак означает «Въезд запрещён»?",
         options: [
-          { id: "a", image: { kind: "sign", id: "3.1" }, alt: "Знак 3.1" },
-          { id: "b", image: { kind: "sign", id: "2.5" }, alt: "Знак 2.5" },
-          { id: "c", image: { kind: "sign", id: "3.27" }, alt: "Знак 3.27" },
-          { id: "d", image: { kind: "sign", id: "3.24" }, alt: "Знак 3.24" },
+          {
+            id: "a",
+            image: { kind: "sign", id: "3.1" },
+            alt: "Красный круг с белой горизонтальной полосой",
+          },
+          {
+            id: "b",
+            image: { kind: "sign", id: "2.5" },
+            alt: "Красный восьмиугольник с белой надписью STOP",
+          },
+          {
+            id: "c",
+            image: { kind: "sign", id: "3.27" },
+            alt: "Синий квадрат с красным крестом",
+          },
+          {
+            id: "d",
+            image: { kind: "sign", id: "3.24" },
+            alt: "Белый круг с красной рамкой и числом 60",
+          },
         ],
         answerId: "a",
       },
@@ -67,6 +84,7 @@ export const items: Item[] = [
         kind: "image-to-text",
         prompt: "Что предписывает этот знак?",
         image: { kind: "sign", id: "2.2" },
+        imageAlt: "Перевёрнутый белый треугольник с красной рамкой",
         options: [
           {
             id: "a",
@@ -83,10 +101,26 @@ export const items: Item[] = [
         kind: "text-to-image",
         prompt: "Какой знак требует уступить дорогу на пересекаемой дороге?",
         options: [
-          { id: "a", image: { kind: "sign", id: "2.2" }, alt: "Знак 2.2" },
-          { id: "b", image: { kind: "sign", id: "2.1" }, alt: "Знак 2.1" },
-          { id: "c", image: { kind: "sign", id: "2.5" }, alt: "Знак 2.5" },
-          { id: "d", image: { kind: "sign", id: "3.1" }, alt: "Знак 3.1" },
+          {
+            id: "a",
+            image: { kind: "sign", id: "2.2" },
+            alt: "Перевёрнутый белый треугольник с красной рамкой",
+          },
+          {
+            id: "b",
+            image: { kind: "sign", id: "2.1" },
+            alt: "Синий квадрат с жёлтым ромбом в центре",
+          },
+          {
+            id: "c",
+            image: { kind: "sign", id: "2.5" },
+            alt: "Красный восьмиугольник с белой надписью STOP",
+          },
+          {
+            id: "d",
+            image: { kind: "sign", id: "3.1" },
+            alt: "Красный круг с белой горизонтальной полосой",
+          },
         ],
         answerId: "a",
       },
@@ -105,6 +139,7 @@ export const items: Item[] = [
         kind: "image-to-text",
         prompt: "Что требует этот знак?",
         image: { kind: "sign", id: "2.5" },
+        imageAlt: "Красный восьмиугольник с белой надписью STOP",
         options: [
           {
             id: "a",
@@ -124,10 +159,26 @@ export const items: Item[] = [
         kind: "text-to-image",
         prompt: "Какой знак требует обязательной остановки перед перекрёстком?",
         options: [
-          { id: "a", image: { kind: "sign", id: "2.5" }, alt: "Знак 2.5" },
-          { id: "b", image: { kind: "sign", id: "2.2" }, alt: "Знак 2.2" },
-          { id: "c", image: { kind: "sign", id: "2.1" }, alt: "Знак 2.1" },
-          { id: "d", image: { kind: "sign", id: "3.1" }, alt: "Знак 3.1" },
+          {
+            id: "a",
+            image: { kind: "sign", id: "2.5" },
+            alt: "Красный восьмиугольник с белой надписью STOP",
+          },
+          {
+            id: "b",
+            image: { kind: "sign", id: "2.2" },
+            alt: "Перевёрнутый белый треугольник с красной рамкой",
+          },
+          {
+            id: "c",
+            image: { kind: "sign", id: "2.1" },
+            alt: "Синий квадрат с жёлтым ромбом в центре",
+          },
+          {
+            id: "d",
+            image: { kind: "sign", id: "3.1" },
+            alt: "Красный круг с белой горизонтальной полосой",
+          },
         ],
         answerId: "a",
       },
@@ -137,6 +188,8 @@ export const items: Item[] = [
         prompt:
           "Вы подъезжаете к перекрёстку по своей полосе: перед вами знак 2.5 и стоп-линия. Что нужно сделать?",
         image: { kind: "scene", id: "stop-line" },
+        imageAlt:
+          "Вид сверху: перекрёсток двух дорог; на своей полосе белая стоп-линия и знак перед ней",
         options: [
           {
             id: "a",
@@ -172,6 +225,7 @@ export const items: Item[] = [
         kind: "image-to-text",
         prompt: "Что даёт этот знак на нерегулируемом перекрёстке?",
         image: { kind: "sign", id: "2.1" },
+        imageAlt: "Синий квадрат с жёлтым ромбом в центре",
         options: [
           {
             id: "a",
@@ -188,10 +242,26 @@ export const items: Item[] = [
         kind: "text-to-image",
         prompt: "Какой знак обозначает главную дорогу?",
         options: [
-          { id: "a", image: { kind: "sign", id: "2.1" }, alt: "Знак 2.1" },
-          { id: "b", image: { kind: "sign", id: "2.2" }, alt: "Знак 2.2" },
-          { id: "c", image: { kind: "sign", id: "3.28" }, alt: "Знак 3.28" },
-          { id: "d", image: { kind: "sign", id: "3.24" }, alt: "Знак 3.24" },
+          {
+            id: "a",
+            image: { kind: "sign", id: "2.1" },
+            alt: "Синий квадрат с жёлтым ромбом в центре",
+          },
+          {
+            id: "b",
+            image: { kind: "sign", id: "2.2" },
+            alt: "Перевёрнутый белый треугольник с красной рамкой",
+          },
+          {
+            id: "c",
+            image: { kind: "sign", id: "3.28" },
+            alt: "Синий квадрат с одной красной косой чертой",
+          },
+          {
+            id: "d",
+            image: { kind: "sign", id: "3.24" },
+            alt: "Белый круг с красной рамкой и числом 60",
+          },
         ],
         answerId: "a",
       },
@@ -210,6 +280,7 @@ export const items: Item[] = [
         kind: "image-to-text",
         prompt: "Что запрещает этот знак?",
         image: { kind: "sign", id: "3.24" },
+        imageAlt: "Белый круг с красной рамкой и числом 60",
         options: [
           { id: "a", text: "Движение со скоростью больше 60 км/ч" },
           {
@@ -226,10 +297,26 @@ export const items: Item[] = [
         kind: "text-to-image",
         prompt: "Какой знак ограничивает скорость до 60 км/ч?",
         options: [
-          { id: "a", image: { kind: "sign", id: "3.24" }, alt: "Знак 3.24" },
-          { id: "b", image: { kind: "sign", id: "3.27" }, alt: "Знак 3.27" },
-          { id: "c", image: { kind: "sign", id: "3.1" }, alt: "Знак 3.1" },
-          { id: "d", image: { kind: "sign", id: "2.5" }, alt: "Знак 2.5" },
+          {
+            id: "a",
+            image: { kind: "sign", id: "3.24" },
+            alt: "Белый круг с красной рамкой и числом 60",
+          },
+          {
+            id: "b",
+            image: { kind: "sign", id: "3.27" },
+            alt: "Синий квадрат с красным крестом",
+          },
+          {
+            id: "c",
+            image: { kind: "sign", id: "3.1" },
+            alt: "Красный круг с белой горизонтальной полосой",
+          },
+          {
+            id: "d",
+            image: { kind: "sign", id: "2.5" },
+            alt: "Красный восьмиугольник с белой надписью STOP",
+          },
         ],
         answerId: "a",
       },
@@ -248,6 +335,7 @@ export const items: Item[] = [
         kind: "image-to-text",
         prompt: "Что запрещает этот знак?",
         image: { kind: "sign", id: "3.27" },
+        imageAlt: "Синий квадрат с красным крестом",
         options: [
           { id: "a", text: "Остановку и стоянку всех транспортных средств" },
           { id: "b", text: "Только стоянку — остановиться здесь можно" },
@@ -264,10 +352,26 @@ export const items: Item[] = [
         kind: "text-to-image",
         prompt: "Какой знак запрещает только стоянку?",
         options: [
-          { id: "a", image: { kind: "sign", id: "3.28" }, alt: "Знак 3.28" },
-          { id: "b", image: { kind: "sign", id: "3.27" }, alt: "Знак 3.27" },
-          { id: "c", image: { kind: "sign", id: "2.1" }, alt: "Знак 2.1" },
-          { id: "d", image: { kind: "sign", id: "3.24" }, alt: "Знак 3.24" },
+          {
+            id: "a",
+            image: { kind: "sign", id: "3.28" },
+            alt: "Синий квадрат с одной красной косой чертой",
+          },
+          {
+            id: "b",
+            image: { kind: "sign", id: "3.27" },
+            alt: "Синий квадрат с красным крестом",
+          },
+          {
+            id: "c",
+            image: { kind: "sign", id: "2.1" },
+            alt: "Синий квадрат с жёлтым ромбом в центре",
+          },
+          {
+            id: "d",
+            image: { kind: "sign", id: "3.24" },
+            alt: "Белый круг с красной рамкой и числом 60",
+          },
         ],
         answerId: "a",
       },

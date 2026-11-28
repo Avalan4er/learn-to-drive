@@ -29,6 +29,24 @@ export const strings = {
     moreReviews: (n: number) =>
       `Остальные ${n} ${plural(n, "повторение", "повторения", "повторений")} — завтра`,
   },
+  session: {
+    progress: (answered: number, total: number) => `${answered} из ${total}`,
+    correct: "Верно",
+    wrong: "Неверно",
+    retryHint: "Повтор в этом уроке",
+    next: "Далее",
+    finish: "Закончить урок",
+    exitTitle: "Сохранить текущий прогресс и выйти?",
+    exitConfirm: "Выйти",
+    exitCancel: "Продолжить",
+  },
+  summary: {
+    done: (correct: number, wrong: number) =>
+      `Верно ${correct} · Неверно ${wrong}`,
+    xp: (n: number) => `+${n} XP`,
+    ready: "Готово",
+    none: "Занятие ещё не завершено",
+  },
 } as const;
 
 /** Russian count agreement. */

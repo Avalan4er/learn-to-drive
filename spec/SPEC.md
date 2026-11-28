@@ -146,6 +146,7 @@ type Form = {
   kind: "image-to-text" | "text-to-image" | "scenario" | "text";
   prompt: string;
   image?: ImageRef;      // prompt image for image-to-text / scenario
+  imageAlt?: string;     // required with image: shape description, not the answer
   options: Option[];     // 3–4
   answerId: string;
 };

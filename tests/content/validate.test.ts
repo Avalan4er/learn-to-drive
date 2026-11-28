@@ -126,12 +126,13 @@ describe("forms", () => {
     }
   });
 
-  test("prompts are Russian; image forms carry an image", () => {
+  test("prompts are Russian; image forms carry an image and alt text", () => {
     for (const item of items) {
       for (const form of item.forms) {
         expect(form.prompt).toMatch(CYRILLIC);
         if (form.kind === "image-to-text" || form.kind === "scenario") {
           expect(form.image).toBeDefined();
+          expect(form.imageAlt).toMatch(CYRILLIC);
         }
       }
     }
