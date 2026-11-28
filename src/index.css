@@ -1,13 +1,14 @@
-/* Design tokens from docs/design/screens.md. */
+/* Design tokens: dark theme, same hues as docs/design/screens.md. */
 :root {
-  --ink: #1b1f23;
-  --ink-muted: #5b646c;
-  --surface: #ffffff;
-  --bg: #f4f2ee;
-  --line: #d8d4cc;
-  --accent: #0e5c8a;
-  --correct: #1e6b3a;
-  --wrong: #b3261e;
+  --ink: #e8e6e1;
+  --ink-muted: #9aa3ab;
+  --surface: #1e2328;
+  --bg: #14171a;
+  --line: #3a4249;
+  --accent: #5fb0de;
+  --on-accent: #14171a;
+  --correct: #6fd08c;
+  --wrong: #f28b7c;
   --radius: 10px;
 }
 
@@ -72,8 +73,28 @@ button:hover {
 .cta {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   text-align: center;
+  width: 100%;
+}
+
+/* De-emphasised actions (exit the session), never confused with answer options. */
+.secondary {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 13px;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.danger {
+  color: var(--wrong);
+}
+
+.verdict {
+  font-size: 20px;
+  font-weight: 500;
 }
 
 .options {
@@ -118,6 +139,10 @@ nav {
 
 nav a {
   color: var(--accent);
+}
+
+nav a[aria-current="page"] {
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -52,6 +52,8 @@ npm test                # Vitest: unit + content validation
 npm run test:watch      # Vitest watch
 npm run test:coverage   # coverage for domain + storage
 npm run e2e             # Gherkin e2e (playwright-bdd)
+npm run visual          # screenshot regression per screen (local, baselines gitignored)
+npm run visual:update   # rewrite local baselines after an intentional UI change
 npm run lint            # Biome check
 npm run format          # Biome format --write
 ```
@@ -74,18 +76,19 @@ src/
     assets/signs/           SVG sign library
     assets/scenes/          SVG scene diagrams
     assets/LICENSE.md       third-party asset sources and licenses
-    assets/LICENSE.md       third-party asset sources and licenses
   storage/                  progress repository, migrations, export/import
   ui/
     screens/                Today, Session, Summary, Themes, Settings
-    components/             QuestionCard, OptionButton, ProgressBar, ...
-    styles/                 tokens.css, global.css
+    components/             shared widgets, added when screens need them
+    assets.ts               asset id -> built URL
+  index.css                 design tokens + global styles
   app/                      root, hash router, state, session orchestration
   strings.ts                all Russian UI strings
   main.tsx
 tests/                      unit + component tests, mirroring src/ (`tests/domain/srs.test.ts`)
 e2e/features/               Gherkin features
 e2e/steps/                  step definitions
+visual/                     Playwright screenshot regression (baselines gitignored)
 public/                     favicon, PWA icons
 .github/workflows/deploy.yml
 ```
@@ -315,6 +318,7 @@ Review checklist:
 - **Architecture test:** domain imports only from domain.
 - **Component (RTL):** player feedback, Today states, import error handling.
 - **E2E (Gherkin via `playwright-bdd`, mobile viewport):** features in `e2e/features/`, steps in `e2e/steps/`.
+- **Visual regression (Playwright screenshots, mobile viewport):** `visual/screens.spec.ts` captures every screen state; baselines stay local and gitignored (`npm run visual`, `npm run visual:update`).
   1. first run → complete a lesson → summary → reload → progress persists;
   2. wrong answer → item reappears later in the session;
   3. advance the clock a day → reviews are due;

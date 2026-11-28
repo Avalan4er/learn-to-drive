@@ -107,7 +107,11 @@ function Shell() {
       {route === "settings" && placeholder("settings")}
       <nav aria-label={strings.navLabel}>
         {(["today", "themes", "settings"] as const).map((target) => (
-          <a key={target} href={href(target)}>
+          <a
+            key={target}
+            href={href(target)}
+            aria-current={route === target ? "page" : undefined}
+          >
             {strings.nav[target]}
           </a>
         ))}

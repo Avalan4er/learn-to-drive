@@ -14,10 +14,8 @@ export function Summary({
   if (stats === null) return <p>{strings.summary.none}</p>;
   return (
     <section>
-      <p className="correct">
-        {strings.summary.done(stats.correct, stats.wrong)} ·{" "}
-        {strings.summary.xp(xp)}
-      </p>
+      <p>{strings.summary.done(stats.correct, stats.wrong)}</p>
+      <p className="muted">{strings.summary.xp(xp)}</p>
       <button type="button" className="cta" onClick={onReady}>
         {strings.summary.ready}
       </button>

@@ -35,12 +35,13 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 - [x] `npm test` runs a passing unit test.
 - [x] `npm run e2e` runs a passing Gherkin smoke scenario.
 - [x] `npm run lint` passes.
+- [x] `npm run visual` captures every screen; baselines stay local and gitignored.
 
 **Verify:** the three commands.
 
 **Dependencies:** 1.
 
-**Files:** `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `tests/App.test.tsx`, `e2e/features/smoke.feature`, `e2e/steps/smoke.steps.ts`.
+**Files:** `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `playwright.visual.config.ts`, `tests/App.test.tsx`, `visual/screens.spec.ts`, `e2e/features/smoke.feature`, `e2e/steps/smoke.steps.ts`.
 
 **Scope:** M.
 
@@ -346,14 +347,14 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Configure `vite-plugin-pwa`, manifest (Russian, standalone, icons), precache app/content/SVGs.
 
 **Acceptance:**
-- [ ] Installable; offline after first load.
-- [ ] Updates apply on next launch; no mid-session reload.
+- [x] Manifest installable; offline reload verified by the offline e2e.
+- [ ] `autoUpdate` applies updates on next launch — needs one live deploy to confirm.
 
 **Verify:** `npm run build`; `npm run preview` + manual install/offline check.
 
 **Dependencies:** 3, 18.
 
-**Files:** `vite.config.ts`, `public/icons/...`, `src/main.tsx`, `index.html`.
+**Files:** `vite.config.ts`, `public/icon.svg`, `index.html`.
 
 **Scope:** S/M.
 
@@ -378,8 +379,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Gherkin scenario: load, wait for the service worker, go offline, reload, app loads; Lighthouse PWA/installability check.
 
 **Acceptance:**
-- [ ] Offline reload passes.
-- [ ] Lighthouse PWA installable; no console errors.
+- [x] Offline reload passes.
+- [ ] Lighthouse PWA installable; no console errors — needs the deployed URL.
 
 **Verify:** `npm run e2e`; Lighthouse.
 
@@ -391,8 +392,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C4
 
-- [ ] Deployed PWA installs.
-- [ ] Offline reload works.
+- [ ] Deployed PWA installs — waiting on Pages being enabled.
+- [x] Offline reload works.
 - [ ] No console errors on load.
 
 ## Phase 5: Daily loop

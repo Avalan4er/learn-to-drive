@@ -42,7 +42,7 @@ export function Today({
         <>
           {due > 0 && <p>{strings.today.due(due)}</p>}
           {lesson !== null && <p>{strings.today.nextLesson(lesson.title)}</p>}
-          <button type="button" onClick={onStart}>
+          <button type="button" className="cta" onClick={onStart}>
             {lesson !== null && due === 0
               ? strings.today.startFirst
               : strings.today.continue}

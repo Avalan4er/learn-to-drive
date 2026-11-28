@@ -130,7 +130,7 @@ export function Session({
         </fieldset>
       ) : (
         <div role="status">
-          <p className={isCorrect ? "correct" : "wrong"}>
+          <p className={isCorrect ? "verdict correct" : "verdict wrong"}>
             {isCorrect ? strings.session.correct : strings.session.wrong}
           </p>
           <p>{item.explanation}</p>
@@ -140,7 +140,11 @@ export function Session({
           </button>
         </div>
       )}
-      <button type="button" onClick={() => setConfirming(true)}>
+      <button
+        type="button"
+        className="secondary"
+        onClick={() => setConfirming(true)}
+      >
         {strings.session.finish}
       </button>
       {confirming && (
@@ -150,7 +154,7 @@ export function Session({
           className="confirm"
         >
           <p>{strings.session.exitTitle}</p>
-          <button type="button" onClick={onExit}>
+          <button type="button" className="danger" onClick={onExit}>
             {strings.session.exitConfirm}
           </button>
           <button type="button" onClick={() => setConfirming(false)}>

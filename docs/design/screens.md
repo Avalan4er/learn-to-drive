@@ -8,14 +8,15 @@ The app is a study tool about roads, not a game. Flat surfaces, one ink color, o
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#1B1F23` | all text |
-| `--ink-muted` | `#5B646C` | secondary text, sources |
-| `--surface` | `#FFFFFF` | cards |
-| `--bg` | `#F4F2EE` | page background |
-| `--line` | `#D8D4CC` | borders, dividers |
-| `--accent` | `#0E5C8A` | primary action, progress fill |
-| `--correct` | `#1E6B3A` | correct state |
-| `--wrong` | `#B3261E` | wrong state |
+| `--ink` | `#E8E6E1` | all text |
+| `--ink-muted` | `#9AA3AB` | secondary text |
+| `--surface` | `#1E2328` | cards |
+| `--bg` | `#14171A` | page background |
+| `--line` | `#3A4249` | borders, dividers |
+| `--accent` | `#5FB0DE` | links, progress fill, CTA background |
+| `--on-accent` | `#14171A` | text on accent |
+| `--correct` | `#6FD08C` | correct state |
+| `--wrong` | `#F28B7C` | wrong state |
 
 Type scale: 26px title, 20px question, 16px body/options, 13px metadata. One weight pair (regular + medium); no bold everywhere.
 Spacing scale: 4 / 8 / 12 / 16 / 24 / 32. Radius 10px, 1px borders, no drop shadows.
