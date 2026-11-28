@@ -10,6 +10,7 @@
       "!test-results",
       "!.features-gen",
       "!.opencode",
+      "!.venv-tools",
       "!literature",
       "!**/*.md"
     ]
