@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Знак 3.27</title>
+  <rect x="14" y="14" width="172" height="172" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="6" />
+  <g stroke="#C4302B" stroke-width="22">
+    <line x1="38" y1="38" x2="162" y2="162" />
+    <line x1="162" y1="38" x2="38" y2="162" />
+  </g>
+</svg>

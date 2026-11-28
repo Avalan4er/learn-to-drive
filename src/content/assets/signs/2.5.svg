@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Знак 2.5</title>
+  <polygon
+    points="65,15 135,15 185,65 185,135 135,185 65,185 15,135 15,65"
+    fill="#C4302B"
+    stroke="#FFFFFF"
+    stroke-width="8"
+  />
+  <text
+    x="100"
+    y="114"
+    text-anchor="middle"
+    font-family="sans-serif"
+    font-size="42"
+    fill="#FFFFFF"
+  >STOP</text>
+</svg>
