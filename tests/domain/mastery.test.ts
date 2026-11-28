@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { isLearned, themeProgress } from "./mastery";
-import type { ItemProgress, Progress } from "./types";
+import { isLearned, themeProgress } from "../../src/domain/mastery";
+import type { ItemProgress, Progress } from "../../src/domain/types";
 
 /** Noon local time, so the calendar day is unambiguous in any timezone. */
 function day(n: number): number {

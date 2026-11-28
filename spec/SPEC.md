@@ -74,7 +74,7 @@ src/
     assets/signs/           SVG sign library
     assets/scenes/          SVG scene diagrams
     assets/LICENSE.md       third-party asset sources and licenses
-    validate.test.ts        content invariants
+    assets/LICENSE.md       third-party asset sources and licenses
   storage/                  progress repository, migrations, export/import
   ui/
     screens/                Today, Session, Summary, Themes, Settings
@@ -83,6 +83,7 @@ src/
   app/                      root, hash router, state, session orchestration
   strings.ts                all Russian UI strings
   main.tsx
+tests/                      unit + component tests, mirroring src/ (`tests/domain/srs.test.ts`)
 e2e/features/               Gherkin features
 e2e/steps/                  step definitions
 public/                     favicon, PWA icons
@@ -101,7 +102,7 @@ Dependency rule: `ui → app → domain`; `app` may import `storage` and `conten
 - `app` — composition: loads progress, builds sessions, dispatches answers, persists.
 - `ui` — screens and dumb components; no business rules.
 
-`src/domain/architecture.test.ts` asserts the import rule.
+`tests/domain/architecture.test.ts` asserts the import rule.
 
 Implementation is sliced by module (domain → storage → content → UI → PWA); each slice gets its own plan and tasks, and any post-V1 change gets a delta spec under `spec/`.
 
@@ -347,7 +348,7 @@ export function grade(
 - Named exports; no classes; unions and const objects instead of enums.
 - Domain functions are pure; `now` and RNG are injected.
 - Russian text only in `strings.ts` and `src/content`.
-- Tests colocated as `*.test.ts`.
+- Tests live in `tests/`, mirroring `src/` (`tests/domain/srs.test.ts`); no tests inside `src/`.
 
 ## Boundaries
 

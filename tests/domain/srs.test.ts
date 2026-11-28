@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { mulberry32, shuffle } from "./rng";
+import { mulberry32, shuffle } from "../../src/domain/rng";
 import {
   DAY,
   dueItems,
@@ -10,8 +10,8 @@ import {
   newItem,
   nextDueAt,
   pickForm,
-} from "./srs";
-import type { ItemProgress } from "./types";
+} from "../../src/domain/srs";
+import type { ItemProgress } from "../../src/domain/types";
 
 const NOW = 1_700_000_000_000;
 

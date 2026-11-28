@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { assetPath, items, lessons, themes } from "./index";
-import type { ImageRef, Item } from "./types";
+import { assetPath, items, lessons, themes } from "../../src/content/index";
+import type { ImageRef, Item } from "../../src/content/types";
 
 /** Book ids from `docs/content/lesson-map.md`. */
 const KNOWN_BOOKS = [
@@ -20,14 +20,14 @@ const KNOWN_BOOKS = [
 const CYRILLIC = /[А-Яа-яЁё]/;
 
 const assetFiles = Object.keys(
-  import.meta.glob("./assets/**/*.svg", {
+  import.meta.glob("../../src/content/assets/**/*.svg", {
     query: "?raw",
     import: "default",
     eager: true,
   }),
 );
 const licenseText = Object.values(
-  import.meta.glob("./assets/LICENSE.md", {
+  import.meta.glob("../../src/content/assets/LICENSE.md", {
     query: "?raw",
     import: "default",
     eager: true,
@@ -160,7 +160,7 @@ describe("assets", () => {
   test("every referenced svg file exists", () => {
     for (const item of items) {
       for (const ref of refsOf(item)) {
-        expect(assetFiles).toContain(`./${assetPath(ref)}`);
+        expect(assetFiles).toContain(`../../src/content/${assetPath(ref)}`);
       }
     }
   });

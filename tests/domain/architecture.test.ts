@@ -2,14 +2,12 @@ import { describe, expect, test } from "vitest";
 
 /** `domain` must import nothing outside itself — no React, storage, or content. */
 describe("domain import rule", () => {
-  const sources = import.meta.glob("./*.ts", {
+  const sources = import.meta.glob("../../src/domain/*.ts", {
     query: "?raw",
     import: "default",
     eager: true,
   }) as Record<string, string>;
-  const moduleFiles = Object.entries(sources).filter(
-    ([path]) => !path.endsWith(".test.ts") && !path.endsWith(".test.tsx"),
-  );
+  const moduleFiles = Object.entries(sources);
 
   const specifiers = moduleFiles.flatMap(([path, source]) =>
     [...source.matchAll(/from\s+["']([^"']+)["']/g)].map(
