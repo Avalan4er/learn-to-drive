@@ -1,7 +1,7 @@
 # Implementation Plan: LearnToDrive MVP
 
 Source spec: `spec/SPEC.md`
-Status: approved 2026-11-28 — execution deferred by owner
+Status: approved 2026-11-28 — execution started (Phase 0 done)
 Date: 2026-11-28
 
 ## Overview

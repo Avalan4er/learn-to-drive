@@ -2,7 +2,7 @@
 
 Source plan: `tasks/plan.md`
 Source spec: `spec/SPEC.md`
-Status: approved 2026-11-28 — execution deferred by owner
+Status: approved 2026-11-28 — execution started (Phase 0 done, CI/Pages verification pending owner)
 
 Scope: `S` = 1–2 files, `M` = 3–5 files, `L` = 6+ (split before starting).
 
@@ -15,9 +15,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Initialize the empty repo, add `.gitignore` with `literature/`, scaffold Vite + React + TS with the Pages base path, and push.
 
 **Acceptance:**
-- [ ] `.gitignore` covers `literature/`, `node_modules/`, `dist/`, `coverage/`, `playwright-report/`, `test-results/`.
-- [ ] `npm run build` passes; the app renders a placeholder.
-- [ ] `git ls-files literature` is empty; the initial commit is pushed to `Avalan4er/learn-to-drive`.
+- [x] `.gitignore` covers `literature/`, `node_modules/`, `dist/`, `coverage/`, `playwright-report/`, `test-results/`.
+- [x] `npm run build` passes; the app renders a placeholder.
+- [x] `git ls-files literature` is empty; the initial commit is pushed to `Avalan4er/learn-to-drive`.
 
 **Verify:** `npm run build`; `git ls-files literature`; repo page shows the commit.
 
@@ -32,9 +32,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Add Biome, Vitest + RTL, and Playwright + `playwright-bdd`; one unit smoke test and one Gherkin smoke feature.
 
 **Acceptance:**
-- [ ] `npm test` runs a passing unit test.
-- [ ] `npm run e2e` runs a passing Gherkin smoke scenario.
-- [ ] `npm run lint` passes.
+- [x] `npm test` runs a passing unit test.
+- [x] `npm run e2e` runs a passing Gherkin smoke scenario.
+- [x] `npm run lint` passes.
 
 **Verify:** the three commands.
 
@@ -49,9 +49,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Add GitHub Actions CI (build/test/lint) and Pages deploy; install the project skills (unslop, control-ui, pdf) into `.opencode/skills/`.
 
 **Acceptance:**
-- [ ] CI runs on push/PR and passes.
-- [ ] Pages workflow builds and deploys the placeholder.
-- [ ] Skills are present and documented in README.
+- [ ] CI runs on push/PR and passes. — workflows pushed; not verified remotely (repo is private and `gh` CLI is not installed).
+- [ ] Pages workflow builds and deploys the placeholder. — requires owner to set Pages source to **GitHub Actions** in repo settings.
+- [x] Skills are present and documented in README.
 
 **Verify:** GitHub Actions runs; the Pages URL loads the placeholder.
 
@@ -63,9 +63,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C0
 
-- [ ] Build, unit tests, lint, and CI pass.
-- [ ] `literature/` is untracked.
-- [ ] Pages placeholder is live.
+- [x] Build, unit tests, lint pass locally; e2e smoke passes.
+- [x] `literature/` is untracked (`git ls-files literature` empty).
+- [ ] CI and Pages verified remotely — waiting on owner to enable Pages (source: GitHub Actions) and check the Actions run.
 
 ## Phase 1: Discovery
 
