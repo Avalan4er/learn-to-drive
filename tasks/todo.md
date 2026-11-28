@@ -51,7 +51,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Acceptance:**
 - [ ] CI runs on push/PR and passes. — workflows pushed; not verified remotely (repo is private and `gh` CLI is not installed).
-- [ ] Pages workflow builds and deploys the placeholder. — requires owner to set Pages source to **GitHub Actions** in repo settings.
+- [x] Pages workflow builds and deploys — Pages source is GitHub Actions; the workflow runs green.
 - [x] Skills are present and documented in README.
 
 **Verify:** GitHub Actions runs; the Pages URL loads the placeholder.
@@ -66,7 +66,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 - [x] Build, unit tests, lint pass locally; e2e smoke passes.
 - [x] `literature/` is untracked (`git ls-files literature` empty).
-- [ ] CI and Pages verified remotely — waiting on owner to enable Pages (source: GitHub Actions) and check the Actions run.
+- [x] CI and Pages verified remotely — Pages source is GitHub Actions; `https://avalan4er.github.io/learn-to-drive/` serves the current build.
 
 ## Phase 1: Discovery
 
@@ -363,8 +363,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Configure the base path and deploy workflow, enable Pages, verify the live URL.
 
 **Acceptance:**
-- [ ] Push to `main` deploys.
-- [ ] Live URL loads; assets resolve under `/learn-to-drive/`.
+- [x] Push to `main` deploys.
+- [x] Live URL loads; assets resolve under `/learn-to-drive/`.
 
 **Verify:** Actions run; URL check.
 
@@ -392,7 +392,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C4
 
-- [ ] Deployed PWA installs — waiting on Pages being enabled.
+- [ ] Deployed PWA installs — manifest and worker are served live; the install prompt itself needs one browser check.
 - [x] Offline reload works.
 - [ ] No console errors on load.
 
