@@ -9,8 +9,8 @@ Intent: `docs/intent/learntodrive.md`
 A personal, offline-first PWA that teaches Russian driving rules from zero for real understanding.
 
 - **User:** the owner — never driven, no exam deadline, learning for later.
-- **Problem:** the books explain but don't test; ticket apps drill for the exam and forget. Neither produces durable, transferable knowledge.
-- **Approach:** short daily lessons (3–5 min) built from the provided books; active recall with item-level spaced repetition; mastery proven by answering the same fact in different forms on different days.
+- **Problem:** reference material explains but doesn't test; ticket apps drill for the exam and forget. Neither produces durable, transferable knowledge.
+- **Approach:** short daily lessons (3–5 min) built from the local reference material; active recall with item-level spaced repetition; mastery proven by answering the same fact in different forms on different days.
 - **MVP done:** the daily loop works end-to-end with a small seed curriculum produced by a documented extraction pipeline, installs as a PWA, works offline, and is usable every day. The pipeline — not a large hand-authored course — is the scalable deliverable.
 
 The research and design phases in `IDEA.md` remain plan tasks; this spec is the product contract they feed.
@@ -26,7 +26,7 @@ The research and design phases in `IDEA.md` remain plan tasks; this spec is the 
 7. No reminders or notifications in V1.
 8. MVP seed: 3 lessons × 6 items = 18 items across at least 2 themes; the extraction pipeline scales beyond it.
 9. Repository: `https://github.com/Avalan4er/learn-to-drive`; Pages will be enabled by the owner.
-10. `literature/` is local-only and gitignored; all shipped text is original paraphrase and all images are original or openly licensed. No book text, scans, 3D art, or traced illustrations are copied.
+10. The local reference folder `literature/` is gitignored and never shipped; all shipped text is original paraphrase and all images are original or openly licensed. No scans, 3D art, or traced illustrations are copied.
 
 ## Tech Stack
 
@@ -61,10 +61,10 @@ Deploy: push to `main` → `.github/workflows/deploy.yml` builds and publishes t
 ## Project Structure
 
 ```
-literature/                 source PDFs — local only, gitignored
+literature/                 local reference material and working notes - gitignored, never shipped
 docs/intent/                confirmed intent
 docs/adr/                   architecture decisions (only when a decision changes)
-docs/content/reviews/       extraction review reports (no book text)
+docs/content/reviews/       extraction review reports (original wording only)
 spec/                       this spec + future delta specs
 src/
   domain/                   pure logic: srs.ts, session.ts, mastery.ts, types.ts, rng.ts
@@ -125,14 +125,12 @@ type Lesson = {
   itemIds: ItemId[];
 };
 
-type Source = { book: string; page: number };
 
 type Item = {
   id: ItemId;
   lessonId: LessonId;
   concept: string;       // "Знак 3.1 «Въезд запрещён»"
   explanation: string;   // one line, shown after every answer
-  source: Source;
   forms: Form[];         // >= 2
 };
 
@@ -158,9 +156,9 @@ Invariants, enforced by `src/content/validate.test.ts`:
 - IDs unique and stable; never reused after release.
 - Every item has ≥2 forms, with different kinds where possible.
 - Every form has 3–4 options, exactly one `answerId`, no duplicate option text; every option has text or an image.
-- Every item has a non-empty, original explanation (not copied from a book) and a real book/page source.
+- Every item has a non-empty, original explanation (not copied from reference material).
 - Every referenced SVG exists; every image has alt text and a recorded license/source.
-- No shipped string or image is a verbatim copy of book content.
+- No shipped string or image is a verbatim copy of reference material.
 - Every lesson has 4–8 items; every item is reachable in curriculum order; a theme may be empty until its content batch lands.
 
 ### Progress
@@ -223,10 +221,10 @@ wrong:   step = 0;                dueAt = now + INTERVALS_MS[0]; lapses++;
 ## Screens
 
 1. **Today** — streak, XP, due count, next lesson title, primary CTA. Empty state: "На сегодня всё" + next review time.
-2. **Session** — one item at a time; prompt + image/options; instant feedback with the one-line explanation and source; progress bar; exit with confirm.
+2. **Session** — one item at a time; prompt + image/options; instant feedback with the one-line explanation; progress bar; exit with confirm.
 3. **Summary** — correct/wrong, XP earned, streak, items learned, next due; "Готово".
 4. **Themes** — curriculum order, learned/total per theme, progress bars. Read-only in V1.
-5. **Settings** — export JSON, import JSON, reset (double confirm), about + sources.
+5. **Settings** — export JSON, import JSON, reset (double confirm), about.
 
 First run: no separate onboarding; Today shows the empty state and "Начать первый урок".
 
@@ -247,7 +245,7 @@ Accessibility baseline: keyboard operable, visible focus, AA contrast, `role="st
 9. Остановка инспектором
 10. ДТП и неисправности
 
-MVP seed: 3 lessons × 6 items = 18 items across at least 2 themes. Each item: ≥2 forms, an original one-line explanation, a book/page source. The pipeline can add lessons without app changes.
+MVP seed: 3 lessons × 6 items = 18 items across at least 2 themes. Each item: ≥2 forms and an original one-line explanation. The pipeline can add lessons without app changes.
 
 ### Forms
 
@@ -261,21 +259,21 @@ MVP seed: 3 lessons × 6 items = 18 items across at least 2 themes. Each item: �
 - Signs: reuse an up-to-date open set with a compatible license if one exists (record the source); otherwise draw from ГОСТ. Local SVG named by GOST number (`3.1.svg`), alt = sign name.
 - Markings: local SVG diagrams.
 - Scenes: top-down SVG from a shared template (road, lanes, vehicles, signs, lights).
-- No book scans, 3D renders, photos, or traced book illustrations.
+- No scans, 3D renders, photos, or traced illustrations from reference material.
 
 Why: correctness, consistency, licensing, and offline size. Authoring effort is the main content risk; start with only the assets the seed lessons need.
 
 ### Licensing
 
-- The books are reference material only. `literature/` is gitignored and never shipped.
-- Facts are extracted; wording is rewritten. No sentence from a book is reproduced.
-- No image is copied or traced from a book. Signs come from an open licensed set or are drawn; scenes are drawn.
+- The local reference material is read only. `literature/` is gitignored and never shipped.
+- Facts are extracted; wording is rewritten. No sentence from reference material is reproduced.
+- No image is copied or traced from reference material. Signs come from an open licensed set or are drawn; scenes are drawn.
 - Record the source and license for every third-party asset in `src/content/assets/LICENSE.md`.
-- Book title + page references are metadata and allowed.
+- Sourcing (which reference and page a fact came from) stays in the gitignored working map; it is never shipped or shown in the UI.
 
 ### Extraction workflow
 
-1. Extract candidate facts per theme from the local books with page references (extraction agent + `pdf` and `content-extraction` skills).
+1. Extract candidate facts per theme from the local reference material, keeping page references in the gitignored working map (extraction agent + `pdf` and `content-extraction` skills).
 2. Deduplicate and balance across themes.
 3. Author items with ≥2 forms, original explanations, and sources.
 4. Author or collect SVG assets with alt text and license notes.
@@ -287,11 +285,11 @@ Pipeline acceptance: running the documented workflow on a new chapter produces s
 
 Review checklist:
 
-- Rule matches the cited book page.
-- No verbatim book text; explanations are original.
+- Rule matches the cited reference page, checked locally outside the repo.
+- No verbatim reference text; explanations are original.
 - Exactly one correct answer; plausible distractors; no trick wording.
-- Image matches the rule and is not copied or traced from a book.
-- Source page exists; asset license recorded.
+- Image matches the rule and is not copied or traced from reference material.
+- Reference page verified locally; asset license recorded.
 
 ## Storage
 
@@ -358,7 +356,7 @@ export function grade(
 - Keep content IDs stable; never reuse.
 - Keep UI strings in `strings.ts` and content in `src/content`.
 - Keep domain pure; inject time and RNG.
-- Give every image alt text and a recorded license/source; give every item a source.
+- Give every image alt text and a recorded license.
 - Persist progress after every answer.
 - Validate imported JSON before replacing state.
 
@@ -373,7 +371,7 @@ export function grade(
 
 - Backend calls, accounts, analytics, or any network use for user data.
 - Secrets in the repo.
-- Committing `literature/` or shipping book text, scans, 3D renders, photos, or traced illustrations.
+- Committing `literature/` or shipping verbatim reference text, scans, 3D renders, photos, or traced illustrations.
 - `any`, `@ts-ignore`, or disabled tests.
 - Silent data reset on parse errors.
 - Item ID reuse or renumbering.
@@ -387,9 +385,9 @@ export function grade(
 5. An item shows as learned only after ≥2 forms passed on ≥2 different local days; theme mastery = learned/total.
 6. Daily session = up to 15 due reviews + the next 6-item lesson; empty state when nothing is due.
 7. Export → reset → import restores progress exactly; invalid import changes nothing.
-8. MVP seed: 3 lessons (18 items) across ≥2 themes, ≥2 forms each, unique IDs, every item sourced, every image present with alt text; content validation green.
+8. MVP seed: 3 lessons (18 items) across ≥2 themes, ≥2 forms each, unique IDs, every image present with alt text; content validation green.
 9. Pipeline: running the documented extraction workflow on a new chapter produces schema-valid lesson drafts and a review report with no app code changes.
-10. Licensing: `literature/` is gitignored and absent from the repo; no shipped text is verbatim from the books; every asset has a recorded license/source.
+10. Licensing: `literature/` is gitignored and absent from the repo; no shipped text is verbatim from reference material; every asset has a recorded license/source.
 11. Domain and storage branch coverage ≥90%; the Gherkin e2e daily loop passes on a mobile viewport.
 12. All visible UI is Russian; keyboard operable; AA contrast.
 
@@ -413,3 +411,8 @@ export function grade(
 ## Open Questions
 
 None. All five were resolved in the 2026-11-28 review and folded into the sections above.
+
+
+
+
+

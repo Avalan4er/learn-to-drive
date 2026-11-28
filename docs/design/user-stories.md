@@ -25,7 +25,7 @@ Date: 2026-11-28. Screens: Today, Session, Summary, Themes, Settings.
 
 **As a learner, I want to know immediately whether I was right and why, so that the correction lands in the moment.**
 
-- Option chosen → instant correct/incorrect state (`role="status"` announced), one-line explanation, book + page as the source.
+- Option chosen → instant correct/incorrect state (`role="status"` announced), one-line explanation.
 - Options are shuffled every time, so position never carries information.
 - The same item is asked in the form I have not passed recently; the retry uses a different form.
 

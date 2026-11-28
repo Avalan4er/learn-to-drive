@@ -28,7 +28,7 @@ Image-first for signs/markings/intersections, text-first for numbers and procedu
 
 ## Session shape
 
-Reviews first (oldest due first, cap 15), then the next lesson's unseen items (cap 6), one question at a time, instant feedback with the one-line explanation and the book/page source. Wrong → one retry later in the same session. The retry lands on a **different form** of the item when the item has one.
+Reviews first (oldest due first, cap 15), then the next lesson's unseen items (cap 6), one question at a time, instant feedback with the one-line explanation. Wrong → one retry later in the same session. The retry lands on a **different form** of the item when the item has one.
 
 ## Form selection (implementation rule — new, not a spec change)
 

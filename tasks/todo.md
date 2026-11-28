@@ -122,18 +122,18 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Task 7: Driving rules lesson map
 
-**Description:** `docs/content/lesson-map.md`: 10 themes → MVP lessons → candidate items with book/page refs; backlog; no copied text.
+**Description:** working lesson map kept in `literature/lesson-map.md` (gitignored): 10 themes → MVP lessons → candidate items; backlog; no copied text.
 
 **Acceptance:**
 - [x] 3 MVP lessons identified (6 items each).
-- [x] Every candidate has a source page (PDF page; convention documented, Громов refs marked ≈).
-- [x] No verbatim book text; themes ordered.
+- [x] Every candidate verified against the reference material outside the repo.
+- [x] No verbatim reference text; themes ordered.
 
-**Verify:** doc review; spot-check sources.
+**Verify:** doc review; spot-check facts locally, outside the repo.
 
 **Dependencies:** 1.
 
-**Files:** `docs/content/lesson-map.md`.
+**Files:** `literature/lesson-map.md` (gitignored).
 
 **Scope:** M.
 
@@ -233,8 +233,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** `storage/` load/save progress, schema version, corrupt-data backup, export/import validation.
 
 **Acceptance:**
-- [ ] Round-trip; corrupt data backed up; invalid import rejected; unknown IDs ignored.
-- [ ] Tests cover branches.
+- [x] Round-trip; corrupt data backed up; invalid import rejected; unknown IDs ignored.
+- [x] Tests cover branches.
 
 **Verify:** `npm test -- storage`.
 
@@ -249,8 +249,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Root, hash router, React context/reducer, load progress, screen state.
 
 **Acceptance:**
-- [ ] Routes to 5 screens; reload preserves route.
-- [ ] State initializes from storage; build passes.
+- [x] Routes to 5 screens; reload preserves route.
+- [x] State initializes from storage; build passes.
 
 **Verify:** `npm run build`; manual navigation.
 
@@ -286,7 +286,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Task 16: Session player + feedback
 
-**Description:** Question card, shuffled options, answer, instant feedback + explanation + source, progress, exit confirm.
+**Description:** Question card, shuffled options, answer, instant feedback + explanation, progress, exit confirm.
 
 **Acceptance:**
 - [ ] Correct/wrong feedback; options shuffled.
@@ -488,7 +488,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Run the pipeline on the lesson map; author 12 items across 2 lessons with 2 forms each, original explanations, sources, SVG/placeholder assets.
 
 **Acceptance:**
-- [ ] 12 items validate; sources page-level.
+- [ ] 12 items validate; facts checked against reference pages outside the repo.
 - [ ] No verbatim text; assets exist with alt text; integrated in curriculum order.
 
 **Verify:** `npm test -- content`; manual review.
@@ -520,7 +520,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Audit all shipped text/assets for originality and licensing; record licenses in `src/content/assets/LICENSE.md`; confirm `literature/` is absent from the repo.
 
 **Acceptance:**
-- [ ] No verbatim book text; no book/traced images.
+- [ ] No verbatim reference text; no scanned or traced images.
 - [ ] Every third-party asset licensed; `git ls-files literature` empty; validation green.
 
 **Verify:** audit checklist; git command; `npm test`.

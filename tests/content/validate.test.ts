@@ -2,21 +2,6 @@ import { describe, expect, test } from "vitest";
 import { assetPath, items, lessons, themes } from "../../src/content/index";
 import type { ImageRef, Item } from "../../src/content/types";
 
-/** Book ids from `docs/content/lesson-map.md`. */
-const KNOWN_BOOKS = [
-  "pdd-commented",
-  "pdd-fingers",
-  "signs-markings",
-  "intersections",
-  "traffic-lights",
-  "road-traps",
-  "parking",
-  "rules-2026",
-  "accident-guide",
-  "cop-stop",
-  "violations",
-];
-
 const CYRILLIC = /[А-Яа-яЁё]/;
 
 const assetFiles = Object.keys(
@@ -92,14 +77,11 @@ describe("items", () => {
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
   });
 
-  test("original Russian explanation and a real source", () => {
+  test("original Russian explanation", () => {
     for (const item of items) {
       expect(item.concept).toMatch(CYRILLIC);
       expect(item.explanation.length).toBeGreaterThanOrEqual(10);
       expect(item.explanation).toMatch(CYRILLIC);
-      expect(KNOWN_BOOKS).toContain(item.source.book);
-      expect(Number.isInteger(item.source.page)).toBe(true);
-      expect(item.source.page).toBeGreaterThan(0);
     }
   });
 

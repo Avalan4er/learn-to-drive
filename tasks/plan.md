@@ -16,7 +16,7 @@ The spec is the contract. Research and design docs validate and refine it; they 
 
 - **Stack:** TypeScript + React + Vite; `vite-plugin-pwa`; Vitest + RTL; Playwright + `playwright-bdd`; Biome. No backend, routing library, state library, or UI kit.
 - **Layers:** `domain` (pure) ← `app` (composition) ← `ui`; `storage` and `content` are adapters/data. An architecture test enforces that `domain` imports only itself.
-- **Content:** typed TS modules + local SVG; original paraphrase only; no book text/images; `literature/` gitignored; licenses recorded in `src/content/assets/LICENSE.md`.
+- **Content:** typed TS modules + local SVG; original paraphrase only; no reference text/images; `literature/` gitignored; licenses recorded in `src/content/assets/LICENSE.md`.
 - **SRS:** item-level interval ladder; lessons are delivery units; mastery requires two forms on two different days.
 - **Deploy:** GitHub Pages at `https://avalan4er.github.io/learn-to-drive/`; Vite `base=/learn-to-drive/`.
 - **Seed strategy:** one hand-authored lesson proves the schema and UI; the extraction pipeline produces the remaining two lessons and can expand further.
@@ -63,7 +63,7 @@ Detailed tasks and checkboxes live in `tasks/todo.md`. Index:
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Book text/images leak into the repo or app | High (licensing) | `.gitignore` first; original paraphrase; review agent; license log; no book assets |
+| Reference text/images leak into the repo or app | High (licensing) | `.gitignore` first; original paraphrase; review agent; license log; no copied assets |
 | Content is factually wrong (signs, priority) | High (safety) | Page-level sources; separate review agent; owner spot-check; small seed |
 | Pipeline produces low-quality or copied drafts | High | Skill with explicit steps; schema validation; review agent; human gate |
 | localStorage data loss | Medium | Write after every answer; export/import; corrupt-data backup; never silent wipe |
@@ -92,6 +92,6 @@ None. One report per app (Anki, Duolingo) was confirmed on 2026-11-28.
 - Acceptance criteria met.
 - Focused tests pass; `npm run build` and `npm run lint` pass.
 - No `any`, `@ts-ignore`, or disabled tests.
-- Content IDs stable; no book text/images; licenses recorded.
+- Content IDs stable; no reference text/images; licenses recorded.
 - Progress persists; imported data validated.
 - Relevant docs updated.

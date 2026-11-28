@@ -22,7 +22,7 @@ export const items: Item[] = [
     concept: "Знак 3.1 «Въезд запрещён»",
     explanation:
       "«Кирпич» висит там, куда въезжать нельзя: он закрыт для всех машин в этом направлении.",
-    source: { book: "pdd-commented", page: 128 },
+
     forms: [
       {
         id: "sign.3.1.meaning",
@@ -60,7 +60,7 @@ export const items: Item[] = [
     concept: "Знак 2.2 «Уступите дорогу»",
     explanation:
       "Знак не запрещает ехать — он требует пропустить машины, которые движутся по пересекаемой дороге.",
-    source: { book: "pdd-commented", page: 126 },
+
     forms: [
       {
         id: "sign.2.2.meaning",
@@ -98,7 +98,7 @@ export const items: Item[] = [
     concept: "Знак 2.5 «Движение без остановки запрещено»",
     explanation:
       "Знак STOP требует полную остановку: перед стоп-линией, а если её нет — перед краем пересекаемой проезжей части.",
-    source: { book: "pdd-commented", page: 126 },
+
     forms: [
       {
         id: "sign.2.5.meaning",
@@ -165,7 +165,7 @@ export const items: Item[] = [
     concept: "Знак 2.1 «Главная дорога»",
     explanation:
       "На нерегулируемом перекрёстке знак 2.1 даёт право ехать первым, а водители с пересекаемой дороги уступают вам.",
-    source: { book: "pdd-commented", page: 125 },
+
     forms: [
       {
         id: "sign.2.1.meaning",
@@ -203,7 +203,7 @@ export const items: Item[] = [
     concept: "Знак 3.24 «Ограничение скорости»",
     explanation:
       "Число на знаке — верхний предел скорости: ехать быстрее указанного значения запрещено.",
-    source: { book: "pdd-commented", page: 131 },
+
     forms: [
       {
         id: "sign.3.24.meaning",
@@ -241,7 +241,7 @@ export const items: Item[] = [
     concept: "Знаки 3.27 и 3.28: остановка и стоянка",
     explanation:
       "Крест (3.27) запрещает и остановку, и стоянку; одна косая черта (3.28) запрещает только стоянку.",
-    source: { book: "pdd-commented", page: 131 },
+
     forms: [
       {
         id: "sign.3.27.meaning",

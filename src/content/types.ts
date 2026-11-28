@@ -21,12 +21,6 @@ export type Lesson = {
   itemIds: ItemId[];
 };
 
-/** Book id from `docs/content/lesson-map.md` plus the PDF page the fact was read on. */
-export type Source = {
-  book: string;
-  page: number;
-};
-
 export type ImageKind = "sign" | "scene" | "marking";
 
 /** Asset id relative to the asset folder for its kind, e.g. `3.1` or `inter-main`. */
@@ -56,9 +50,8 @@ export type Item = {
   lessonId: LessonId;
   /** What the item teaches, e.g. «Знак 3.1 «Въезд запрещён»». */
   concept: string;
-  /** One original line shown after every answer. Never copied from a book. */
+  /** One original line shown after every answer. Never copied from reference material. */
   explanation: string;
-  source: Source;
   forms: Form[];
 };
 
