@@ -183,9 +183,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Implement `src/domain/types.ts`, `srs.ts`, `rng.ts`; table-driven tests for all transitions, first correct, wrong reset, and the interval cap.
 
 **Acceptance:**
-- [ ] Pure functions with injected `now`/RNG.
-- [ ] Tests cover every branch.
-- [ ] No imports outside `domain`.
+- [x] Pure functions with injected `now`/RNG.
+- [x] Tests cover every branch.
+- [x] No imports outside `domain`.
 
 **Verify:** `npm test -- srs`; architecture test.
 
@@ -200,8 +200,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Implement `mastery.ts` (two forms on two local days), theme mastery; add `architecture.test.ts`.
 
 **Acceptance:**
-- [ ] Tests for same-day passes, different-day passes, one form only, multiple passes.
-- [ ] Architecture test fails on forbidden imports.
+- [x] Tests for same-day passes, different-day passes, one form only, multiple passes.
+- [x] Architecture test fails on forbidden imports.
 
 **Verify:** `npm test -- mastery architecture`.
 
