@@ -474,8 +474,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** `.opencode/skills/content-extraction/SKILL.md` + `docs/content/pipeline.md`: extraction, paraphrase, item drafting, asset selection, validation, review handoff.
 
 **Acceptance:**
-- [ ] Step-by-step workflow; no-copy rules.
-- [ ] Output contract; review checklist; usable by a fresh agent.
+- [x] Step-by-step workflow; no-copy rules.
+- [x] Output contract; review checklist; usable by a fresh agent.
 
 **Verify:** doc review; dry-run instructions.
 
