@@ -1,0 +1,603 @@
+# Task List: LearnToDrive MVP
+
+Source plan: `tasks/plan.md`
+Source spec: `spec/SPEC.md`
+Status: approved 2026-11-28 — execution deferred by owner
+
+Scope: `S` = 1–2 files, `M` = 3–5 files, `L` = 6+ (split before starting).
+
+Execution: sequential; no parallel agents. Heavy tasks are delegated to one separate agent at a time.
+
+## Phase 0: Setup
+
+### Task 1: Repo, scaffold, `.gitignore`
+
+**Description:** Initialize the empty repo, add `.gitignore` with `literature/`, scaffold Vite + React + TS with the Pages base path, and push.
+
+**Acceptance:**
+- [ ] `.gitignore` covers `literature/`, `node_modules/`, `dist/`, `coverage/`, `playwright-report/`, `test-results/`.
+- [ ] `npm run build` passes; the app renders a placeholder.
+- [ ] `git ls-files literature` is empty; the initial commit is pushed to `Avalan4er/learn-to-drive`.
+
+**Verify:** `npm run build`; `git ls-files literature`; repo page shows the commit.
+
+**Dependencies:** none.
+
+**Files:** `package.json`, `vite.config.ts`, `tsconfig*.json`, `index.html`, `src/main.tsx`, `src/App.tsx`, `.gitignore`, `README.md`.
+
+**Scope:** M (scaffold exception).
+
+### Task 2: Quality tooling + smoke tests
+
+**Description:** Add Biome, Vitest + RTL, and Playwright + `playwright-bdd`; one unit smoke test and one Gherkin smoke feature.
+
+**Acceptance:**
+- [ ] `npm test` runs a passing unit test.
+- [ ] `npm run e2e` runs a passing Gherkin smoke scenario.
+- [ ] `npm run lint` passes.
+
+**Verify:** the three commands.
+
+**Dependencies:** 1.
+
+**Files:** `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `src/App.test.tsx`, `e2e/features/smoke.feature`, `e2e/steps/smoke.steps.ts`.
+
+**Scope:** M.
+
+### Task 3: CI/deploy skeleton + project skills
+
+**Description:** Add GitHub Actions CI (build/test/lint) and Pages deploy; install the project skills (unslop, control-ui, pdf) into `.opencode/skills/`.
+
+**Acceptance:**
+- [ ] CI runs on push/PR and passes.
+- [ ] Pages workflow builds and deploys the placeholder.
+- [ ] Skills are present and documented in README.
+
+**Verify:** GitHub Actions runs; the Pages URL loads the placeholder.
+
+**Dependencies:** 1, 2.
+
+**Files:** `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `.opencode/skills/...`, `README.md`.
+
+**Scope:** S/M.
+
+### Checkpoint C0
+
+- [ ] Build, unit tests, lint, and CI pass.
+- [ ] `literature/` is untracked.
+- [ ] Pages placeholder is live.
+
+## Phase 1: Discovery
+
+### Task 4: Anki research report
+
+**Description:** Write `docs/research/anki.md`: how Anki works, SRS mechanics, user stories, what to borrow/avoid.
+
+**Acceptance:**
+- [ ] Covers the four sections with sources.
+- [ ] Recommends concrete SRS choices for this app.
+- [ ] Does not contradict the spec.
+
+**Verify:** doc review.
+
+**Dependencies:** 1.
+
+**Files:** `docs/research/anki.md`.
+
+**Scope:** S.
+
+### Task 5: Duolingo research report
+
+**Description:** `docs/research/duolingo.md`: lesson structure, gamification, user stories, what to borrow/avoid.
+
+**Acceptance:**
+- [ ] Covers the four sections with sources.
+- [ ] Recommends lesson shape and gamification choices.
+- [ ] Does not contradict the spec.
+
+**Verify:** doc review.
+
+**Dependencies:** 1.
+
+**Files:** `docs/research/duolingo.md`.
+
+**Scope:** S.
+
+### Task 6: Learning architecture + lesson types
+
+**Description:** `docs/learning-architecture.md`: synthesize T4/T5 + spec; define the four forms, session shape, mastery, SRS constants; list open issues.
+
+**Acceptance:**
+- [ ] Maps each spec learning rule to a lesson type.
+- [ ] Validates or flags the SRS constants.
+- [ ] No spec contradictions.
+
+**Verify:** doc review; spec cross-check.
+
+**Dependencies:** 4, 5.
+
+**Files:** `docs/learning-architecture.md`.
+
+**Scope:** S/M.
+
+### Task 7: Driving rules lesson map
+
+**Description:** `docs/content/lesson-map.md`: 10 themes → MVP lessons → candidate items with book/page refs; backlog; no copied text.
+
+**Acceptance:**
+- [ ] 3 MVP lessons identified (6 items each).
+- [ ] Every candidate has a source page.
+- [ ] No verbatim book text; themes ordered.
+
+**Verify:** doc review; spot-check sources.
+
+**Dependencies:** 1.
+
+**Files:** `docs/content/lesson-map.md`.
+
+**Scope:** M.
+
+### Task 8: User stories
+
+**Description:** `docs/design/user-stories.md`: first run, daily session, wrong answer, review day, export/import, offline.
+
+**Acceptance:**
+- [ ] Stories map to spec screens.
+- [ ] Each has acceptance criteria.
+- [ ] No new scope.
+
+**Verify:** doc review.
+
+**Dependencies:** 6.
+
+**Files:** `docs/design/user-stories.md`.
+
+**Scope:** S.
+
+### Task 9: Design sketches + screen path
+
+**Description:** `docs/design/screens.md`: mobile-first wireframes for Today, Session, Summary, Themes, Settings; empty/error/feedback states; screen path diagram.
+
+**Acceptance:**
+- [ ] All 5 screens with states.
+- [ ] Russian labels; screen path; accessibility notes.
+
+**Verify:** doc review; compare with spec screens.
+
+**Dependencies:** 8.
+
+**Files:** `docs/design/screens.md`.
+
+**Scope:** M.
+
+### Checkpoint C1
+
+- [ ] Research and design docs reviewed.
+- [ ] Learning architecture and screen sketches approved.
+- [ ] Lesson map covers the 3 MVP lessons.
+
+## Phase 2: Foundation
+
+### Task 10: Domain types + SRS + tests
+
+**Description:** Implement `src/domain/types.ts`, `srs.ts`, `rng.ts`; table-driven tests for all transitions, first correct, wrong reset, and the interval cap.
+
+**Acceptance:**
+- [ ] Pure functions with injected `now`/RNG.
+- [ ] Tests cover every branch.
+- [ ] No imports outside `domain`.
+
+**Verify:** `npm test -- srs`; architecture test.
+
+**Dependencies:** 2, 6.
+
+**Files:** `src/domain/types.ts`, `src/domain/srs.ts`, `src/domain/rng.ts`, `src/domain/srs.test.ts`.
+
+**Scope:** M.
+
+### Task 11: Mastery + architecture test
+
+**Description:** Implement `mastery.ts` (two forms on two local days), theme mastery; add `architecture.test.ts`.
+
+**Acceptance:**
+- [ ] Tests for same-day passes, different-day passes, one form only, multiple passes.
+- [ ] Architecture test fails on forbidden imports.
+
+**Verify:** `npm test -- mastery architecture`.
+
+**Dependencies:** 10.
+
+**Files:** `src/domain/mastery.ts`, `src/domain/mastery.test.ts`, `src/domain/architecture.test.ts`.
+
+**Scope:** S/M.
+
+### Task 12: Content schema + validation + seed lesson
+
+**Description:** Define content types; add `validate.test.ts`; author lesson 1 (6 items, 2 forms each, original explanations, sources, SVG/placeholder assets).
+
+**Acceptance:**
+- [ ] Validation enforces all spec invariants.
+- [ ] Seed lesson validates.
+- [ ] No copied text; assets exist with alt text.
+
+**Verify:** `npm test -- content`; manual content review.
+
+**Dependencies:** 2, 7.
+
+**Files:** `src/content/types.ts`, `src/content/themes.ts`, `src/content/lessons/signs-1.ts`, `src/content/assets/...`, `src/content/validate.test.ts`.
+
+**Scope:** M.
+
+### Task 13: Storage repository + tests
+
+**Description:** `storage/` load/save progress, schema version, corrupt-data backup, export/import validation.
+
+**Acceptance:**
+- [ ] Round-trip; corrupt data backed up; invalid import rejected; unknown IDs ignored.
+- [ ] Tests cover branches.
+
+**Verify:** `npm test -- storage`.
+
+**Dependencies:** 2, 10.
+
+**Files:** `src/storage/progress.ts`, `src/storage/export.ts`, `src/storage/progress.test.ts`.
+
+**Scope:** M.
+
+### Task 14: App shell + hash router + state
+
+**Description:** Root, hash router, React context/reducer, load progress, screen state.
+
+**Acceptance:**
+- [ ] Routes to 5 screens; reload preserves route.
+- [ ] State initializes from storage; build passes.
+
+**Verify:** `npm run build`; manual navigation.
+
+**Dependencies:** 10, 12, 13.
+
+**Files:** `src/app/App.tsx`, `src/app/router.ts`, `src/app/state.tsx`, `src/main.tsx`.
+
+**Scope:** M.
+
+### Checkpoint C2
+
+- [ ] Domain, mastery, content, and storage tests pass.
+- [ ] App shell builds and routes.
+- [ ] Seed lesson validates.
+
+## Phase 3: First lesson
+
+### Task 15: Today screen + start session
+
+**Description:** Today screen with streak/XP/due/next lesson/CTA; empty state; start session action.
+
+**Acceptance:**
+- [ ] Renders correct states; CTA starts a session.
+- [ ] Russian strings; keyboard accessible.
+
+**Verify:** RTL test; manual check.
+
+**Dependencies:** 9, 14.
+
+**Files:** `src/ui/screens/Today.tsx`, `src/ui/screens/Today.test.tsx`, `src/strings.ts`.
+
+**Scope:** S/M.
+
+### Task 16: Session player + feedback
+
+**Description:** Question card, shuffled options, answer, instant feedback + explanation + source, progress, exit confirm.
+
+**Acceptance:**
+- [ ] Correct/wrong feedback; options shuffled.
+- [ ] Keyboard; feedback announced; exit confirm.
+- [ ] No business logic in UI.
+
+**Verify:** RTL test; manual check.
+
+**Dependencies:** 12, 14, 15.
+
+**Files:** `src/ui/screens/Session.tsx`, `src/ui/components/QuestionCard.tsx`, `src/ui/components/OptionButton.tsx`, `src/ui/screens/Session.test.tsx`.
+
+**Scope:** M.
+
+### Task 17: Summary screen
+
+**Description:** Summary with correct/wrong, XP, streak, learned, next due; return home.
+
+**Acceptance:**
+- [ ] Accurate counts; persisted state; Russian; accessible.
+
+**Verify:** RTL test; manual check.
+
+**Dependencies:** 16.
+
+**Files:** `src/ui/screens/Summary.tsx`, `src/ui/screens/Summary.test.tsx`.
+
+**Scope:** S.
+
+### Task 18: Gherkin e2e: first lesson
+
+**Description:** Feature + steps: first run → start → answer 6 items → summary → reload → progress persists.
+
+**Acceptance:**
+- [ ] Passes on a mobile viewport.
+- [ ] Stable selectors; no sleeps.
+
+**Verify:** `npm run e2e`.
+
+**Dependencies:** 17.
+
+**Files:** `e2e/features/first-lesson.feature`, `e2e/steps/first-lesson.steps.ts`, `e2e/steps/fixtures.ts`.
+
+**Scope:** M.
+
+### Checkpoint C3
+
+- [ ] First lesson playable end-to-end.
+- [ ] Progress persists across reload.
+- [ ] Gherkin scenario green.
+
+## Phase 4: PWA + deploy
+
+### Task 19: PWA manifest + service worker + offline
+
+**Description:** Configure `vite-plugin-pwa`, manifest (Russian, standalone, icons), precache app/content/SVGs.
+
+**Acceptance:**
+- [ ] Installable; offline after first load.
+- [ ] Updates apply on next launch; no mid-session reload.
+
+**Verify:** `npm run build`; `npm run preview` + manual install/offline check.
+
+**Dependencies:** 3, 18.
+
+**Files:** `vite.config.ts`, `public/icons/...`, `src/main.tsx`, `index.html`.
+
+**Scope:** S/M.
+
+### Task 20: GitHub Pages deploy + verify
+
+**Description:** Configure the base path and deploy workflow, enable Pages, verify the live URL.
+
+**Acceptance:**
+- [ ] Push to `main` deploys.
+- [ ] Live URL loads; assets resolve under `/learn-to-drive/`.
+
+**Verify:** Actions run; URL check.
+
+**Dependencies:** 3, 19.
+
+**Files:** `.github/workflows/deploy.yml`, `vite.config.ts`, `README.md`.
+
+**Scope:** S.
+
+### Task 21: Offline e2e + PWA check
+
+**Description:** Gherkin scenario: load, wait for the service worker, go offline, reload, app loads; Lighthouse PWA/installability check.
+
+**Acceptance:**
+- [ ] Offline reload passes.
+- [ ] Lighthouse PWA installable; no console errors.
+
+**Verify:** `npm run e2e`; Lighthouse.
+
+**Dependencies:** 19, 20.
+
+**Files:** `e2e/features/offline.feature`, `e2e/steps/offline.steps.ts`, `playwright.config.ts`.
+
+**Scope:** S.
+
+### Checkpoint C4
+
+- [ ] Deployed PWA installs.
+- [ ] Offline reload works.
+- [ ] No console errors on load.
+
+## Phase 5: Daily loop
+
+### Task 22: Session composition + in-session retry
+
+**Description:** Build the daily session: due reviews (cap 15) + next lesson (6 new); wrong answers reinsert once after 4 items.
+
+**Acceptance:**
+- [ ] Tests for due ordering, caps, new gating, reinsert, empty state.
+- [ ] E2E wrong answer reappears.
+
+**Verify:** `npm test -- session`; e2e.
+
+**Dependencies:** 11, 16.
+
+**Files:** `src/domain/session.ts`, `src/domain/session.test.ts`, `src/app/session.ts`.
+
+**Scope:** M.
+
+### Task 23: Mastery UI + Themes screen
+
+**Description:** Wire learned/mastery calculations to the UI; Themes list with progress bars.
+
+**Acceptance:**
+- [ ] Item learned only at 2 forms / 2 days; theme mastery correct.
+- [ ] Read-only; Russian.
+
+**Verify:** RTL test; manual check.
+
+**Dependencies:** 11, 14, 22.
+
+**Files:** `src/ui/screens/Themes.tsx`, `src/ui/screens/Themes.test.tsx`, `src/ui/components/ThemeRow.tsx`, `src/app/selectors.ts`.
+
+**Scope:** M.
+
+### Task 24: Settings + export/import/reset + corrupt data
+
+**Description:** Settings screen: export JSON, import with validation, reset double-confirm, about/sources; corrupt-data notice.
+
+**Acceptance:**
+- [ ] Export/import round-trip; invalid import rejected.
+- [ ] Reset requires confirmation; corrupt data backed up; tests.
+
+**Verify:** RTL test; manual check.
+
+**Dependencies:** 13, 14.
+
+**Files:** `src/ui/screens/Settings.tsx`, `src/ui/screens/Settings.test.tsx`, `src/storage/export.ts`, `src/app/state.tsx`.
+
+**Scope:** M.
+
+### Task 25: E2E daily loop scenarios
+
+**Description:** Gherkin: wrong-answer retry, day rollover via clock, export → reset → import.
+
+**Acceptance:**
+- [ ] Scenarios pass on mobile; no sleeps; stable selectors.
+
+**Verify:** `npm run e2e`.
+
+**Dependencies:** 18, 22, 23, 24.
+
+**Files:** `e2e/features/daily-loop.feature`, `e2e/features/storage.feature`, `e2e/steps/daily-loop.steps.ts`, `e2e/steps/storage.steps.ts`.
+
+**Scope:** M.
+
+### Checkpoint C5
+
+- [ ] Daily loop works end-to-end.
+- [ ] Wrong-answer retry and day rollover pass.
+- [ ] Export/import round-trip passes.
+
+## Phase 6: Content pipeline
+
+### Task 26: Content-extraction skill + pipeline docs
+
+**Description:** `.opencode/skills/content-extraction/SKILL.md` + `docs/content/pipeline.md`: extraction, paraphrase, item drafting, asset selection, validation, review handoff.
+
+**Acceptance:**
+- [ ] Step-by-step workflow; no-copy rules.
+- [ ] Output contract; review checklist; usable by a fresh agent.
+
+**Verify:** doc review; dry-run instructions.
+
+**Dependencies:** 7, 12.
+
+**Files:** `.opencode/skills/content-extraction/SKILL.md`, `docs/content/pipeline.md`, `docs/content/review-checklist.md`.
+
+**Scope:** M.
+
+### Task 27: Extract/draft lessons 2–3 + assets
+
+**Description:** Run the pipeline on the lesson map; author 12 items across 2 lessons with 2 forms each, original explanations, sources, SVG/placeholder assets.
+
+**Acceptance:**
+- [ ] 12 items validate; sources page-level.
+- [ ] No verbatim text; assets exist with alt text; integrated in curriculum order.
+
+**Verify:** `npm test -- content`; manual review.
+
+**Dependencies:** 26.
+
+**Files:** `src/content/lessons/...`, `src/content/assets/...`, `src/content/themes.ts`.
+
+**Scope:** M.
+
+### Task 28: Review agent + fixes + integrate
+
+**Description:** Run a separate review agent with the local PDFs; produce `docs/content/reviews/<batch>.md`; fix or reject issues; integrate approved items.
+
+**Acceptance:**
+- [ ] Every item reviewed; report has pass/fail + issues.
+- [ ] No copied text; fixes applied; content validation green.
+
+**Verify:** review report; `npm test -- content`.
+
+**Dependencies:** 27.
+
+**Files:** `docs/content/reviews/...`, `src/content/lessons/...`, `src/content/assets/...`.
+
+**Scope:** M.
+
+### Task 29: Licensing audit + content validation
+
+**Description:** Audit all shipped text/assets for originality and licensing; record licenses in `src/content/assets/LICENSE.md`; confirm `literature/` is absent from the repo.
+
+**Acceptance:**
+- [ ] No verbatim book text; no book/traced images.
+- [ ] Every third-party asset licensed; `git ls-files literature` empty; validation green.
+
+**Verify:** audit checklist; git command; `npm test`.
+
+**Dependencies:** 28.
+
+**Files:** `src/content/assets/LICENSE.md`, `docs/content/reviews/...`, `README.md`.
+
+**Scope:** S/M.
+
+### Checkpoint C6
+
+- [ ] 18 items across 2 themes validate.
+- [ ] Every batch has a review report.
+- [ ] Licenses recorded; `literature/` untracked.
+
+## Phase 7: Polish + release
+
+### Task 30: Accessibility pass
+
+**Description:** Keyboard/focus/contrast, ARIA, alt text, reduced motion, feedback announcements; test at 360px and desktop.
+
+**Acceptance:**
+- [ ] Keyboard operable; AA contrast; feedback announced.
+- [ ] No layout breaks at 360px/768px; alt text complete.
+
+**Verify:** manual keyboard/screen-reader spot check; axe/Lighthouse.
+
+**Dependencies:** 9, 25.
+
+**Files:** `src/ui/...`, `src/ui/styles/...`, `e2e/features/accessibility.feature`.
+
+**Scope:** M.
+
+### Task 31: UI polish + unslop review
+
+**Description:** Apply the unslop UI review: spacing, typography, hierarchy, motion, Russian copy; compare against the design sketches.
+
+**Acceptance:**
+- [ ] Matches the approved sketches; no generic/AI slop.
+- [ ] Consistent tokens; no one-off styles.
+
+**Verify:** visual review; design doc cross-check.
+
+**Dependencies:** 9, 30.
+
+**Files:** `src/ui/screens/...`, `src/ui/components/...`, `src/ui/styles/...`.
+
+**Scope:** M.
+
+### Task 32: Final e2e/coverage + release checklist
+
+**Description:** Run the full suite, coverage, build, and deploy; verify every spec success criterion; write the release checklist.
+
+**Acceptance:**
+- [ ] `npm test`, `npm run e2e`, `npm run build`, `npm run lint` pass.
+- [ ] Domain/storage branch coverage ≥90%.
+- [ ] All 12 spec success criteria checked.
+
+**Verify:** full command run; manual URL/PWA check.
+
+**Dependencies:** 21, 25, 29, 31.
+
+**Files:** `docs/release-checklist.md`, `README.md`, test files.
+
+**Scope:** S/M.
+
+### Checkpoint C7
+
+- [ ] All spec success criteria met.
+- [ ] Deployed PWA works offline.
+- [ ] Release checklist signed off.
+
+## Final Definition of Done
+
+- [ ] All spec success criteria met.
+- [ ] `literature/` untracked; no copied text/images.
+- [ ] Deployed PWA works offline.
+- [ ] Review reports and licenses recorded.
+- [ ] Human release approval.
