@@ -40,7 +40,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 1.
 
-**Files:** `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `src/App.test.tsx`, `e2e/features/smoke.feature`, `e2e/steps/smoke.steps.ts`.
+**Files:** `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `tests/App.test.tsx`, `e2e/features/smoke.feature`, `e2e/steps/smoke.steps.ts`.
 
 **Scope:** M.
 
@@ -191,7 +191,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 2, 6.
 
-**Files:** `src/domain/types.ts`, `src/domain/srs.ts`, `src/domain/rng.ts`, `src/domain/srs.test.ts`.
+**Files:** `src/domain/types.ts`, `src/domain/srs.ts`, `src/domain/rng.ts`, `tests/domain/srs.test.ts`.
 
 **Scope:** M.
 
@@ -207,7 +207,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 10.
 
-**Files:** `src/domain/mastery.ts`, `src/domain/mastery.test.ts`, `src/domain/architecture.test.ts`.
+**Files:** `src/domain/mastery.ts`, `tests/domain/mastery.test.ts`, `tests/domain/architecture.test.ts`.
 
 **Scope:** S/M.
 
@@ -216,15 +216,15 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Define content types; add `validate.test.ts`; author lesson 1 (6 items, 2 forms each, original explanations, sources, SVG/placeholder assets).
 
 **Acceptance:**
-- [ ] Validation enforces all spec invariants.
-- [ ] Seed lesson validates.
-- [ ] No copied text; assets exist with alt text.
+- [x] Validation enforces all spec invariants.
+- [x] Seed lesson validates.
+- [x] No copied text; assets exist with alt text.
 
 **Verify:** `npm test -- content`; manual content review.
 
 **Dependencies:** 2, 7.
 
-**Files:** `src/content/types.ts`, `src/content/themes.ts`, `src/content/lessons/signs-1.ts`, `src/content/assets/...`, `src/content/validate.test.ts`.
+**Files:** `src/content/types.ts`, `src/content/themes.ts`, `src/content/lessons/signs-1.ts`, `src/content/assets/...`, `tests/content/validate.test.ts`.
 
 **Scope:** M.
 
@@ -240,7 +240,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Dependencies:** 2, 10.
 
-**Files:** `src/storage/progress.ts`, `src/storage/export.ts`, `src/storage/progress.test.ts`.
+**Files:** `src/storage/progress.ts`, `src/storage/export.ts`, `tests/storage/progress.test.ts`.
 
 **Scope:** M.
 

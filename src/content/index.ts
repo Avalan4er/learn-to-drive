@@ -11,4 +11,5 @@ export type {
   Theme,
 } from "./types";
 export { assetPath } from "./types";
+export { contentVersion } from "./version";
 export { items, lessons, themes };
