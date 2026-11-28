@@ -54,6 +54,29 @@ test("a correct answer is graded and explained", () => {
   ).toBeInTheDocument();
 });
 
+test("focus moves to the options of the next question", () => {
+  render(
+    <Session
+      questions={questions}
+      onAnswer={vi.fn()}
+      onDone={vi.fn()}
+      onExit={vi.fn()}
+    />,
+  );
+  expect(focusedInOptions()).toBe(true);
+  pickAnswer(true);
+  fireEvent.click(screen.getByRole("button", { name: strings.session.next }));
+  expect(focusedInOptions()).toBe(true);
+});
+
+function focusedInOptions() {
+  const active = document.activeElement;
+  return (
+    active instanceof HTMLButtonElement &&
+    screen.getByRole("group").contains(active)
+  );
+}
+
 test("a wrong answer re-asks the item in another form four steps later", () => {
   const onAnswer = vi.fn();
   render(

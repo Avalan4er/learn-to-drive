@@ -1,5 +1,6 @@
-import { lessons } from "../content/index";
-import type { Lesson } from "../content/types";
+import { lessons, themes } from "../content/index";
+import type { Lesson, Theme } from "../content/types";
+import { themeProgress } from "../domain/mastery";
 import { dueItems, nextDueAt } from "../domain/srs";
 import type { Progress, Timestamp } from "../domain/types";
 
@@ -22,4 +23,19 @@ export function nextReview(
   now: Timestamp,
 ): Timestamp | null {
   return nextDueAt(progress.items, now);
+}
+
+export type ThemeRow = { theme: Theme; learned: number; total: number };
+
+/** Themes in curriculum order with learned/total from their lessons' items. */
+export function themeRows(progress: Progress): ThemeRow[] {
+  return [...themes]
+    .sort((a, b) => a.order - b.order)
+    .map((theme) => {
+      const itemIds = lessons
+        .filter((lesson) => lesson.themeId === theme.id)
+        .flatMap((lesson) => lesson.itemIds);
+      const { learned, total } = themeProgress(itemIds, progress);
+      return { theme, learned, total };
+    });
 }

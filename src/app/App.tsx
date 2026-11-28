@@ -1,13 +1,17 @@
 import { useState } from "react";
-import { items, lessons } from "../content/index";
+import { contentVersion, items, lessons } from "../content/index";
 import { buildSession, type Question } from "../domain/session";
 import { grade, newItem } from "../domain/srs";
 import { type Progress, XP_PER_CORRECT, XP_PER_SESSION } from "../domain/types";
+import { exportJson, parseImport } from "../storage/export";
+import { emptyProgress } from "../storage/progress";
 import { strings } from "../strings";
 import { Session, type SessionStats } from "../ui/screens/Session";
+import { Settings } from "../ui/screens/Settings";
 import { Summary } from "../ui/screens/Summary";
+import { Themes } from "../ui/screens/Themes";
 import { Today } from "../ui/screens/Today";
-import { href, navigate, type Route, useRoute } from "./router";
+import { href, navigate, useRoute } from "./router";
 import { AppProvider, useApp } from "./state";
 
 /** The queue is built once per visit, from the progress at entry. */
@@ -35,9 +39,15 @@ function SessionFrame({
   );
 }
 
-/** Themes and Settings arrive in tasks 23–24. */
-function placeholder(route: Route) {
-  return <p>{strings.screens[route]}</p>;
+function downloadProgress(progress: Progress) {
+  const url = URL.createObjectURL(
+    new Blob([exportJson(progress, Date.now())], { type: "application/json" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ltd-progress.json";
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 function Shell() {
@@ -73,6 +83,16 @@ function Shell() {
     navigate("summary");
   }
 
+  function importProgress(raw: string) {
+    const result = parseImport(
+      raw,
+      items.map((item) => item.id),
+    );
+    if ("error" in result) return false;
+    dispatch(result.progress);
+    return true;
+  }
+
   return (
     <div className="app">
       {corrupted && <p role="status">{strings.corruptNotice}</p>}
@@ -103,8 +123,15 @@ function Shell() {
           onReady={() => navigate("today")}
         />
       )}
-      {route === "themes" && placeholder("themes")}
-      {route === "settings" && placeholder("settings")}
+      {route === "themes" && <Themes progress={progress} />}
+      {route === "settings" && (
+        <Settings
+          contentVersion={contentVersion}
+          onExport={() => downloadProgress(progress)}
+          onImport={importProgress}
+          onReset={() => dispatch(emptyProgress(contentVersion, Date.now()))}
+        />
+      )}
       <nav aria-label={strings.navLabel}>
         {(["today", "themes", "settings"] as const).map((target) => (
           <a

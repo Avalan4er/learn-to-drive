@@ -47,6 +47,26 @@ export const strings = {
     ready: "Готово",
     none: "Занятие ещё не завершено",
   },
+  themes: {
+    noContent: "0/0 · контент ещё не готов",
+    count: (learned: number, total: number) => `${learned}/${total}`,
+  },
+  settings: {
+    progressTitle: "Прогресс",
+    export: "Скачать прогресс",
+    import: "Загрузить из файла",
+    imported: "Прогресс загружен",
+    importFailed: "Файл нечитаем — ничего не изменено",
+    resetTitle: "Очистить прогресс",
+    reset: "Очистить",
+    resetConfirm1: "Очистить весь прогресс?",
+    resetConfirm2: "Уверены? Это удалит все ответы и серии.",
+    confirmContinue: "Да, очистить",
+    cancel: "Отменить",
+    aboutTitle: "О приложении",
+    aboutLine: "Учебник по ПДД для понимания.",
+    version: (v: string) => `Версия контента ${v}`,
+  },
 } as const;
 
 /** Russian count agreement. */

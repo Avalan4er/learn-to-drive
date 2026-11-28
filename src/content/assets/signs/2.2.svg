@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
   <title>Знак 2.2</title>
-  <polygon points="100,184 10,30 190,30" fill="#C4302B" />
-  <polygon points="100,170 24,44 176,44" fill="#FFFFFF" />
+  <polygon points="10,22 190,22 100,178" fill="#C4302B" />
+  <polygon points="26,36 174,36 100,164" fill="#FFFFFF" />
 </svg>

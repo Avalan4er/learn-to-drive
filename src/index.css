@@ -6,7 +6,9 @@
   --bg: #14171a;
   --line: #3a4249;
   --accent: #5fb0de;
+  --accent-hover: #7cc0e8;
   --on-accent: #14171a;
+  --surface-hover: #262c33;
   --correct: #6fd08c;
   --wrong: #f28b7c;
   --radius: 10px;
@@ -67,7 +69,13 @@ button {
 }
 
 button:hover {
-  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+/* Focus is a ring, not a border, so a clicked button never keeps a highlight. */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .cta {
@@ -76,6 +84,10 @@ button:hover {
   color: var(--on-accent);
   text-align: center;
   width: 100%;
+}
+
+.cta:hover {
+  background: var(--accent-hover);
 }
 
 /* De-emphasised actions (exit the session), never confused with answer options. */
@@ -105,10 +117,29 @@ button:hover {
   gap: 8px;
 }
 
+/* The value must fill the track exactly: the UA default insets it by a pixel. */
 progress {
+  appearance: none;
   width: 100%;
   height: 6px;
-  accent-color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--line);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 2px;
+}
+
+progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 2px;
 }
 
 .correct {
@@ -139,10 +170,35 @@ nav {
 
 nav a {
   color: var(--accent);
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
 }
 
 nav a[aria-current="page"] {
   color: var(--ink);
+}
+
+.themes {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.themes h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+
+/* Actions that sit side by side (export / import). */
+.row {
+  display: flex;
+  gap: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {

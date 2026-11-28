@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { items } from "../../content/index";
 import type { Form, Item } from "../../content/types";
 import { shuffle } from "../../domain/rng";
@@ -44,6 +44,13 @@ export function Session({
       content === undefined ? [] : shuffle(content.form.options, Math.random),
     [content],
   );
+  const optionsRef = useRef<HTMLFieldSetElement>(null);
+  // Focus lands on the answer list for every question, so the button just
+  // clicked never keeps a highlight.
+  useEffect(() => {
+    if (picked !== null || options.length === 0) return;
+    optionsRef.current?.querySelector("button")?.focus();
+  }, [picked, options]);
   if (current === undefined) return null;
   if (content === undefined) throw new Error(`Unknown form: ${current.formId}`);
 
@@ -110,7 +117,11 @@ export function Session({
         {form.prompt}
       </p>
       {picked === null ? (
-        <fieldset className="options" aria-labelledby={promptId}>
+        <fieldset
+          ref={optionsRef}
+          className="options"
+          aria-labelledby={promptId}
+        >
           {options.map((option) => (
             <button
               key={option.id}
