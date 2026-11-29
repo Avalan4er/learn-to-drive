@@ -20,11 +20,12 @@ Reference books are read locally and their extracts stay in `literature/` (gitig
    - Image forms need `image` and `imageAlt`; alt text describes the drawing only, never the answer.
    - `explanation` is one original line shown after every answer.
    - Distractors are plausible neighbours of the same family (a similar sign, a reversed obligation), never obviously absurd, and never a rephrasing of the answer.
-3. **Draw assets** in `src/content/assets/{signs,scenes,markings}/<id>.svg`: `viewBox="0 0 200 200"`, ink centred in the box, palette consistent with existing assets, `<title>` in Russian. Add each id to `src/content/assets/LICENSE.md`.
-4. **Register** the lesson and items in `src/content/lessons/index.ts`, set `Lesson.order` and `themeId`, and bump `contentVersion` in `src/content/version.ts`.
-5. **Validate**: `npm test`, `npx tsc --noEmit`, `npm run lint`. The content test enforces every invariant above and that each referenced asset file exists and is licensed.
-6. **Review**: run `npm run visual` and read the new screenshots (sign geometry centred, alt text truthful, prompt readable at 360px). Then the checklist below.
-7. **Commit** the batch as one commit; update `tasks/todo.md` and the lesson map.
+3. **Draw assets** in `src/content/assets/{signs,scenes,markings}/<id>.svg`: signs and markings use `viewBox="0 0 200 200"` with the ink centred in the box; top-down scenes use `viewBox="0 0 320 200"`. Palette consistent with existing assets, `<title>` in Russian. Add each id to `src/content/assets/LICENSE.md`.
+4. **Compare each asset with the original figure — mandatory.** Render the new SVG and the reference figure of the same sign/marking side by side (extract the figure as an image from `literature/`; every render goes in `.scratch/`, which is gitignored — never inside the repo tree, never in the system temp folder). Compare the shape family (circle vs square vs triangle vs octagon), border and field colours, proportions, and the direction of any arrow or diagonal, then fix the SVG until it matches. A learner memorises the silhouette, so a wrong shape is a rule error, not a cosmetic one. Record the per-asset comparison in the review report (`docs/content/reviews/<batch>.md`); an asset that was never compared is a blocking issue.
+5. **Register** the lesson and items in `src/content/lessons/index.ts`, set `Lesson.order` and `themeId`, and bump `contentVersion` in `src/content/version.ts`.
+6. **Validate**: `npm test`, `npx tsc --noEmit`, `npm run lint`. The content test enforces every invariant above and that each referenced asset file exists and is licensed.
+7. **Review**: run `npm run visual` and read the new screenshots (sign geometry centred, alt text truthful, prompt readable at 360px). Then the checklist below.
+8. **Commit** the batch as one commit; update `tasks/todo.md` and the lesson map.
 
 ## Handoff to a reviewing agent
 

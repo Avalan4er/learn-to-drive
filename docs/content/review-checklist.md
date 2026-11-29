@@ -17,6 +17,7 @@ Per batch. A reviewer answers each line; anything unresolved blocks the commit.
 
 ## Images
 - [ ] Image forms have `image` + `imageAlt`; alt describes the drawing, never the answer.
+- [ ] Each new asset was compared side by side with the original figure (rendered locally, gitignored): shape family, colours, proportions, arrow/diagonal direction. Findings recorded in the review report.
 - [ ] Every referenced asset file exists; each id is listed in `assets/LICENSE.md`.
 - [ ] SVG ink centred in the box (the visual test asserts ±1px), Russian `<title>`.
 - [ ] Signs follow GOST shape and colour; no book illustration traced.

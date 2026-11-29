@@ -11,6 +11,7 @@ test-results/
 .opencode/skills/*
 !.opencode/skills/content-extraction/
 .venv-tools/
+.scratch/
 .env
 .DS_Store
 

@@ -12,6 +12,7 @@
       "!.opencode",
       "!.venv-tools",
       "!literature",
+      "!.scratch",
       "!**/*.md"
     ]
   },
