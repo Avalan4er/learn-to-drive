@@ -193,3 +193,17 @@ describe("rng", () => {
     expect(shuffle(["only"], mulberry32(1))).toEqual(["only"]);
   });
 });
+
+describe("defensive edges", () => {
+  test("intervalFor clamps out-of-range steps and NaN to a real interval", () => {
+    expect(intervalFor(-3)).toBe(INTERVALS_MS[0]);
+    expect(intervalFor(INTERVALS_MS.length)).toBe(
+      INTERVALS_MS[INTERVALS_MS.length - 1],
+    );
+    expect(intervalFor(Number.NaN)).toBe(DAY);
+  });
+
+  test("pickForm throws when an item has no forms", () => {
+    expect(() => pickForm([], {})).toThrow("item has no forms");
+  });
+});

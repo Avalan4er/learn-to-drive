@@ -23,7 +23,7 @@ export const INTERVALS_MS = [
 /** Interval for a step, clamped to the last one. */
 export function intervalFor(step: number): Timestamp {
   const index = Math.min(Math.max(step, 0), INTERVALS_MS.length - 1);
-  return INTERVALS_MS[index] ?? INTERVALS_MS[INTERVALS_MS.length - 1] ?? DAY;
+  return INTERVALS_MS[index] ?? DAY;
 }
 
 export function newItem(itemId: ItemId, now: Timestamp): ItemProgress {

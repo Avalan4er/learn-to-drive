@@ -506,8 +506,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Run a separate review agent with the local PDFs; produce `docs/content/reviews/<batch>.md`; fix or reject issues; integrate approved items.
 
 **Acceptance:**
-- [ ] Every item reviewed; report has pass/fail + issues.
-- [ ] No copied text; fixes applied; content validation green.
+- [x] Every item reviewed; report has pass/fail + issues.
+- [x] No copied text; fixes applied; content validation green.
 
 **Verify:** review report; `npm test -- content`.
 
@@ -522,8 +522,8 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Audit all shipped text/assets for originality and licensing; record licenses in `src/content/assets/LICENSE.md`; confirm `literature/` is absent from the repo.
 
 **Acceptance:**
-- [ ] No verbatim reference text; no scanned or traced images.
-- [ ] Every third-party asset licensed; `git ls-files literature` empty; validation green.
+- [x] No verbatim reference text; no scanned or traced images.
+- [x] Every third-party asset licensed; `git ls-files literature` empty; validation green.
 
 **Verify:** audit checklist; git command; `npm test`.
 
@@ -535,9 +535,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C6
 
-- [ ] 18 items across 2 themes validate.
-- [ ] Every batch has a review report.
-- [ ] Licenses recorded; `literature/` untracked.
+- [x] 18 items across 3 themes validate.
+- [x] Every batch has a review report.
+- [x] Licenses recorded; `literature/` untracked.
 
 ## Phase 7: Polish + release
 

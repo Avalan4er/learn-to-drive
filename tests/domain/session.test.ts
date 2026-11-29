@@ -129,3 +129,22 @@ describe("insertRetry", () => {
     expect(out).toEqual(queue);
   });
 });
+
+describe("content mismatches", () => {
+  test("ids the shipped content no longer has are dropped from the queue", () => {
+    const progress: Progress = {
+      ...emptyProgress("2026.11"),
+      items: {
+        "gone.1": {
+          itemId: "gone.1",
+          step: 1,
+          dueAt: NOW - DAY,
+          lapses: 0,
+          passes: {},
+        },
+      },
+    };
+    const lessons = [{ id: "l-gone", order: 1, itemIds: ["gone.2"] }];
+    expect(buildSession(progress, lessons, [], NOW)).toEqual([]);
+  });
+});

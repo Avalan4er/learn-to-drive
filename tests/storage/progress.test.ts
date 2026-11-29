@@ -83,6 +83,27 @@ describe("load and save", () => {
     );
     expect(loadProgress().corrupted).toBe(true);
   });
+
+  test("malformed item, streak and envelope fields are rejected", () => {
+    const base = progressFixture();
+    const item = base.items["sign.3.1"];
+    const broken: Record<string, unknown>[] = [
+      { ...base, items: { "sign.3.1": { ...item, step: 1.5 } } },
+      { ...base, items: { "sign.3.1": { ...item, lapses: -0.5 } } },
+      { ...base, items: { "sign.3.1": { ...item, passes: { a: "now" } } } },
+      { ...base, items: "not a record" },
+      { ...base, contentVersion: 7 },
+      { ...base, sessionsCompleted: 6.5 },
+      { ...base, streak: { current: 4.5, lastStudyDate: "2026-11-28" } },
+      { ...base, streak: { current: 4 } },
+    ];
+    for (const value of broken) {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(value));
+      expect(loadProgress()).toEqual({ progress: null, corrupted: true });
+    }
+    // Backup keys share Date.now(), so one backup per millisecond is enough.
+    expect(corruptKeys().length).toBeGreaterThanOrEqual(1);
+  });
 });
 
 describe("export and import", () => {
