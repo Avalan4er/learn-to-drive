@@ -1,0 +1,32 @@
+# AGENTS.md
+
+Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `localStorage` is the only database (`ltd.v1.progress`) — no backend, no accounts, no sync. Deploy: GitHub Actions → Pages under `/learn-to-drive/`.
+
+## Commands
+
+- `npm run lint` (Biome — markdown and `.opencode`/`literature` are excluded), `npx tsc --noEmit`, `npm test`, `npm run test:coverage`.
+- `npm run e2e` = build → `bddgen` → Playwright against `npm run preview` (`localhost:4173/learn-to-drive/`). Single scenario: `npx bddgen && npx playwright test <file> -g "<scenario>"`. Playwright owns port 4173 — kill any preview server started manually first.
+- `npm run visual` / `npm run visual:update` — screenshot regression, **local only, never CI**. Baselines are gitignored and OS-suffixed (`*-win32.png`); re-baseline after any intentional UI change or they fail.
+- CI runs lint → test → build only. e2e and visual are not part of it.
+
+## Structure
+
+- `src/domain` is pure: every import must stay inside that folder (enforced by `tests/domain/architecture.test.ts`). Time and RNG are function parameters, never read from globals — this is what makes the clock-based tests possible.
+- Dependency direction `ui → app → domain`; `app` may also import `storage` and `content`; `ui` holds no business rules.
+- All Russian UI text lives in `src/strings.ts`; lesson data and SVG assets in `src/content`. Tests mirror `src/` under `tests/` — never inside `src/`.
+- `tsconfig.json` excludes `tests/e2e` and `tests/visual`: Playwright files are run, not type-checked.
+- `index.html` must stay at the repo root — Vite requires `<root>/index.html` as the build entry.
+
+## Content batches
+
+- Register lessons and items in `src/content/lessons/index.ts`, set `themeId` and `order`, bump `contentVersion` (`src/content/version.ts`), and list every new asset id in `src/content/assets/LICENSE.md`.
+- `tests/content/validate.test.ts` enforces: ≥2 forms of different kinds per item, 3–4 options with unique texts and exactly one `answerId`, image forms need `image` + `imageAlt` (alt describes the drawing, never the answer), every referenced asset file exists and is licensed. `assetPath` supports kinds `sign`, `scene`, `marking` only.
+- Never name a book, author, or page in a tracked file. Reference extracts stay in gitignored `literature/`; shipped text is original paraphrase. Workflow and checklist: `docs/content/pipeline.md`, `docs/content/review-checklist.md`.
+
+## Gotchas
+
+- `playwright-bdd` step texts must be unique across all files in `tests/e2e/steps/`; a duplicate breaks generation.
+- `tests/visual/screens.spec.ts` stubs `Math.random` with a fixed seed so option order is reproducible — do not remove it.
+- Adding a lesson changes Today's state and the Themes counts: the e2e assertions («Новый урок: …», number of empty themes) and the visual baselines must be updated in the same change.
+- Day-rollover scenarios use `context.clock.install()` + `fastForward`, never sleeps.
+- Corrupt stored progress is moved to `ltd.v1.progress.corrupt.<ts>` and never silently wiped; keep that behaviour.
