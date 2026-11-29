@@ -97,43 +97,46 @@ function Shell() {
 
   return (
     <div className="app">
-      {corrupted && <p role="status">{strings.corruptNotice}</p>}
-      <h1>{strings.screens[route]}</h1>
-      {route === "today" && (
-        <Today
-          progress={progress}
-          now={Date.now()}
-          onStart={() => navigate("session")}
-        />
-      )}
-      {route === "session" && (
-        <SessionFrame
-          progress={progress}
-          onAnswer={answer}
-          onDone={finish}
-          onExit={() => navigate("today")}
-        />
-      )}
-      {route === "summary" && (
-        <Summary
-          stats={lastSession}
-          xp={
-            lastSession === null
-              ? 0
-              : lastSession.correct * XP_PER_CORRECT + XP_PER_SESSION
-          }
-          onReady={() => navigate("today")}
-        />
-      )}
-      {route === "themes" && <Themes progress={progress} />}
-      {route === "settings" && (
-        <Settings
-          contentVersion={contentVersion}
-          onExport={() => downloadProgress(progress)}
-          onImport={importProgress}
-          onReset={() => dispatch(emptyProgress(contentVersion))}
-        />
-      )}
+      {/* One main landmark; nav is the other. axe reports content outside landmarks. */}
+      <main>
+        {corrupted && <p role="status">{strings.corruptNotice}</p>}
+        <h1>{strings.screens[route]}</h1>
+        {route === "today" && (
+          <Today
+            progress={progress}
+            now={Date.now()}
+            onStart={() => navigate("session")}
+          />
+        )}
+        {route === "session" && (
+          <SessionFrame
+            progress={progress}
+            onAnswer={answer}
+            onDone={finish}
+            onExit={() => navigate("today")}
+          />
+        )}
+        {route === "summary" && (
+          <Summary
+            stats={lastSession}
+            xp={
+              lastSession === null
+                ? 0
+                : lastSession.correct * XP_PER_CORRECT + XP_PER_SESSION
+            }
+            onReady={() => navigate("today")}
+          />
+        )}
+        {route === "themes" && <Themes progress={progress} />}
+        {route === "settings" && (
+          <Settings
+            contentVersion={contentVersion}
+            onExport={() => downloadProgress(progress)}
+            onImport={importProgress}
+            onReset={() => dispatch(emptyProgress(contentVersion))}
+          />
+        )}
+      </main>
       <nav aria-label={strings.navLabel}>
         {(["today", "themes", "settings"] as const).map((target) => (
           <a

@@ -546,8 +546,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Keyboard/focus/contrast, ARIA, alt text, reduced motion, feedback announcements; test at 360px and desktop.
 
 **Acceptance:**
-- [ ] Keyboard operable; AA contrast; feedback announced.
-- [ ] No layout breaks at 360px/768px; alt text complete.
+- [x] Keyboard operable; AA contrast; feedback announced.
+- [x] No layout breaks at 360px/768px; alt text complete.
+- Screen reader (NVDA) pass not run — recorded as untested, not verified. axe-core + keyboard scenarios are automated in e2e.
 
 **Verify:** manual keyboard/screen-reader spot check; axe/Lighthouse.
 

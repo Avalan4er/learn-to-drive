@@ -27,6 +27,7 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 
 ## Gotchas
 
+- `npm run e2e` also audits every screen with axe-core (`tests/e2e/features/accessibility.feature`); the audit must stay violation-free, so new UI needs landmarks, visible focus and real labels.
 - `playwright-bdd` step texts must be unique across all files in `tests/e2e/steps/`; a duplicate breaks generation.
 - `tests/visual/screens.spec.ts` stubs `Math.random` with a fixed seed so option order is reproducible — do not remove it.
 - Adding a lesson changes Today's state and the Themes counts: the e2e assertions («Новый урок: …», number of empty themes) and the visual baselines must be updated in the same change.
