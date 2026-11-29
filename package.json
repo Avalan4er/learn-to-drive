@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "coverage:content": "node scripts/coverage-report.mjs",
     "e2e": "npm run build && bddgen && playwright test",
     "visual": "npm run build && playwright test --config playwright.visual.config.ts",
     "visual:update": "npm run build && playwright test --config playwright.visual.config.ts --update-snapshots",

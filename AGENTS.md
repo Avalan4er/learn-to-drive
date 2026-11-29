@@ -6,6 +6,7 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 
 - `npm run lint` (Biome — markdown and `.opencode`/`literature` are excluded), `npx tsc --noEmit`, `npm test`, `npm run test:coverage`.
 - `npm run test:coverage` fails below 90% branch coverage for `src/domain` and `src/storage` (thresholds in `vitest.config.ts`).
+- `npm run coverage:content` counts ПДД clause/sign/marking coverage in `src/content/lessons` against the gitignored `literature/extract/pdd-fingers.txt`; full report lands in `.scratch/coverage-report.txt`.
 - `npm run e2e` = build → `bddgen` → Playwright against `npm run preview` (`localhost:4173/learn-to-drive/`). Single scenario: `npx bddgen && npx playwright test <file> -g "<scenario>"`. Playwright owns port 4173 — kill any preview server started manually first.
 - `npm run visual` / `npm run visual:update` — screenshot regression, **local only, never CI**. Baselines are gitignored and OS-suffixed (`*-win32.png`); re-baseline after any intentional UI change or they fail.
 - CI runs lint → coverage → build → e2e (chromium installed in the workflow). Visual is not part of CI.

@@ -599,6 +599,53 @@ Theme: Console (Hallmark) — graphite ground in three steps, hairline panels, a
 - [x] Deployed PWA works offline.
 - [ ] Release checklist signed off — waiting on human approval.
 
+## Phase 8: Close the knowledge gaps
+
+### Task 33: Lessons for the uncovered ПДД chapters
+
+**Description:** Extract and ship the source material our 78 items do not teach yet. Counted by `npm run coverage:content` (report in `.scratch/coverage-report.txt`; needs the gitignored `literature/extract/`).
+
+Chapters 1–26: 55 of 201 clauses taught (27%).
+
+- Zero coverage (63 clauses): 3 спецсигналы (6), 4 пешеходы (8), 5 пассажиры (2), 15 ж/д переезды (5), 16 автомагистрали (3), 18 приоритет маршрутных ТС (3), 19 внешние световые приборы (11), 20 буксировка (5), 21 учебная езда (6), 23 перевозка грузов (5), 24 велосипедисты/мопеды/СИМ (13), 25 гужевые повозки (6), 26 нормы времени (4).
+- Near zero: 8 начало движения и маневрирование (1/12 — сигналы поворота, перестроение, разворот, задний ход), 9 расположение на дороге (2/13), 14 пешеходные переходы (1/7 — «уступить пешеходам»), 22 перевозка людей (1/10), 1 общие положения (1/7), 11 обгон (3/7).
+- Appendices: signs 20/239 drawn or named (12 assets) — nothing from 6.x информационные and 7.x сервисные; plates 8.x 8/71; markings 9 of 33 families, vertical 2.x 0/7.
+
+Group the new lessons into existing themes (lights ← 3.x/19.x; intersections ← 14.x/15.x/18.x; maneuvers ← 8.x/9.x/11.x/20.x; documents ← 5.x/22.x/23.x/21.x; speed ← 16.x/24.x) and add a new theme only where a group does not fit.
+
+**Acceptance:**
+- [ ] Every zero-coverage chapter group has at least one lesson, or is explicitly deferred with a reason in `docs/content/reviews/`.
+- [ ] Overall clause coverage ≥60% (`npm run coverage:content`).
+- [ ] New lessons registered (`themeId`, `order`), `contentVersion` bumped, assets licensed, batch review report written.
+- [ ] Content validation green; adding a lesson updates Today/Themes e2e assertions and visual baselines in the same change.
+
+**Verify:** `npm run coverage:content`, `npm test`, `npm run e2e`, `npm run visual`.
+
+**Dependencies:** 26, 29.
+
+**Files:** `src/content/lessons/...`, `src/content/assets/...`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/...`.
+
+**Scope:** L (one batch per chapter group, in the order above).
+
+### Task 34: «Сообщить об ошибке» → prefilled GitHub issue
+
+**Description:** A link on each question in the session that opens a new GitHub issue prefilled with the lesson data, so a learner can report a wrong fact without leaving the app. The smallest version is one `<a>` whose `href` is built by `encodeURIComponent`: `https://github.com/Avalan4er/learn-to-drive/issues/new?labels=content-bug&title=…&body=…` — no backend, no stored state, nothing sent anywhere else (the PWA stays offline-capable; the link simply isn't usable without network).
+
+Body carries: lesson id + title, item id + concept, the prompt, all option texts, the stored `answerId`, `imageAlt` when the form has an image, and `contentVersion`.
+
+**Acceptance:**
+- [ ] Link present on the question screen, real `<a>` with visible focus and a Russian label in `src/strings.ts`; axe audit stays violation-free.
+- [ ] Prefilled title/body contain the ids and texts above (asserted on the rendered `href` in `tests/ui/Session.test.tsx`).
+- [ ] `content-bug` label created in the repo (GitHub ignores unknown labels).
+
+**Verify:** unit test on the href; `npm run e2e` (accessibility scenario); manual click-through to a draft issue.
+
+**Dependencies:** 16, 30.
+
+**Files:** `src/ui/screens/Session.tsx`, `src/strings.ts`, `tests/ui/Session.test.tsx`.
+
+**Scope:** S.
+
 ## Final Definition of Done
 
 - [x] All spec success criteria met (`docs/release-checklist.md`).

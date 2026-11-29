@@ -1,0 +1,273 @@
+/**
+ * Counts how much of the source ПДД is taught by src/content/lessons.
+ * `npm run coverage:content` — needs the gitignored literature/extract/ locally.
+ * shortcut: appendix line ranges are fixed for the current pdd-fingers.txt extract;
+ * re-check them if the extract is regenerated.
+ */
+import fs from "node:fs";
+
+const extract = fs
+  .readFileSync("literature/extract/pdd-fingers.txt", "utf8")
+  .split(/\r?\n/);
+
+// --- ПДД chapters 1..26: lines 75..4976 ---
+const chap = [];
+for (let i = 74; i <= 4975; i++) {
+  const m = extract[i].match(/^\s*(\d{1,2})\.\s*[А-ЯЁ]/);
+  if (m) chap.push({ n: Number(m[1]), from: i });
+}
+const clauseRe =
+  /(?<![\d.])\b(\d{1,2})\.(\d{1,2}(?:\.\d{1,2})?)\s*(\(\d+\))?\.[\sА-ЯЁ]/g;
+const srcClauses = {};
+for (let c = 0; c < chap.length; c++) {
+  const to = c + 1 < chap.length ? chap[c + 1].from - 1 : 4975;
+  for (let i = chap[c].from; i <= to; i++) {
+    for (const m of extract[i].matchAll(clauseRe)) {
+      if (Number(m[1]) !== chap[c].n) continue;
+      srcClauses[`${m[1]}.${m[2]}${m[3] ?? ""}`] = chap[c].n;
+    }
+  }
+}
+
+// numbers + only ranges written explicitly as "a-b" in the same family
+const NUM_RE = /(?<![\d."])\b(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\b/g;
+const RANGE_RE =
+  /(?<![\d."])\b(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\s*[\u2013-]\s*(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\b/g;
+function expandRange(a, b) {
+  const x = a.split(".");
+  const y = b.split(".");
+  if (
+    x.length !== y.length ||
+    x.slice(0, -1).join(".") !== y.slice(0, -1).join(".")
+  )
+    return [a, b];
+  const ids = [];
+  for (let k = Number(x[x.length - 1]); k <= Number(y[y.length - 1]); k++)
+    ids.push(`${x.slice(0, -1).join(".")}.${k}`);
+  return ids;
+}
+
+// --- sign appendix: lines 4977..7017 ---
+// A sign number counts when it heads a titled entry: "N <Title>" (or "N, N <Title>",
+// or an explicit range "N-M" whose right side heads an entry).
+const signSet = new Set();
+for (let i = 4976; i <= 7016; i++) {
+  const line = extract[i];
+  if (!line.includes("\u00AB")) continue;
+  const anchored = (before) =>
+    before === "" || /[-\u2013,]$/.test(before) || /\b\u0438$/.test(before);
+  for (const m of line.matchAll(RANGE_RE)) {
+    if (anchored(line.slice(0, m.index).trimEnd()))
+      for (const id of expandRange(m[1], m[2])) signSet.add(id);
+  }
+  const re = /(?<![\d."])\b(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)/g;
+  for (const m of line.matchAll(re)) {
+    if (
+      anchored(line.slice(0, m.index).trimEnd()) ||
+      /^\s*\u00AB/.test(line.slice(m.index + m[0].length))
+    )
+      signSet.add(m[1]);
+  }
+}
+const plates = [...signSet].filter((s) => s.startsWith("8."));
+const mainSigns = [...signSet].filter((s) => !s.startsWith("8."));
+
+// --- markings appendix: lines 7018..7283 ---
+const markRaw = [];
+for (let i = 7017; i <= 7282; i++) {
+  const m = extract[i].match(/^\s*(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)/);
+  if (m) markRaw.push(m[1]);
+}
+const fam = (id) => id.split(".").slice(0, 2).join(".");
+const markFams = new Set(
+  markRaw.map(fam).filter((f) => f.startsWith("1.") || f.startsWith("2.")),
+);
+
+// --- taught ids from lesson files ---
+const files = fs
+  .readdirSync("src/content/lessons")
+  .filter((f) => f.endsWith(".ts"));
+const taughtSigns = new Set();
+const taughtMarking = new Set();
+const isSignCtx = (before, id) =>
+  /\u0437\u043d\u0430\u043a|\u0442\u0430\u0431\u043b\u0438\u0447\u043a/.test(
+    before,
+  ) || !id.startsWith("1.");
+for (const f of files) {
+  const text = fs.readFileSync(`src/content/lessons/${f}`, "utf8");
+  for (const m of text.matchAll(/kind:\s*"(\w+)",\s*id:\s*"([\d.]+)"/g)) {
+    if (m[1] === "sign") taughtSigns.add(m[2]);
+    if (m[1] === "marking") taughtMarking.add(m[2]);
+  }
+  const covered = [];
+  for (const m of text.matchAll(RANGE_RE)) {
+    const before = text.slice(Math.max(0, m.index - 40), m.index);
+    const ids = expandRange(m[1], m[2]);
+    if (isSignCtx(before, ids[0])) for (const id of ids) taughtSigns.add(id);
+    else for (const id of ids) taughtMarking.add(id);
+    covered.push([m.index, m.index + m[0].length]);
+  }
+  for (const m of text.matchAll(NUM_RE)) {
+    if (covered.some(([a, b]) => m.index >= a && m.index < b)) continue;
+    const before = text.slice(Math.max(0, m.index - 40), m.index);
+    if (isSignCtx(before, m[1])) taughtSigns.add(m[1]);
+    else taughtMarking.add(m[1]);
+  }
+}
+const taughtPlates = [...taughtSigns].filter((s) => s.startsWith("8."));
+const taughtMainSigns = [...taughtSigns].filter((s) => !s.startsWith("8."));
+const taughtMarkFams = new Set([...taughtMarking].map(fam));
+const assetOnlySign = new Set();
+const assetOnlyMark = new Set();
+for (const f of files) {
+  const text = fs.readFileSync(`src/content/lessons/${f}`, "utf8");
+  for (const m of text.matchAll(/kind:\s*"(\w+)",\s*id:\s*"([\d.]+)"/g)) {
+    if (m[1] === "sign") assetOnlySign.add(m[2]);
+    if (m[1] === "marking") assetOnlyMark.add(m[2]);
+  }
+}
+const mainSrc = mainSigns.length;
+const platesSrc = plates.length;
+const signOverlap = [...taughtMainSigns].filter((s) => signSet.has(s));
+const plateOverlap = [...taughtPlates].filter((p) => plates.includes(p));
+const markOverlap = [...taughtMarkFams].filter((f) => markFams.has(f));
+const signPrefixes = [1, 2, 3, 4, 5, 6, 7].map(
+  (p) =>
+    `${p}.x src=${mainSigns.filter((s) => s.startsWith(`${p}.`)).length} taught=${taughtMainSigns.filter((s) => s.startsWith(`${p}.`)).length}`,
+);
+
+// --- taught clauses (item -> clause) ---
+const taught = {
+  1.2: "park.term-stop-stand; inter.yard-not-crossing",
+  2.1: "doc.registration-and-trailer",
+  "2.1.1": "doc.licence-on-demand",
+  "2.1.2": "doc.registration-and-trailer",
+  2.2: "doc.belts-helmet",
+  "2.3.1": "doc.faulty-brake",
+  "2.3.2": "insp.documents-handover",
+  "2.3.3": "insp.exit-car",
+  "2.3.4": "doc.vest-night",
+  2.4: "insp.stop-signal; insp.who-can-stop; insp.introduce-and-reason; insp.search-witnesses",
+  2.5: "acc.stop-immediately; acc-dont-move-objects",
+  2.6: "acc-injured",
+  "2.6.1": "acc-leave-scene",
+  6.2: "light.green; light.yellow-blinking; light.red-combo",
+  6.3: "light.arrow-left-uturn; light.arrow-off",
+  6.4: "light.outline-arrow",
+  6.5: "light.ped-info; light.ped-only",
+  6.7: "light.reversible",
+  "6.10": "light.regulator-first; insp.who-can-stop",
+  6.11: "insp.stop-signal",
+  6.13: "light.stop-line; mark.stop-line; sign.2.5",
+  6.14: "light.yellow-exception",
+  6.15: "light.regulator-first; insp.who-can-stop",
+  7.1: "acc-hazard-signal; maneuver.forced-stop-warning",
+  7.2: "acc-warning-sign-distance; maneuver.forced-stop-warning",
+  8.3: "inter.yard-not-crossing",
+  9.7: "mark.solid-lines",
+  9.11: "speed.distance-overtake",
+  10.1: "speed.control",
+  10.2: "speed.settlement-60",
+  10.3: "speed.motorway-110",
+  10.4: "speed.towing-50",
+  10.5: "sign.3.24",
+  11.1: "maneuver.overtake-start",
+  11.3: "maneuver.overtake-not-hinder",
+  11.4: "maneuver.overtake-forbidden; maneuver.overtake-crossing",
+  12.1: "maneuver.stop-shoulders",
+  12.2: "park.one-row-parallel",
+  12.3: "park.night-rest-outside",
+  12.4: "park.three-meters-solid; park.five-m-before-crossing",
+  12.5: "park.sidewalk-cars; park.five-m-before-crossing",
+  12.6: "maneuver.forced-stop-warning",
+  13.1: "inter.turn-pedestrians",
+  13.2: "mark.waffle; inter.jam-no-entry",
+  13.3: "inter.yellow-blink-crossing; light.yellow-blinking",
+  13.9: "inter.main-road; sign.2.1",
+  "13.10": "inter.main-changes-direction",
+  13.11: "inter.right-hand; inter.tram-priority",
+  "13.11(1)": "inter.roundabout-entry; inter.main-road",
+  13.12: "inter.left-turn; inter.tram-left-turn",
+  13.13: "inter.dont-know-priority",
+  14.3: "light.ped-info.turn (partial)",
+  17.1: "speed.living-zone-20",
+  17.4: "speed.living-zone-20",
+  22.9: "doc.child-restraint",
+};
+
+const rows = [];
+let srcTotal = 0;
+let taughtTotal = 0;
+const titles = {
+  1: "\u041e\u0431\u0449\u0438\u0435 \u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044f",
+  2: "\u041e\u0431\u0449\u0438\u0435 \u043e\u0431\u044f\u0437\u0430\u043d\u043d\u043e\u0441\u0442\u0438 \u0432\u043e\u0434\u0438\u0442\u0435\u043b\u0435\u0439",
+  3: "\u041f\u0440\u0438\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0445 \u0441\u0438\u0433\u043d\u0430\u043b\u043e\u0432",
+  4: "\u041e\u0431\u044f\u0437\u0430\u043d\u043d\u043e\u0441\u0442\u0438 \u043f\u0435\u0448\u0435\u0445\u043e\u0434\u043e\u0432",
+  5: "\u041e\u0431\u044f\u0437\u0430\u043d\u043d\u043e\u0441\u0442\u0438 \u043f\u0430\u0441\u0441\u0430\u0436\u0438\u0440\u043e\u0432",
+  6: "\u0421\u0438\u0433\u043d\u0430\u043b\u044b \u0441\u0432\u0435\u0442\u043e\u0444\u043e\u0440\u0430 \u0438 \u0440\u0435\u0433\u0443\u043b\u0438\u0440\u043e\u0432\u0449\u0438\u043a\u0430",
+  7: "\u041f\u0440\u0438\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0430\u0432\u0430\u0440\u0438\u0439\u043d\u043e\u0439 \u0441\u0438\u0433\u043d\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u0438",
+  8: "\u041d\u0430\u0447\u0430\u043b\u043e \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f, \u043c\u0430\u043d\u0435\u0432\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
+  9: "\u0420\u0430\u0441\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0422\u0421 \u043d\u0430 \u0434\u043e\u0440\u043e\u0433\u0435",
+  10: "\u0421\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f",
+  11: "\u041e\u0431\u0433\u043e\u043d, \u043e\u043f\u0435\u0440\u0435\u0436\u0435\u043d\u0438\u0435, \u0432\u0441\u0442\u0440\u0435\u0447\u043d\u044b\u0439 \u0440\u0430\u0437\u0435\u0437\u0434",
+  12: "\u041e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430 \u0438 \u0441\u0442\u043e\u044f\u043d\u043a\u0430",
+  13: "\u041f\u0440\u043e\u0435\u0437\u0434 \u043f\u0435\u0440\u0435\u043a\u0440\u0435\u0441\u0442\u043a\u043e\u0432",
+  14: "\u041f\u0435\u0448\u0435\u0445\u043e\u0434\u043d\u044b\u0435 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u044b \u0438 \u043c\u0435\u0441\u0442\u0430 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043e\u043a",
+  15: "\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u0447\u0435\u0437 \u0436/\u0434 \u043f\u0443\u0442\u0438",
+  16: "\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u0430\u0432\u0442\u043e\u043c\u0430\u0433\u0438\u0441\u0442\u0440\u0430\u043b\u044f\u043c",
+  17: "\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u0432 \u0436\u0438\u043b\u044b\u0445 \u0437\u043e\u043d\u0430\u0445",
+  18: "\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u043d\u044b\u0445 \u0422\u0421",
+  19: "\u0412\u043d\u0435\u0448\u043d\u0438\u0435 \u0441\u0432\u0435\u0442\u043e\u0432\u044b\u0435 \u043f\u0440\u0438\u0431\u043e\u0440\u044b",
+  20: "\u0411\u0443\u043a\u0441\u0438\u0440\u043e\u0432\u043a\u0430",
+  21: "\u0423\u0447\u0435\u0431\u043d\u0430\u044f \u0435\u0437\u0434\u0430",
+  22: "\u041f\u0435\u0440\u0435\u0432\u043e\u0437\u043a\u0430 \u043b\u044e\u0434\u0435\u0439",
+  23: "\u041f\u0435\u0440\u0435\u0432\u043e\u0437\u043a\u0430 \u0433\u0440\u0443\u0437\u043e\u0432",
+  24: "\u0412\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434\u0438\u0441\u0442\u044b / \u043c\u043e\u043f\u0435\u0434\u044b / \u0421\u0418\u041c",
+  25: "\u0413\u0443\u0436\u0435\u0432\u044b\u0435 \u043f\u043e\u0432\u043e\u0437\u043a\u0438",
+  26: "\u041d\u043e\u0440\u043c\u044b \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f",
+};
+for (const n of chap.map((c) => c.n)) {
+  const ids = Object.keys(srcClauses).filter((id) => srcClauses[id] === n);
+  const t = ids.filter((id) => taught[id]);
+  srcTotal += ids.length;
+  taughtTotal += t.length;
+  rows.push(
+    `${n}. ${titles[n]} | ${ids.length} | ${t.length} | ${Math.round((t.length / ids.length) * 100)}% | ${t.join(", ")}`,
+  );
+}
+rows.push(
+  `TOTAL | ${srcTotal} | ${taughtTotal} | ${Math.round((taughtTotal / srcTotal) * 100)}%`,
+);
+
+const mappingText = Object.values(taught).join(" ");
+const itemIdList = [];
+for (const f of files) {
+  const text = fs.readFileSync(`src/content/lessons/${f}`, "utf8");
+  const arr = text.match(/itemIds:\s*\[([\s\S]*?)\]/);
+  if (arr)
+    for (const m of arr[1].matchAll(/"([\w.-]+)"/g)) itemIdList.push(m[1]);
+}
+const mappedItems = itemIdList.filter((id) => mappingText.includes(id));
+const notFound = Object.keys(taught).filter((id) => !srcClauses[id]);
+const out = [
+  ...rows,
+  "",
+  `asset-drawn signs=${assetOnlySign.size} [${[...assetOnlySign].sort((a, b) => a.localeCompare(b, "en")).join(" ")}] asset-drawn markings=${assetOnlyMark.size} [${[...assetOnlyMark].sort((a, b) => a.localeCompare(b, "en")).join(" ")}]`,
+  `items mapped to >=1 \u041f\u0414\u0414 clause=${mappedItems.length} of ${itemIdList.length}; unmapped: ${itemIdList.filter((id) => !mappingText.includes(id)).join(" ")}`,
+  `sign prefixes: ${signPrefixes.join("; ")}`,
+  `signs 1.x-7.x: src=${mainSrc} taught=${taughtMainSigns.length} overlap=${signOverlap.length} (${Math.round((signOverlap.length / mainSrc) * 100)}%)`,
+  `taught signs list: ${taughtMainSigns.sort((a, b) => a.localeCompare(b, "en")).join(" ")}`,
+  `plates 8.x: src=${platesSrc} taught=${taughtPlates.length} overlap=${plateOverlap.length} (${Math.round((plateOverlap.length / platesSrc) * 100)}%)`,
+  `taught plates list: ${taughtPlates.sort((a, b) => a.localeCompare(b, "en")).join(" ")}`,
+  `marking families: src=${markFams.size} (horiz ${[...markFams].filter((m) => m.startsWith("1.")).length}, vert ${[...markFams].filter((m) => m.startsWith("2.")).length}) taught families=${taughtMarkFams.size} overlap=${markOverlap.length} (${Math.round((markOverlap.length / markFams.size) * 100)}%)`,
+  `taught marking families: ${[...taughtMarkFams].sort((a, b) => a.localeCompare(b, "en")).join(" ")}`,
+  `marking src: ${[...markFams].sort((a, b) => a.localeCompare(b, "en")).join(" ")}`,
+  `sign src list: ${mainSigns.sort((a, b) => a.localeCompare(b, "en")).join(" ")}`,
+  `plates src list: ${plates.sort((a, b) => a.localeCompare(b, "en")).join(" ")}`,
+  `taught ids not found in source: ${[...taughtMainSigns].filter((s) => !signSet.has(s)).join(" ") || "none"} | markings: ${[...taughtMarkFams].filter((f) => !markFams.has(f)).join(" ") || "none"}`,
+  `mapping ids not present in source clauses: ${notFound.join(" ") || "none"}`,
+];
+fs.mkdirSync(".scratch", { recursive: true });
+fs.writeFileSync(".scratch/coverage-report.txt", out.join("\n"), "utf8");
+console.log(out.slice(0, 32).join("\n"));
+console.log(`full report: .scratch/coverage-report.txt`);
