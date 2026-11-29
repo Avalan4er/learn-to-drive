@@ -348,7 +348,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Acceptance:**
 - [x] Manifest installable; offline reload verified by the offline e2e.
-- [ ] `autoUpdate` applies updates on next launch — needs one live deploy to confirm.
+- [x] `autoUpdate` applies updates on next launch — confirmed by the owner on the deployed URL.
 
 **Verify:** `npm run build`; `npm run preview` + manual install/offline check.
 
@@ -380,7 +380,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 **Acceptance:**
 - [x] Offline reload passes.
-- [ ] Lighthouse PWA installable; no console errors — needs the deployed URL.
+- [x] Lighthouse PWA installable; no console errors — confirmed by the owner on the deployed URL.
 
 **Verify:** `npm run e2e`; Lighthouse.
 
@@ -392,7 +392,7 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C4
 
-- [ ] Deployed PWA installs — manifest and worker are served live; the install prompt itself needs one browser check.
+- [x] Deployed PWA installs — confirmed by the owner on the live URL.
 - [x] Offline reload works.
 - [x] No console errors on load (e2e scenario asserts console + page errors).
 
