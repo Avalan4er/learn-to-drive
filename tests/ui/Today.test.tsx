@@ -46,7 +46,7 @@ test("first run offers the first lesson", () => {
 test("due reviews come first and the CTA continues", () => {
   const progress = withItems({
     "sign.3.1": { dueAt: NOW - 1000 },
-    "sign.2.2": { dueAt: NOW - 500 },
+    "sign.2.4": { dueAt: NOW - 500 },
   });
   render(<Today progress={progress} now={NOW} onStart={vi.fn()} />);
   expect(screen.getByText(strings.today.due(2))).toBeInTheDocument();

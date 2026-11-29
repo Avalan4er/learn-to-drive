@@ -7,7 +7,11 @@
   <line x1="190" y1="95" x2="320" y2="95" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
   <rect x="245" y="20" width="26" height="26" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
   <polygon points="258,23 271,33 258,43 245,33" fill="#E8B92C" stroke="#FFFFFF" stroke-width="2" />
-  <polygon points="90,142 112,142 101,162" fill="#FFFFFF" stroke="#C4302B" stroke-width="4" />
+  <polygon points="198,142 220,142 209,162" fill="#FFFFFF" stroke="#C4302B" stroke-width="4" />
   <rect x="196" y="66" width="36" height="16" rx="4" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
   <rect x="198" y="68" width="5" height="12" fill="#FFFFFF" />
+  <path d="M 190 92 L 150 128 L 142 172" fill="none" stroke="#C4302B" stroke-width="4" />
+  <polygon points="142,184 133,170 151,170" fill="#C4302B" />
+  <rect x="166" y="176" width="16" height="24" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="168" y="178" width="12" height="5" fill="#FFFFFF" />
 </svg>

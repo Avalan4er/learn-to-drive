@@ -7,7 +7,7 @@ export const lesson: Lesson = {
   order: 1,
   itemIds: [
     "sign.3.1",
-    "sign.2.2",
+    "sign.2.4",
     "sign.2.5",
     "sign.2.1",
     "sign.3.24",
@@ -59,7 +59,7 @@ export const items: Item[] = [
           {
             id: "c",
             image: { kind: "sign", id: "3.27" },
-            alt: "Синий квадрат с красным крестом",
+            alt: "Синий круг с красной рамкой и красным крестом",
           },
           {
             id: "d",
@@ -72,18 +72,18 @@ export const items: Item[] = [
     ],
   },
   {
-    id: "sign.2.2",
+    id: "sign.2.4",
     lessonId: "l1-signs-first",
-    concept: "Знак 2.2 «Уступите дорогу»",
+    concept: "Знак 2.4 «Уступите дорогу»",
     explanation:
       "Знак не запрещает ехать — он требует пропустить машины, которые движутся по пересекаемой дороге.",
 
     forms: [
       {
-        id: "sign.2.2.meaning",
+        id: "sign.2.4.meaning",
         kind: "image-to-text",
         prompt: "Что предписывает этот знак?",
-        image: { kind: "sign", id: "2.2" },
+        image: { kind: "sign", id: "2.4" },
         imageAlt: "Перевёрнутый белый треугольник с красной рамкой",
         options: [
           {
@@ -97,13 +97,13 @@ export const items: Item[] = [
         answerId: "a",
       },
       {
-        id: "sign.2.2.pick",
+        id: "sign.2.4.pick",
         kind: "text-to-image",
         prompt: "Какой знак требует уступить дорогу на пересекаемой дороге?",
         options: [
           {
             id: "a",
-            image: { kind: "sign", id: "2.2" },
+            image: { kind: "sign", id: "2.4" },
             alt: "Перевёрнутый белый треугольник с красной рамкой",
           },
           {
@@ -166,7 +166,7 @@ export const items: Item[] = [
           },
           {
             id: "b",
-            image: { kind: "sign", id: "2.2" },
+            image: { kind: "sign", id: "2.4" },
             alt: "Перевёрнутый белый треугольник с красной рамкой",
           },
           {
@@ -249,13 +249,13 @@ export const items: Item[] = [
           },
           {
             id: "b",
-            image: { kind: "sign", id: "2.2" },
+            image: { kind: "sign", id: "2.4" },
             alt: "Перевёрнутый белый треугольник с красной рамкой",
           },
           {
             id: "c",
             image: { kind: "sign", id: "3.28" },
-            alt: "Синий квадрат с одной красной косой чертой",
+            alt: "Синий круг с красной рамкой и одной красной косой чертой",
           },
           {
             id: "d",
@@ -305,7 +305,7 @@ export const items: Item[] = [
           {
             id: "b",
             image: { kind: "sign", id: "3.27" },
-            alt: "Синий квадрат с красным крестом",
+            alt: "Синий круг с красной рамкой и красным крестом",
           },
           {
             id: "c",
@@ -335,7 +335,7 @@ export const items: Item[] = [
         kind: "image-to-text",
         prompt: "Что запрещает этот знак?",
         image: { kind: "sign", id: "3.27" },
-        imageAlt: "Синий квадрат с красным крестом",
+        imageAlt: "Синий круг с красной рамкой и красным крестом",
         options: [
           { id: "a", text: "Остановку и стоянку всех транспортных средств" },
           { id: "b", text: "Только стоянку — остановиться здесь можно" },
@@ -355,12 +355,12 @@ export const items: Item[] = [
           {
             id: "a",
             image: { kind: "sign", id: "3.28" },
-            alt: "Синий квадрат с одной красной косой чертой",
+            alt: "Синий круг с красной рамкой и одной красной косой чертой",
           },
           {
             id: "b",
             image: { kind: "sign", id: "3.27" },
-            alt: "Синий квадрат с красным крестом",
+            alt: "Синий круг с красной рамкой и красным крестом",
           },
           {
             id: "c",

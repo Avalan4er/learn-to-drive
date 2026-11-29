@@ -27,7 +27,7 @@ function progressWithLearned(itemIds: string[]) {
 }
 
 test("counts learned items per theme", () => {
-  render(<Themes progress={progressWithLearned(["sign.3.1", "sign.2.2"])} />);
+  render(<Themes progress={progressWithLearned(["sign.3.1", "sign.2.4"])} />);
   expect(screen.getByText(strings.themes.count(2, 6))).toBeInTheDocument();
   expect(screen.getAllByText(strings.themes.noContent)).toHaveLength(7);
 });

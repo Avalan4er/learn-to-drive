@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 
-const SIGN_IDS = ["2.1", "2.2", "2.5", "3.1", "3.24", "3.27", "3.28"];
+const SIGN_IDS = ["2.1", "2.4", "2.5", "3.1", "3.24", "3.27", "3.28"];
 const SCENE_IDS = [
   "stop-line",
   "inter-main",

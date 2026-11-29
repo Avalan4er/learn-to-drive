@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
-  <title>Перекрёсток равнозначных дорог с мигающим жёлтым</title>
+  <title>Перекрёсток равнозначных дорог</title>
   <rect width="320" height="200" fill="#EDEAE4" />
-  <rect x="0" y="60" width="320" height="70" fill="#7C838C" />
+  <rect x="0" y="55" width="320" height="80" fill="#7C838C" />
   <rect x="120" y="0" width="80" height="200" fill="#7C838C" />
   <line x1="0" y1="95" x2="120" y2="95" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
   <line x1="200" y1="95" x2="320" y2="95" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />

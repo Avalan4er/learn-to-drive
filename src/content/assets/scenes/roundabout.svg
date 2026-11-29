@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
-  <title>Перекрёсток с круговым движением и знаком 4.3</title>
+  <title>Перекрёсток с круговым движением (знак 4.3)</title>
   <rect width="320" height="200" fill="#EDEAE4" />
   <rect x="136" y="172" width="48" height="28" fill="#7C838C" />
   <circle cx="160" cy="100" r="75" fill="#7C838C" stroke="#FFFFFF" stroke-width="3" />
   <circle cx="160" cy="100" r="52" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 12" />
-  <circle cx="160" cy="100" r="30" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
-  <path
-    d="M 160 28 A 72 72 0 0 0 88 100"
-    fill="none"
-    stroke="#FFFFFF"
-    stroke-width="4"
-  />
+  <circle cx="160" cy="100" r="30" fill="#2E7040" stroke="#FFFFFF" stroke-width="3" />
+  <path d="M 160 28 A 72 72 0 0 0 88 100" fill="none" stroke="#FFFFFF" stroke-width="4" />
   <polygon points="88,108 80,92 96,92" fill="#FFFFFF" />
-  <circle cx="208" cy="176" r="12" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="2" />
-  <path d="M 212 172 A 8 8 0 0 0 204 180" fill="none" stroke="#FFFFFF" stroke-width="2.5" />
-  <polygon points="203,183 200,174 208,176" fill="#FFFFFF" />
-  <rect x="136" y="28" width="36" height="16" rx="4" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
-  <rect x="138" y="30" width="5" height="12" fill="#FFFFFF" />
+  <!-- Car on the ring crossing in front of the entry: this is the detail that decides the answer. -->
+  <rect x="142" y="155" width="36" height="16" rx="4" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="173" y="157" width="5" height="12" fill="#FFFFFF" />
+  <path d="M 180 163 L 200 163" fill="none" stroke="#C4302B" stroke-width="4" />
+  <polygon points="206,163 196,157 196,169" fill="#C4302B" />
+  <!-- Sign 4.3 at the entry, clear of the ring: the learner memorises this silhouette. -->
+  <circle cx="222" cy="168" r="13" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <path d="M 229 168 A 7 7 0 0 0 215 168" fill="none" stroke="#FFFFFF" stroke-width="2" />
+  <polygon points="215,175 210,165 220,165" fill="#FFFFFF" />
   <rect x="150" y="176" width="16" height="24" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="152" y="178" width="12" height="5" fill="#FFFFFF" />
 </svg>

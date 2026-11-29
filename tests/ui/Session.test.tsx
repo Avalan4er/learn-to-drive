@@ -6,7 +6,7 @@ import { Session } from "../../src/ui/screens/Session";
 
 const questions: Question[] = [
   { itemId: "sign.3.1", formId: "sign.3.1.meaning" },
-  { itemId: "sign.2.2", formId: "sign.2.2.meaning" },
+  { itemId: "sign.2.4", formId: "sign.2.4.meaning" },
   { itemId: "sign.2.5", formId: "sign.2.5.meaning" },
   { itemId: "sign.2.1", formId: "sign.2.1.meaning" },
 ];
