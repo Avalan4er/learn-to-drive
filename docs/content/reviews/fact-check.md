@@ -153,3 +153,12 @@ This lesson is about stopping on a demand, not about техосмотр: it make
 | `inter.yard-not-crossing` | PASS after alt fix | Exits from adjacent territories do not form junctions and are treated as secondary (`pdd-fingers.txt:264–266`); the exiting vehicle yields (§8.3 `:2611–2617`). Alt claimed the right-hand car moves «от перекрёстка»; it faces west, toward the exit → reworded. |
 
 `contentVersion` bumped to `2026.11-batch13` (facts and assets changed; item ids unchanged, so stored progress stays valid).
+
+## Source coverage (counted, not estimated)
+
+Method: clauses = numbered paragraphs of ПДД chapters 1–26 in the extract; signs = numbered entries in the appendix (plates 8.x counted separately); markings = families 1.x/2.x. Mapping item → clause is manual and auditable in `.scratch/report.mjs`.
+
+- ПДД chapters 1–26: **55 of 201 clauses taught (27%)**. Strong: 10. Скорость 5/5, 12. Остановка и стоянка 6/8, 2. Обязанности водителей 12/18, 6. Сигналы 10/16, 13. Перекрёстки 9/14. Zero: 3, 4, 5, 15, 16, 18, 19, 20, 21, 23, 24, 25, 26 (63 clauses, 31% of the source).
+- Signs: **20 of 239** numbers appear (12 drawn as assets); plates 8.x: 8/71. Markings: 8 of 26 horizontal families (31%), vertical 0/7.
+- 66 of 78 items teach at least one ПДД clause; 12 teach appendix rules only.
+- Outside the ПДД chapters (sourced from the police/accident extracts, not ПДД): европротокол conditions in `acc-leave-scene`, осмотр/досмотр in `insp.search-witnesses`, the camera caveat in `light.yellow-exception`, and «обгон разрешён после переезда» in `maneuver.overtake-crossing`.
