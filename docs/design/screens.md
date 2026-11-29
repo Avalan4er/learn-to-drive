@@ -4,23 +4,25 @@ Task T9. Mobile-first wireframes (360 × 640 base) for the five screens in `docs
 
 ## Visual direction
 
-The app is a study tool about roads, not a game. Flat surfaces, one ink color, one accent, real typographic hierarchy, no gradients, glows, emoji, or uppercase-tracked labels.
+The app is a study tool about roads, not a game. Visual theme: **Console** (Hallmark) — graphite ground in three lightness steps, hairline panels cut from one surface, no shadow, no glow. Two meanings, never swapped: **amber = the person** (streak, the one primary control, the current nav page), **cool blue = the instrument** (readings, counts, progress fill, content version). Green/red exist only for the answer verdict.
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#E8E6E1` | all text |
-| `--ink-muted` | `#9AA3AB` | secondary text |
-| `--surface` | `#1E2328` | cards |
-| `--bg` | `#14171A` | page background |
-| `--line` | `#3A4249` | borders, dividers |
-| `--accent` | `#5FB0DE` | links, progress fill, CTA background |
-| `--on-accent` | `#14171A` | text on accent |
-| `--correct` | `#6FD08C` | correct state |
-| `--wrong` | `#F28B7C` | wrong state |
+| `--paper` | `oklch(17% 0.008 250)` | page background |
+| `--paper-2` | `oklch(21% 0.009 250)` | panels, option buttons |
+| `--paper-3` | `oklch(13.5% 0.007 250)` | pressed/hover step |
+| `--ink` | `oklch(95% 0.005 250)` | titles, large readings |
+| `--ink-2` | `oklch(83% 0.008 250)` | lede, question, measured text |
+| `--ink-muted` | `oklch(71% 0.01 250)` | body and captions |
+| `--rule` / `--rule-2` | `oklch(31% / 42% … 250)` | hairlines, selected spine |
+| `--accent` / `--accent-ink` | `oklch(82% 0.15 80)` / `oklch(18% 0.04 75)` | amber: primary control, person |
+| `--cool` | `oklch(77% 0.12 245)` | instrument readings and progress fill |
+| `--correct` / `--wrong` | `oklch(76% 0.15 150)` / `oklch(70% 0.17 25)` | verdict only |
 
-Type scale: 26px title, 20px question, 16px body/options, 13px metadata. One weight pair (regular + medium); no bold everywhere.
-Spacing scale: 4 / 8 / 12 / 16 / 24 / 32. Radius 10px, 1px borders, no drop shadows.
-Motion: 120ms ease-out on state changes only; full stop under `prefers-reduced-motion`.
+Type: **IBM Plex Sans** 400/500 for display and body — the theme's Host Grotesk has no Cyrillic, so a Cyrillic grotesk stands in. **JetBrains Mono** 400/500 for what the system measured (counts, XP, version), tabular figures with a slashed zero; mono never on a label, head or button. Sizes: 26px title (−0.03em tracking), 20px question, 16px body, 14px measured, 13px caption, 34px reading (Summary XP). Two weights, no bold headings.
+Both families are self-hosted in `public/fonts/` (latin + Cyrillic subsets, SIL OFL) so the offline PWA keeps its typography.
+Spacing scale: 4 / 8 / 12 / 16 / 24 / 32. Radius 10px on panels, 6px on controls, 1px borders, no drop shadows.
+Motion: 120ms ease-out on color and surface changes only; full stop under `prefers-reduced-motion`.
 
 ## Navigation path
 
@@ -188,7 +190,7 @@ Import result is inline, never a toast: «Прогресс загружен» or
 - Everything reachable by keyboard; option buttons are real `<button>`s in DOM order = display order (shuffle happens in data, not visually reordered by CSS).
 - Visible focus ring: 2px `--accent` offset, never removed.
 - Feedback block is `role="status"` with `aria-live="polite"`, so correct/incorrect is announced.
-- Every image has alt text naming the object, never the answer: «Знак 2.2» / «Перекрёсток равнозначных дорог». Sign SVGs carry the GOST number in alt.
+- Every image has alt text naming the object, never the answer: «Знак 2.4» / «Перекрёсток равнозначных дорог». Sign SVGs carry the GOST number in alt.
 - Contrast: ink on bg and on surface ≥ 7:1; `--correct`/`--wrong` used on white for text ≥ 5:1. State is also conveyed by text, not color alone.
 - Touch targets ≥ 44px; option buttons full-width, 48px tall minimum.
 - Layout holds at 360px (single column) and 768px (content max-width 620px, centered); no horizontal scroll.

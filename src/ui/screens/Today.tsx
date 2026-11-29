@@ -26,22 +26,30 @@ export function Today({
 
   return (
     <section>
-      <p>
-        {strings.today.streakDays(progress.streak.current)}
+      <p className="measured">
+        <span className="person">
+          {strings.today.streakDays(progress.streak.current)}
+        </span>
         {" · "}
-        {strings.today.xp(progress.xp)}
+        <span className="instrument">{strings.today.xp(progress.xp)}</span>
       </p>
       {finished ? (
         <>
-          <p>{strings.today.allDone}</p>
+          <p className="lede">{strings.today.allDone}</p>
           {review !== null && (
-            <p>{strings.today.nextReview(formatDate(review))}</p>
+            <p className="measured instrument">
+              {strings.today.nextReview(formatDate(review))}
+            </p>
           )}
         </>
       ) : (
         <>
-          {due > 0 && <p>{strings.today.due(due)}</p>}
-          {lesson !== null && <p>{strings.today.nextLesson(lesson.title)}</p>}
+          {due > 0 && (
+            <p className="measured instrument">{strings.today.due(due)}</p>
+          )}
+          {lesson !== null && (
+            <p className="lede">{strings.today.nextLesson(lesson.title)}</p>
+          )}
           <button type="button" className="cta" onClick={onStart}>
             {lesson !== null && due === 0
               ? strings.today.startLesson

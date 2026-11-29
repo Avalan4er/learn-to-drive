@@ -32,6 +32,6 @@ Screenshot baselines (`*-snapshots/`) are local and OS-specific — they are del
 
 `src/domain` is pure logic (SRS ladder, session composition, mastery, streak), `src/content` is Russian lesson data plus drawn SVG assets, `src/storage` is the localStorage repository and export/import, `src/app` wires them together, `src/ui` is the five screens. Tests mirror `src/` in `tests/`, with `tests/e2e` (Gherkin) and `tests/visual` (screenshots).
 
-Contract: `docs/SPEC.md`. Content workflow: `docs/content/pipeline.md`. Reference material and the working lesson map live in gitignored `literature/` and are never committed or shipped; shipped text is original paraphrase, and `src/content/assets/LICENSE.md` records where every asset came from.
+Contract: `docs/SPEC.md`. Content workflow: `docs/content/pipeline.md`. Reference material and the working lesson map live in gitignored `literature/` and are never committed or shipped; shipped text is original paraphrase, and `src/content/assets/LICENSE.md` records where every asset came from. Interface fonts are IBM Plex Sans and JetBrains Mono (SIL Open Font License), self-hosted as latin + Cyrillic subsets in `public/fonts/`.
 
 Deploy: push to `main` → GitHub Actions builds and publishes to `https://avalan4er.github.io/learn-to-drive/`.

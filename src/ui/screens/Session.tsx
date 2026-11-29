@@ -102,7 +102,7 @@ export function Session({
 
   return (
     <section className="session">
-      <p className="muted">
+      <p className="measured instrument">
         {strings.session.progress(answered, queue.length)}
       </p>
       <progress value={answered} max={queue.length} />

@@ -101,7 +101,9 @@ export function Settings({
 
       <h2>{strings.settings.aboutTitle}</h2>
       <p>{strings.settings.aboutLine}</p>
-      <p className="muted">{strings.settings.version(contentVersion)}</p>
+      <p className="measured instrument">
+        {strings.settings.version(contentVersion)}
+      </p>
     </section>
   );
 }

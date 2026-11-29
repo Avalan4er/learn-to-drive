@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icon.svg"],
+      includeAssets: ["icon.svg", "fonts/*.woff2"],
       manifest: {
         name: "LearnToDrive",
         short_name: "LearnToDrive",

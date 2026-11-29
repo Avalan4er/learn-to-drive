@@ -14,7 +14,9 @@ export function Themes({ progress }: { progress: Progress }) {
           ) : (
             <>
               <progress value={learned} max={total} aria-label={theme.title} />
-              <p className="muted">{strings.themes.count(learned, total)}</p>
+              <p className="measured instrument">
+                {strings.themes.count(learned, total)}
+              </p>
             </>
           )}
         </li>

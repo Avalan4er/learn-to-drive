@@ -1,49 +1,140 @@
-/* Design tokens: dark theme, same hues as docs/design/screens.md. */
+/* Console theme (Hallmark): graphite ground in three steps, hairline panels,
+   amber = the person, cool blue = the instrument. No shadow, no glow. */
 :root {
-  --ink: #e8e6e1;
-  --ink-muted: #9aa3ab;
-  --surface: #1e2328;
-  --bg: #14171a;
-  --line: #3a4249;
-  --accent: #5fb0de;
-  --accent-hover: #7cc0e8;
-  --on-accent: #14171a;
-  --surface-hover: #262c33;
-  --correct: #6fd08c;
-  --wrong: #f28b7c;
-  --radius: 10px;
+  --paper: oklch(17% 0.008 250);
+  --paper-2: oklch(21% 0.009 250);
+  --paper-3: oklch(13.5% 0.007 250);
+  --ink: oklch(95% 0.005 250);
+  --ink-2: oklch(83% 0.008 250);
+  --ink-muted: oklch(71% 0.01 250);
+  --rule: oklch(31% 0.01 250);
+  --rule-2: oklch(42% 0.012 250);
+  --accent: oklch(82% 0.15 80);
+  --accent-ink: oklch(18% 0.04 75);
+  --cool: oklch(77% 0.12 245);
+  --correct: oklch(76% 0.15 150);
+  --wrong: oklch(70% 0.17 25);
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-measured: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --dur-short: 120ms;
+}
+
+/* Self-hosted so the offline PWA keeps its typography. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400 500;
+  src: url("/learn-to-drive/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400 500;
+  src: url("/learn-to-drive/fonts/ibm-plex-sans-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 500;
+  src: url("/learn-to-drive/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 500;
+  src: url("/learn-to-drive/fonts/jetbrains-mono-cyrillic.woff2")
+    format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--ink-muted);
   font:
-    400 16px / 1.5 system-ui,
+    400 16px / 1.55 var(--font-display),
     sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 25%, transparent);
 }
 
 .app {
   max-width: 640px;
   margin: 0 auto;
-  padding: 16px 16px 32px;
+  padding: 24px 16px 32px;
 }
 
+/* Display: sentence case, weight 500, hierarchy from size and colour, never 700. */
 h1 {
+  color: var(--ink);
   font-size: 26px;
   font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
   margin: 0 0 16px;
 }
 
+h2 {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 24px 0 8px;
+}
+
+/* Captions and meta. */
 .muted {
   color: var(--ink-muted);
   font-size: 13px;
   margin: 0;
 }
 
+/* What the system measured: mono, tabular, slashed zero. */
+.measured {
+  color: var(--ink-2);
+  font-family: var(--font-measured);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.person {
+  color: var(--accent);
+}
+
+.instrument {
+  color: var(--cool);
+}
+
+/* The one reading a page sets large. */
+.reading {
+  color: var(--ink);
+  font-family: var(--font-measured);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0 0 8px;
+}
+
+.lede {
+  color: var(--ink-2);
+  margin: 0 0 16px;
+}
+
 .prompt {
+  color: var(--ink-2);
   font-size: 20px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   margin: 12px 0;
 }
 
@@ -57,19 +148,23 @@ h1 {
   height: 56px;
 }
 
+/* Hairline panel cut from the surface. */
 button {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  color: var(--ink-2);
   font: inherit;
   padding: 12px;
   text-align: left;
-  transition: background 120ms ease-out;
+  transition:
+    background-color var(--dur-short) ease-out,
+    border-color var(--dur-short) ease-out;
 }
 
 button:hover {
-  background: var(--surface-hover);
+  background: var(--paper-3);
+  border-color: var(--rule-2);
 }
 
 /* Focus is a ring, not a border, so a clicked button never keeps a highlight. */
@@ -78,35 +173,53 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* Amber fill: the one primary control on a screen. */
 .cta {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--on-accent);
+  border-radius: var(--radius-control);
+  color: var(--accent-ink);
+  font-weight: 500;
+  padding: 12px 16px;
   text-align: center;
   width: 100%;
 }
 
 .cta:hover {
-  background: var(--accent-hover);
+  background: oklch(88% 0.15 80);
+  border-color: oklch(88% 0.15 80);
 }
 
-/* De-emphasised actions (exit the session), never confused with answer options. */
+/* A quiet outline control (exit the session), never competing with answers. */
 .secondary {
   background: transparent;
   border: none;
+  border-radius: var(--radius-control);
   color: var(--ink-muted);
   font-size: 13px;
   padding: 8px 0;
   text-align: left;
 }
 
+.secondary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
 .danger {
   color: var(--wrong);
+}
+
+.danger:hover {
+  background: oklch(24.5% 0.035 25);
+  border-color: var(--wrong);
 }
 
 .verdict {
   font-size: 20px;
   font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 
 .options {
@@ -122,23 +235,23 @@ progress {
   appearance: none;
   width: 100%;
   height: 6px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--rule);
   border-radius: 3px;
-  background: var(--line);
+  background: var(--rule);
 }
 
 progress::-webkit-progress-bar {
-  background: var(--line);
+  background: var(--rule);
   border-radius: 2px;
 }
 
 progress::-webkit-progress-value {
-  background: var(--accent);
+  background: var(--cool);
   border-radius: 2px;
 }
 
 progress::-moz-progress-bar {
-  background: var(--accent);
+  background: var(--cool);
   border-radius: 2px;
 }
 
@@ -151,17 +264,17 @@ progress::-moz-progress-bar {
 }
 
 .confirm {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  margin-top: 8px;
-  padding: 12px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-card);
   display: grid;
   gap: 8px;
+  margin-top: 8px;
+  padding: 12px;
 }
 
 nav {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--rule);
   display: flex;
   gap: 12px;
   margin-top: 24px;
@@ -169,30 +282,40 @@ nav {
 }
 
 nav a {
-  color: var(--accent);
+  color: var(--ink-2);
   text-decoration: none;
+  underline-offset: 4px;
 }
 
 nav a:hover {
+  color: var(--accent);
   text-decoration: underline;
 }
 
 nav a[aria-current="page"] {
-  color: var(--ink);
+  color: var(--accent);
 }
 
+/* One surface divided by 1px seams. */
 .themes {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
   display: grid;
-  gap: 16px;
+  gap: 1px;
   list-style: none;
   margin: 0;
+  overflow: hidden;
   padding: 0;
+}
+
+.themes li {
+  background: var(--paper-2);
+  padding: 12px;
 }
 
 .themes h2 {
   font-size: 16px;
-  font-weight: 500;
-  margin: 0 0 4px;
+  margin: 0 0 8px;
 }
 
 /* Actions that sit side by side (export / import). */

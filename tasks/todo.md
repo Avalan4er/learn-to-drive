@@ -563,8 +563,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 **Description:** Apply the unslop UI review: spacing, typography, hierarchy, motion, Russian copy; compare against the design sketches.
 
 **Acceptance:**
-- [ ] Matches the approved sketches; no generic/AI slop.
-- [ ] Consistent tokens; no one-off styles.
+- [x] Matches the approved sketches; no generic/AI slop.
+- [x] Consistent tokens; no one-off styles.
+Theme: Console (Hallmark) — graphite ground in three steps, hairline panels, amber for the person, cool blue for the instrument, mono for measured numbers. Host Grotesk/Atkinson Mono have no Cyrillic, so IBM Plex Sans + JetBrains Mono stand in, self-hosted for offline.
 
 **Verify:** visual review; design doc cross-check.
 

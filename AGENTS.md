@@ -15,6 +15,7 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 - `src/domain` is pure: every import must stay inside that folder (enforced by `tests/domain/architecture.test.ts`). Time and RNG are function parameters, never read from globals — this is what makes the clock-based tests possible.
 - Dependency direction `ui → app → domain`; `app` may also import `storage` and `content`; `ui` holds no business rules.
 - All Russian UI text lives in `src/strings.ts`; lesson data and SVG assets in `src/content`. Tests mirror `src/` under `tests/` — never inside `src/`.
+- Design tokens follow the Console theme (`docs/design/screens.md`): amber = the person (streak, primary control, current nav), cool blue = the instrument (readings, counts, progress fill). Fonts are self-hosted in `public/fonts/` (IBM Plex Sans + JetBrains Mono, latin + Cyrillic) — never load fonts from a CDN, the offline PWA would lose them.
 - `tsconfig.json` excludes `tests/e2e` and `tests/visual`: Playwright files are run, not type-checked.
 - `index.html` must stay at the repo root — Vite requires `<root>/index.html` as the build entry.
 

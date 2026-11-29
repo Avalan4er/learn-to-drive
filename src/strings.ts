@@ -64,7 +64,7 @@ export const strings = {
     confirmContinue: "Да, очистить",
     cancel: "Отменить",
     aboutTitle: "О приложении",
-    aboutLine: "Учебник по ПДД для понимания.",
+    aboutLine: "Учебник по ПДД для понимания",
     version: (v: string) => `Версия контента ${v}`,
   },
 } as const;
