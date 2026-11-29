@@ -138,9 +138,15 @@ h2 {
   margin: 12px 0;
 }
 
+/* Signs keep their square; scenes are 320×200 layouts, so they need real width
+   or the deciding detail (which signal is lit) shrinks to ~4 px. */
 .q-image {
   width: 120px;
-  height: 120px;
+  height: auto;
+}
+
+.q-image[data-kind="scene"] {
+  width: min(100%, 288px);
 }
 
 .option-image {
@@ -284,7 +290,6 @@ nav {
 nav a {
   color: var(--ink-2);
   text-decoration: none;
-  underline-offset: 4px;
 }
 
 nav a:hover {

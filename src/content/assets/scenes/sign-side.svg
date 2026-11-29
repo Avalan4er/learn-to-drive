@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Знак «Остановка запрещена» на дальней стороне дороги</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="60" width="320" height="80" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <circle cx="150" cy="38" r="16" fill="#2C5FA8" stroke="#C4302B" stroke-width="6" />
+  <g stroke="#C4302B" stroke-width="8">
+    <line x1="139" y1="27" x2="161" y2="49" />
+    <line x1="161" y1="27" x2="139" y2="49" />
+  </g>
+  <rect x="120" y="112" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="146" y="114" width="5" height="12" fill="#FFFFFF" />
+</svg>

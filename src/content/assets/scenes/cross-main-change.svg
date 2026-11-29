@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Перекрёсток: главная дорога меняет направление</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <rect x="130" y="0" width="60" height="200" fill="#7C838C" />
+  <line x1="0" y1="100" x2="130" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <line x1="190" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <polygon points="70,140 92,162 70,184 48,162" fill="#F2C230" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="48" y="186" width="44" height="14" fill="#FFFFFF" stroke="#1B1F23" stroke-width="2" />
+  <polyline
+    points="56,197 70,197 70,191"
+    stroke="#1B1F23"
+    stroke-width="3"
+    fill="none"
+  />
+  <polygon points="65,192 75,192 70,185" fill="#1B1F23" />
+  <rect x="56" y="112" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="82" y="114" width="5" height="12" fill="#FFFFFF" />
+  <rect x="166" y="40" width="18" height="40" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="168" y="42" width="14" height="5" fill="#FFFFFF" />
+  <rect x="210" y="76" width="36" height="16" rx="4" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="210" y="78" width="5" height="12" fill="#FFFFFF" />
+</svg>

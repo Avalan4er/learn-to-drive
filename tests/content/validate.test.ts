@@ -4,12 +4,14 @@ import type { ImageRef, Item } from "../../src/content/types";
 
 const CYRILLIC = /[А-Яа-яЁё]/;
 
-const assetFiles = Object.keys(
-  import.meta.glob("../../src/content/assets/**/*.svg", {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  }),
+const assetSvg = import.meta.glob("../../src/content/assets/**/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const assetFiles = Object.keys(assetSvg);
+const assetTitles = Object.values(assetSvg).map(
+  (svg) => svg.match(/<title>([^<]*)<\/title>/)?.[1] ?? "",
 );
 const licenseText = Object.values(
   import.meta.glob("../../src/content/assets/LICENSE.md", {
@@ -135,6 +137,27 @@ describe("forms", () => {
           expect(form.imageAlt).toMatch(CYRILLIC);
         }
       }
+    }
+  });
+
+  test("no foreign-language fragments in shipped text", () => {
+    const FOREIGN = /[A-Za-z\u4e00-\u9fff]+/g;
+    const WHITELIST = new Set(["STOP", "P", "ISOFIX", "X"]);
+    const texts: string[] = [];
+    for (const lesson of lessons) texts.push(lesson.title);
+    for (const theme of themes) texts.push(theme.title, theme.description);
+    texts.push(...assetTitles);
+    for (const item of items) {
+      texts.push(item.concept, item.explanation);
+      for (const form of item.forms) {
+        texts.push(form.prompt, form.imageAlt ?? "");
+        for (const option of form.options)
+          texts.push(option.text ?? "", option.alt ?? "");
+      }
+    }
+    for (const text of texts) {
+      const foreign = text.match(FOREIGN) ?? [];
+      expect(foreign.filter((w) => !WHITELIST.has(w))).toEqual([]);
     }
   });
 });

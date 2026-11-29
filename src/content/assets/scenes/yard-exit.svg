@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Выезд из двора на дорогу: перекрёстка нет</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="60" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="90" x2="320" y2="90" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="150" y="120" width="40" height="80" fill="#9A9F97" />
+  <rect x="152" y="140" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="178" y="142" width="5" height="12" fill="#FFFFFF" />
+  <rect x="60" y="100" width="36" height="16" rx="4" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="86" y="102" width="5" height="12" fill="#FFFFFF" />
+  <rect x="230" y="70" width="36" height="16" rx="4" fill="#9A9F97" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="230" y="72" width="5" height="12" fill="#FFFFFF" />
+</svg>

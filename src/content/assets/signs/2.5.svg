@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
   <title>Знак 2.5</title>
   <polygon
-    points="65,15 135,15 185,65 185,135 135,185 65,185 15,135 15,65"
+    points="64.85,15 135.15,15 185,64.85 185,135.15 135.15,185 64.85,185 15,135.15 15,64.85"
     fill="#C4302B"
     stroke="#FFFFFF"
     stroke-width="8"

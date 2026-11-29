@@ -109,6 +109,7 @@ export function Session({
       {form.image !== undefined && (
         <img
           className="q-image"
+          data-kind={form.image.kind}
           src={assetUrl(form.image)}
           alt={form.imageAlt ?? ""}
         />

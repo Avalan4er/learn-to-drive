@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Перекрёсток с трамвайными путями и поворотом налево</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <rect x="130" y="0" width="60" height="200" fill="#6E767F" />
+  <g stroke="#1B1F23" stroke-width="3">
+    <line x1="144" y1="0" x2="144" y2="200" />
+    <line x1="176" y1="0" x2="176" y2="200" />
+  </g>
+  <rect x="146" y="76" width="28" height="48" rx="4" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="152" y="118" width="16" height="5" fill="#FFFFFF" />
+  <rect x="60" y="112" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="86" y="114" width="5" height="12" fill="#FFFFFF" />
+  <polyline
+    points="96,120 140,120 140,76"
+    stroke="#FFFFFF"
+    stroke-width="3"
+    fill="none"
+  />
+  <polygon points="134,77 146,77 140,67" fill="#FFFFFF" />
+</svg>

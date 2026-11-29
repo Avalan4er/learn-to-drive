@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Светофор: зелёный и зелёная стрелка налево в дополнительной секции</title>
+  <rect x="70" y="26" width="40" height="104" rx="10" fill="#1E2328" stroke="#FFFFFF" stroke-width="3" />
+  <circle cx="90" cy="42" r="14" fill="#4A5158" stroke="#FFFFFF" stroke-width="2" />
+  <circle cx="90" cy="78" r="14" fill="#4A5158" stroke="#FFFFFF" stroke-width="2" />
+  <circle cx="90" cy="114" r="14" fill="#2E7040" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="42" y="140" width="116" height="34" rx="8" fill="#1E2328" stroke="#FFFFFF" stroke-width="3" />
+  <polygon points="58,157 76,147 76,167" fill="#2E7040" />
+  <polygon points="142,157 124,147 124,167" fill="#4A5158" />
+</svg>

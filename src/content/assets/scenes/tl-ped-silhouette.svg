@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Пешеходный светофор: зелёный сигнал шагающего пешехода</title>
+  <rect x="80" y="40" width="40" height="120" rx="10" fill="#1E2328" stroke="#FFFFFF" stroke-width="3" />
+  <circle cx="100" cy="64" r="14" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <circle cx="100" cy="116" r="14" fill="#2E7040" stroke="#FFFFFF" stroke-width="3" />
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none">
+    <circle cx="100" cy="57" r="3.5" fill="#FFFFFF" stroke="none" />
+    <line x1="100" y1="61" x2="100" y2="68" />
+    <line x1="100" y1="68" x2="97" y2="75" />
+    <line x1="100" y1="68" x2="103" y2="75" />
+  </g>
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none">
+    <circle cx="100" cy="109" r="3.5" fill="#FFFFFF" stroke="none" />
+    <line x1="100" y1="113" x2="99" y2="120" />
+    <line x1="99" y1="120" x2="93" y2="127" />
+    <line x1="99" y1="120" x2="106" y2="126" />
+    <line x1="100" y1="115" x2="95" y2="121" />
+  </g>
+</svg>

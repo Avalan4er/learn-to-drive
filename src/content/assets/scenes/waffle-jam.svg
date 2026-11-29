@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Перекрёсток с жёлтой решёткой и затором за ним</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="55" width="320" height="90" fill="#7C838C" />
+  <rect x="120" y="0" width="80" height="200" fill="#7C838C" />
+  <rect x="120" y="55" width="80" height="90" fill="#3A4249" />
+  <g stroke="#F2C230" stroke-width="4">
+    <line x1="120" y1="145" x2="200" y2="55" />
+    <line x1="120" y1="122" x2="177" y2="55" />
+    <line x1="120" y1="99" x2="154" y2="55" />
+    <line x1="120" y1="76" x2="131" y2="55" />
+    <line x1="143" y1="145" x2="200" y2="88" />
+    <line x1="166" y1="145" x2="200" y2="111" />
+    <line x1="189" y1="145" x2="200" y2="134" />
+    <line x1="120" y1="55" x2="200" y2="145" />
+    <line x1="120" y1="76" x2="177" y2="145" />
+    <line x1="120" y1="99" x2="154" y2="145" />
+    <line x1="120" y1="122" x2="131" y2="145" />
+    <line x1="143" y1="55" x2="200" y2="112" />
+    <line x1="166" y1="55" x2="200" y2="89" />
+    <line x1="189" y1="55" x2="200" y2="66" />
+  </g>
+  <line x1="0" y1="100" x2="120" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <line x1="200" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="60" y="66" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="86" y="68" width="5" height="12" fill="#FFFFFF" />
+  <rect x="212" y="66" width="36" height="16" rx="4" fill="#1E2328" stroke="#FFFFFF" stroke-width="2" />
+  <rect x="252" y="66" width="36" height="16" rx="4" fill="#1E2328" stroke="#FFFFFF" stroke-width="2" />
+  <rect x="292" y="66" width="28" height="16" rx="4" fill="#1E2328" stroke="#FFFFFF" stroke-width="2" />
+</svg>

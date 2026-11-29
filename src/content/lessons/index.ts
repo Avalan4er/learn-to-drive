@@ -2,7 +2,48 @@ import type { Item, Lesson } from "../types";
 import { items as l1Items, lesson as l1Lesson } from "./l1-signs-first";
 import { items as l2Items, lesson as l2Lesson } from "./l2-intersections-first";
 import { items as l3Items, lesson as l3Lesson } from "./l3-lights-stopline";
+import { items as l4Items, lesson as l4Lesson } from "./l4-markings-first";
+import { items as l5Items, lesson as l5Lesson } from "./l5-signs-zone";
+import { items as l6Items, lesson as l6Lesson } from "./l6-lights-extra";
+import { items as l7Items, lesson as l7Lesson } from "./l7-speed-limits";
+import { items as l8Items, lesson as l8Lesson } from "./l8-maneuvers";
+import { items as l9Items, lesson as l9Lesson } from "./l9-parking";
+import { items as l10Items, lesson as l10Lesson } from "./l10-documents";
+import { items as l11Items, lesson as l11Lesson } from "./l11-inspection";
+import { items as l12Items, lesson as l12Lesson } from "./l12-accident";
+import {
+  items as l13Items,
+  lesson as l13Lesson,
+} from "./l13-intersections-extra";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
-export const lessons: Lesson[] = [l1Lesson, l2Lesson, l3Lesson];
-export const items: Item[] = [...l1Items, ...l2Items, ...l3Items];
+export const lessons: Lesson[] = [
+  l1Lesson,
+  l2Lesson,
+  l3Lesson,
+  l4Lesson,
+  l5Lesson,
+  l6Lesson,
+  l7Lesson,
+  l8Lesson,
+  l9Lesson,
+  l10Lesson,
+  l11Lesson,
+  l12Lesson,
+  l13Lesson,
+];
+export const items: Item[] = [
+  ...l1Items,
+  ...l2Items,
+  ...l3Items,
+  ...l4Items,
+  ...l5Items,
+  ...l6Items,
+  ...l7Items,
+  ...l8Items,
+  ...l9Items,
+  ...l10Items,
+  ...l11Items,
+  ...l12Items,
+  ...l13Items,
+];

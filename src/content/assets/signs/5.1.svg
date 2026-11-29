@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Знак 5.1 «Автомагистраль»</title>
+  <rect x="24" y="34" width="152" height="132" rx="6" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="8" />
+  <g fill="#FFFFFF">
+    <polygon points="92,160 108,160 124,96 76,96" />
+    <rect x="60" y="72" width="80" height="12" rx="3" />
+    <rect x="66" y="84" width="8" height="20" />
+    <rect x="126" y="84" width="8" height="20" />
+  </g>
+</svg>

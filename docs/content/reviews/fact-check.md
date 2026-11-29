@@ -1,0 +1,155 @@
+# Fact-check registry
+
+Per docs/content/validation-plan.md layer 3. One fresh-context agent per lesson,
+sequential. PASS means the agent verified the claim against an extract line; FAIL
+means a wrong fact or a mismatched alt/shape wording, fixed in the same change.
+
+## Lesson 1 — `l1-signs-first` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `sign.3.1` | PASS | Meaning matches clause 3.1 (`pdd-fingers.txt:5498`); distractors are other signs. |
+| `sign.2.4` | PASS after fix | Clause 2.4 (`pdd-fingers.txt:5411`) correct; option alt «Синий квадрат с жёлтым ромбом» replaced by «Жёлтый ромб с белой рамкой» (4 occurrences). |
+| `sign.2.5` | PASS after fix | Clause 2.5 verbatim (`pdd-fingers.txt:5445`). Shape: the ГОСТ glyph is the STOP octagon **alone**, not a triangle with an octagon inside — the redraw was reverted, alt restored. |
+| `sign.2.1` | PASS after fix | Clause 2.1 (`pdd-fingers.txt:5365`); pick alt corrected to the diamond-only drawing. |
+| `sign.3.24` | PASS | Clause 3.24 (`pdd-fingers.txt:5742`); «60» matches the asset; distractor d has no clause support and is genuinely wrong. |
+| `sign.3.27-vs-3.28` | PASS after fix | Clauses 3.27/3.28 (`pdd-fingers.txt:5783`). 3.28 shape per the printed ГОСТ figure is a **vertical** stripe (`.scratch/refs/pdd-commented-p131.png`, printed p.130); explanation reworded «косая черта» → «вертикальная полоса». |
+
+## Lesson 2 — `l2-intersections-first` (agent-checked)
+
+All 6 items PASS, 0 FAILs. Citations: 13.9 (`pdd-intersections.txt:355`), 13.11 (`:386`), 13.12 (`:410`), 13.1 (`:269`), 13.11(1) roundabout (`:400`), 13.13 (`:420`); distractors verified genuinely wrong. Noted (not shipped as fact): tram priority paragraph of 13.9 is repealed (`pdd-intersections.txt:369–371`) — lesson 2 does not teach it; lesson 13's tram items must be re-checked against this.
+
+## Lesson 3 — `l3-lights-stopline` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `light.green` | PASS | Steady and blinking green per 6.2 (`pdd-lights.txt:40–45`); distractors are other signals. |
+| `light.yellow-blinking` | PASS | Blinking yellow = movement allowed + unregulated crossing (`pdd-lights.txt:82–84`); scenario priority per 13.9 (`pdd-intersections.txt:355`). |
+| `light.red-combo` | PASS after fix | Clause text: red+yellow «запрещает движение и информирует о предстоящем включении зелёного сигнала» (`pdd-lights.txt:87–89`). Explanation and image-option a claimed «разрешает трогаться с места» — no ПДД basis (0 extract hits for «трогаться» here) → reworded. Distractor c «Запрещает движение и трогаться с места до зелёного» was literally ПДД-true (two defensible answers) → replaced with «Разрешает движение только маршрутным транспортным средствам» (that is the white «Т» additional signal, 6.8). |
+| `light.stop-line` | PASS | 6.13 (`pdd-lights.txt:261–282`); marking 1.12 alone works, so distractor d is wrong. Rail-crossing case omitted — simplification, not an error. |
+| `light.yellow-exception` | PASS after fix | Emergency-braking exception per 6.14 (`pdd-lights.txt:283–288`). Distractor b («мигающий жёлтый разрешает движение всем») is ПДД-true per 6.2 → replaced with «мигающий жёлтый: нужно остановиться и дождаться зелёного» (false). Scene distractor b (emergency stop) is permitted but not required — exam-style, kept. |
+| `light.regulator-first` | PASS after trim | 6.15 regulator priority (`pdd-lights.txt:302–305`), raised hand forbids all directions (6.10). Explanation's second sentence («already on the crossing, continue moving») is sourced only for traffic-light signals, never for a regulator → dropped. |
+
+## Lesson 4 — `l4-markings-first` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `mark.solid-lines` | PASS | 1.1/1.3 no crossing, 1.2 edge-line exception (`pdd-markings.txt:199–204`). Wording defect «Сплошные разметку» fixed → «Сплошные линии разметки». |
+| `mark.stop-line` | PASS after fix | 1.12 = stop place at sign 2.5 or prohibitive signal (`pdd-markings.txt:94–97`). Option alt claimed «Толстая красная линия» — the drawing and the rules make it white; fixed, and the same claim in `assets/LICENSE.md` corrected. |
+| `mark.zebra` | PASS | 1.14.1/1.14.2 (`pdd-markings.txt:108–111`); diagonal crossing is 1.14.3, so distractor is wrong. |
+| `mark.bus-stop` | PASS | 1.17.1/1.17.2 (`pdd-markings.txt:124–131`); tram form omits the landing-platform wording — narrower, not false. |
+| `mark.waffle` | PASS | 1.26 (`pdd-markings.txt:191–198`). The «за исключением поворота… в случаях, установленных Правилами» qualifier is compressed to «поворот это не касается» — accepted simplification, flagged here. |
+| `mark.sign-over-marking` | PASS | Signs beat markings, temporary beats permanent (`pdd-markings.txt:226–232`); distractor c applies the clause to marking-vs-marking, so it is wrong. |
+
+## Lesson 5 — `l5-signs-zone` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `sign.4.3-direction` | PASS | 4.3 = «движение в указанном стрелками направлении» (`pdd-signs.txt:584`); counter-clockwise correct; SVG matches. |
+| `sign.zone-end-intersection` | PASS | Zone runs to the nearest junction, in a settlement to its end (`pdd-signs.txt:503–507`); lesson lists a true subset of the affected signs — incomplete, not wrong. |
+| `sign.zone-not-broken` | PASS | Exits from adjacent territories and minor-road junctions do not end the zone (`pdd-signs.txt:508–511`); scene matches alt. |
+| `sign.1.22-crossing` | PASS | 1.22 warns about a crossing marked by 5.19.x/1.14.x, it does not mark it (`pdd-signs.txt:47–55`); distractors false. |
+| `sign.turn-arrow` | PASS after fix | 1.34.1/1.34.2 (`pdd-signs.txt:93–97`): explanation said «объезд препятствия» → «объезд ремонтируемого участка дороги»; meaning-option a said «объезжая препятствие» for the 1.34.1 glyph → «направление движения на закруглении»; distractor d «В местах ремонтных работ» was a **true** placement per the same clause → replaced with «конец населённого пункта». |
+| `sign.side-of-road` | PASS | 3.10, 3.27–3.30 apply only on the side they stand on (`pdd-signs.txt:535–537`); 3.27 is the cross, so «только стоянку» (3.28) is a false distractor. |
+
+Also fixed grammar: `zone-prime` prompt «дорога примыкает со второстепенной дороги и с двора» → «к дороге примыкают второстепенная дорога без знаков и выезд из двора».
+
+## Lesson 6 — `l6-lights-extra` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `light.arrow-left-uturn` | PASS | Arrow section rules (`pdd-lights.txt:99–103`); left arrow also allows U-turn unless a sign forbids it (`:97–98`). Alts match the SVGs. |
+| `light.arrow-off` | PASS | Off/red-contour arrow forbids only that direction (`pdd-lights.txt:100–103`). |
+| `light.outline-arrow` | PASS | Black contour arrow on the main green shows the other permitted directions (`pdd-lights.txt:105–109`). |
+| `light.ped-info` | PASS | Informational section: pedestrians get a permitting signal on the crossing the arrow points to (`pdd-lights.txt:110–117`); turn allowed, yield to pedestrians. |
+| `light.reversible` | PASS | X forbids, down arrow permits, diagonal yellow announces the change (`pdd-lights.txt:150–158`). |
+| `light.ped-only` | PASS after fix | Bicycle-shaped signal covers «велосипедистов и водителей мопедов, движущихся по велосипедной полосе» (`pdd-lights.txt:121–123`); answer and explanation said «только велосипедистов» → corrected, and distractor d reworded to «мопедистов, движущихся по проезжей части» (false: the signal covers only the велосипедная полоса). Silhouette asset redrawn as a two-section pedestrian light (red standing above, green walking below) with the alt matching. |
+
+## Lesson 7 — `l7-speed-limits` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `speed.control` | PASS after alt fix | 10.1 «скорость должна обеспечивать постоянный контроль» (`pdd-speed.txt:83–89`), animals → «значительно снизить скорость» (`:90–92`). Alt claimed the animal stood in the ego lane; the drawing puts its body in the oncoming band at the divider → reworded (asset and `LICENSE.md` description updated too). |
+| `speed.settlement-60` | PASS after fix | 60 in settlements (`pdd-speed.txt:93–94`); explanation said «местными властями повышено» → «по решению властей субъекта, не выше лимита для этого вида ТС на автомагистрали» (`pdd-speed.txt:98–105`). Distractor c had a duplicated word («ограничения знака на знаке») → «ограничения, указанного на знаке». |
+| `speed.living-zone-20` | PASS | 20 km/h in living/bicycle zones and yard territories (`pdd-speed.txt:94–96`). |
+| `speed.motorway-110` | PASS | 10.3 categories exactly: cars/motorcycles/trucks ≤3.5 t → 110 on motorway, 90 elsewhere (`pdd-speed.txt:108–112`); «130 всегда» false — 130 only by the road owner's decision (`:140–143`). |
+| `speed.towing-50` | PASS after fix | The prompt said «буксируете автомобиль» but showed a trailer (`pdd-fingers.txt:4295`: towing is not movement with a trailer), so distractor c «90 км/ч» was a defensible answer. New asset `scenes/towing-car.svg` (car towing a car on a cable, hazard signals lit) replaces `tow-trailer`; distractor c reworded to «90 км/ч: обычно вне населённых пунктов» (false: towing is 50 anywhere). |
+| `speed.distance-overtake` | PASS after asset fix | 9.11 wording faithful (`pdd-speed.txt:57–68`). The left-band car drew its windshield at the left edge = oncoming, contradicting «вас обгоняет» → windshield moved to the right edge, so it now moves in the same direction. |
+
+Also fixed the typo in `tow-trailer.svg` title («автомагистали» → «автомагистрали») and added SVG `<title>` text to the language-purity test (whitelist gained `X`, the reversible-signal glyph).
+
+## Lesson 8 — `l8-maneuvers` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `maneuver.overtake-start` | PASS after fix | 11.1 paraphrase OK (`pdd-fingers.txt:3231–3237`). Distractor b «разделительная линия прерывистая» was also a required check (solid lines forbid the manoeuvre, `pdd-markings.txt:199`) → replaced with «достаточно включить указатель поворота». Scene alt matches `overtake-blocked.svg`. |
+| `maneuver.overtake-not-hinder` | PASS | 11.3 (`pdd-fingers.txt:3270–3272`); distractors wrong; alt matches `overtaking-me.svg`. |
+| `maneuver.overtake-forbidden` | PASS after fix | Answer a now lists the full 3.20 exemption («тихоходных, гужевых повозок, велосипедов, мопедов и двухколесных мотоциклов без бокового прицепа», `pdd-signs.txt:357–362`); distractor c («везде, где линия сплошная») was a true statement → «везде, где линия прерывистая»; alt corrected to «вид сзади» — `3.20.svg` draws both vehicles with the cab above the body, and the canonical glyph is rear view. |
+| `maneuver.overtake-crossing` | PASS after asset fix | Rule correct (forbidden on the crossing and nearer than 100 m before it, `pdd-fingers.txt:3284–3285`). The prompt said «сигналы не горят» while the asset drew two lit red lamps, and the alt said «мигающие красные» + «опущенный полубарьер» while the bar sits above the roadway → lamps made unlit, alt says unlit signals + raised barrier. |
+| `maneuver.stop-shoulders` | PASS after fix | Left-side stopping allowed only in settlements on one-lane-per-direction roads without tram tracks in the middle, and on one-way roads (`pdd-fingers.txt:3326–3333`); distractor c («дороги с двумя полосами каждого направления в городе») is genuinely a forbidden case → replaced with the *allowed* case, which is the false answer. 12.2 truck >3.5 t caveat omitted — omission, not a false claim. |
+| `maneuver.forced-stop-warning` | PASS after asset fix | 7.1 hazard signals + 7.2 warning sign where stopping is forbidden or visibility is limited (`pdd-fingers.txt:2460–2461`, `2508–2511`). `forced-stop.svg` had a dashed line ahead of the car on the shoulder that nothing described → removed; alt now only states the car standing at the right edge. |
+
+## Lesson 9 — `l9-parking` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `park.term-stop-stand` | PASS | 1.2 definitions verbatim: stop ≤5 min (or longer for boarding/alighting, loading/unloading), parking >5 min for other reasons (`pdd-fingers.txt:586–590`, `:915–918`). |
+| `park.one-row-parallel` | PASS after asset fix | 12.2 one row parallel to the edge, two-wheelers without side trailer may stand in two rows (`:3356–3359`). `parking-two-rows.svg` drew the second row outside the carriageway (it read as off-road parking) → moved into the traffic lane behind the first row, alt reworded «ниже них во второй полосе». |
+| `park.sidewalk-cars` | PASS after asset fix | Rule text is verbatim 12.2 (`:3371–3374`): sidewalk-edge parking needs sign 6.4 **with** plate 8.6.2/8.6.3/8.6.6–8.6.9. The prompt said «с табличкой» but the scene drew a bare P square → added the plate under the sign; alt mentions it. Also fixed a detached windshield bar on the moving car. |
+| `park.three-meters-solid` | PASS | 12.4 «менее 3 м» from the solid line / разделительная полоса / opposite edge, except the edge line (`:3431–3435`). |
+| `park.five-m-before-crossing` | PASS | «на пешеходных переходах и ближе 5 м перед ними» (`:3436`); intersection rule `:3447–3451` — the exception for three-sided junctions with a solid line is omitted, accepted simplification. |
+| `park.night-rest-outside` | PASS | 12.3 verbatim: long rest/overnight parking outside settlements only on designated areas or beyond the road (`:3401–3407`). |
+
+No fine or amount claims in this lesson.
+
+## Lesson 10 — `l10-documents` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `doc.licence-on-demand` | PASS after asset fix | Licence of the right category must be carried always, except during driving instruction, and handed to officers for check (`pdd-fingers.txt:1045–1049`, `pdd-duty.txt:569`). Facts correct; `document-check.svg` drew the inspector *inside* the roadway and the car straddling the lane divider → car moved into the lower lane, figure moved above the carriageway, document beside him; alt rewritten to match. |
+| `doc.registration-and-trailer` | PASS | Registration documents for the vehicle (except mopeds) and for the trailer if present (`pdd-fingers.txt:1050–1052`). |
+| `doc.child-restraint` | PASS | Under 7 — restraint devices only; 7–11 — restraint or belts, but on the front seat of a car only restraints (`pdd-fingers.txt:4545–4565`). |
+| `doc.vest-night` | PASS after fix | ПДД 2.3.4 (`pdd-duty.txt:692–702`): reflective clothing is required at a **вынужденная остановка or ДТП** outside settlements, in darkness **or limited visibility**, while on the **carriageway or shoulder**. Explanation and answer a invented «тротуар» and dropped the trigger and limited-visibility case → rewritten. Alt also said the person stood above the car; he is drawn below it → reworded. |
+| `doc.faulty-brake` | PASS | 2.3.1 bans movement with a faulty service brake, steering, or coupling (`pdd-duty.txt:604–614`); other faults → fix or drive to a parking/repair place (`:622–627`), so the distractors are genuinely wrong. |
+| `doc.belts-helmet` | PASS | 2.1.2 belts in belted vehicles, fastened motorcycle helmet (`pdd-duty.txt:450–454`); moped helmet duty from 24.8 (`pdd-fingers.txt:4789–4791`); no helmet duty for cyclists. |
+
+No fine/amount claims in this lesson. The extract table line `pdd-duty.txt:574` («диагностическая карта — всегда») contradicts ПДД 2.1.1 for private cars — the lesson does not use it, so nothing ships from that line.
+
+## Lesson 11 — `l11-inspection` (agent-checked)
+
+This lesson is about stopping on a demand, not about техосмотр: it makes no frequency, диагностическая карта or fine claims, so those traps had nothing to verify.
+
+| item | verdict | notes |
+|---|---|---|
+| `insp.stop-signal` | PASS after wording fix | Stop where the officer indicates (`pdd-fingers.txt:2389`). Prompt said «поднимает жезл» and alt «позади… серная машина», but the patrol car is drawn **ahead** and the arm is a diagonal pointing **at the ego car** (the 6.11 gesture) → prompt and alt reworded, typo fixed, asset title no longer claims a жезл. |
+| `insp.who-can-stop` | PASS after alt fix | Regulator priority (`pdd-lights.txt:303–307`), raised hand forbids all directions (`pdd-fingers.txt:2370–2374`). Alt claimed «в форме с жезлом»; `regulator.svg` is a plain white silhouette beside a traffic light with the lower green lamp lit → alt rewritten to what is drawn. |
+| `insp.introduce-and-reason` | PASS after wording fix | Officer must introduce himself and state the reason (`cop-stop.txt:74–81`). Prompt claimed the officer stands «рядом», while `document-check.svg` puts him above the carriageway ahead of the car → spatial claim removed from the prompt, alt matches the drawing. |
+| `insp.documents-handover` | PASS | 2.1.1 hand documents over for a check (`pdd-fingers.txt:1045–1052`). |
+| `insp.exit-car` | PASS | Exiting may be demanded only in the listed cases (`cop-stop.txt:84–103`); alt matches. |
+| `insp.search-witnesses` | PASS after asset fix | Досмотр needs two понятых or video recording; осмотр without them (`cop-stop.txt:108–136`). `trunk-search.svg` drew the luggage box at the car's **front** end and the figures/camera **inside** the roadway → box moved behind the car (windshield added so direction is unambiguous), figures and camera moved above the carriageway; alt rewritten, `LICENSE.md` updated for both assets. |
+
+## Lesson 12 — `l12-accident` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `acc.stop-immediately` | PASS after fix | ПДД 2.5/2.6.1: stop immediately, don't move the vehicle; moving is allowed **after** recording position/traces/objects and required when they block traffic (`pdd-duty.txt:862–868`, `pdd-fingers.txt:1511–1520`). Explanation tied «не трогать» to оформление → rewritten; the two distractors that described the real obligation got «без фиксации / сразу» so they are now genuinely false. |
+| `acc-hazard-signal` | PASS after alt fix | 2.5 verbatim: stop, hazard signals, warning sign, don't move objects (`pdd-duty.txt:747–755`). Facts and distractors correct; alt claimed nose contact, which the drawing doesn't show. |
+| `acc-warning-sign-distance.scene` | PASS after asset fix | 15 м in settlements, 30 м outside (`pdd-fingers.txt:2515–2516`) — verified against the extract, not memory; no «10 м» exists. `accident-triangle.svg` drew the triangle partly past the road edge → moved inside the lane and enlarged so the white fill reads; alt stays truthful. |
+| `acc-injured` | PASS | First aid, ambulance, police, witness names (`pdd-duty.txt:823–842`). Noted: driving the injured yourself is allowed in an emergency when no passing transport exists, with mandatory return — the «везти самому» distractor is exam-style, and the order-of-actions distractor mirrors 2.5 → 7.2. |
+| `acc-dont-move-objects` | PASS | «не перемещать предметы, имеющие отношение к происшествию» (`pdd-duty.txt:752–753`). |
+| `acc-leave-scene` | PASS after fix | 2.6.1: drivers **may leave** when оформление can be done without police (европротокол: имущественное ДТП, two participants, damage only to their cars, no disagreements, both insured) (`pdd-duty.txt:869–876`). Explanation said leaving is never allowed → rewritten; the «ущерб меньше 50 тысяч рублей» distractor had no source (extracts give 100 тыс/400 тыс европротокол limits) → replaced with «оба водителя целы и повреждений мало», still false. |
+
+`accident-scene.svg` (used by three forms) drew the red car in the *oncoming* lane of the vertical road with no contact → moved into its own lane (screen-left of the centreline for a southbound car) and the alts now describe convergence at the intersection instead of touching noses; renders re-read for both assets.
+
+## Lesson 13 — `l13-intersections-extra` (agent-checked)
+
+| item | verdict | notes |
+|---|---|---|
+| `inter.yellow-blink-crossing` | PASS after fix | §13.3: blinking yellow makes the junction **нерегулируемым**, not equal (`pdd-intersections.txt:292–296`); помеха справа applies only on equal roads without priority signs (§13.11 `:386`, §13.13 `:420`). Concept and explanation said «равнозначным» → rewritten; rule option a rewritten accordingly; option c «жёлтый разрешает всем» replaced with «запрещает всем» (the real yellow permits movement, so it was a defensible distractor); prompt claimed a car on the left that the drawing does not have → removed. |
+| `inter.jam-no-entry` | PASS | §13.2 (`:277–287`), turns excepted (`:285–287`); alt matches `cross-jam.svg`. |
+| `inter.tram-priority` | PASS | The tram paragraph that survives is §13.11 for **equal** roads (`pdd-intersections.txt:393–395`); §13.9's tram paragraph is repealed (`:365–371`) and the lesson does not present it. `cross-tram.svg` gained a front marker so the wagon's direction is readable. |
+| `inter.tram-left-turn` | PASS after asset fix | §13.12 + §13.11 tram paragraph. The drawing didn't carry the deciding detail (no tram direction, no turn path) → wagon now heads toward the junction and the ego car has a white left-turn arrow; alt describes both. |
+| `inter.main-changes-direction` | PASS after fix | Direction on the junction is shown by sign **2.1 with plate 8.13** (`pdd-fingers.txt:5376–5381`), not by 2.2, which marks the end of the main-road section (`:5386–5389`). Explanation and rule prompt rewritten to that; scene alt claimed a «жёлтый ромб» while the asset drew a triangle → asset now draws the diamond with a plate, and a third car was added on the road that becomes secondary after the turn, so §13.10 (`:375–380`) is readable from the picture. |
+| `inter.yard-not-crossing` | PASS after alt fix | Exits from adjacent territories do not form junctions and are treated as secondary (`pdd-fingers.txt:264–266`); the exiting vehicle yields (§8.3 `:2611–2617`). Alt claimed the right-hand car moves «от перекрёстка»; it faces west, toward the exit → reworded. |
+
+`contentVersion` bumped to `2026.11-batch13` (facts and assets changed; item ids unchanged, so stored progress stays valid).

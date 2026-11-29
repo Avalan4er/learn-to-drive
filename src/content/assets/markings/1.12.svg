@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Разметка 1.12 — стоп-линия</title>
+  <rect width="200" height="200" fill="#EDEAE4" />
+  <rect x="0" y="60" width="200" height="80" fill="#3A4249" />
+  <rect x="94" y="58" width="12" height="84" fill="#FFFFFF" />
+</svg>

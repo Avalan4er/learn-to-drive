@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Реверсивные светофоры над полосами: красный X и зелёная стрела вниз</title>
+  <rect x="30" y="60" width="60" height="60" rx="8" fill="#1E2328" stroke="#FFFFFF" stroke-width="3" />
+  <g stroke="#C4302B" stroke-width="10">
+    <line x1="44" y1="74" x2="76" y2="106" />
+    <line x1="76" y1="74" x2="44" y2="106" />
+  </g>
+  <rect x="110" y="60" width="60" height="60" rx="8" fill="#1E2328" stroke="#FFFFFF" stroke-width="3" />
+  <polygon points="140,106 128,80 152,80" fill="#2E7040" />
+</svg>

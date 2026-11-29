@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
+import { lessons, themes } from "../../src/content/index";
 import type { ItemProgress } from "../../src/domain/types";
 import { emptyProgress } from "../../src/storage/progress";
 import { strings } from "../../src/strings";
@@ -26,13 +27,24 @@ function progressWithLearned(itemIds: string[]) {
   return progress;
 }
 
+const itemsInTheme = (themeId: string) =>
+  lessons
+    .filter((lesson) => lesson.themeId === themeId)
+    .reduce((sum, lesson) => sum + lesson.itemIds.length, 0);
+
 test("counts learned items per theme", () => {
   render(<Themes progress={progressWithLearned(["sign.3.1", "sign.2.4"])} />);
-  expect(screen.getByText(strings.themes.count(2, 6))).toBeInTheDocument();
-  expect(screen.getAllByText(strings.themes.noContent)).toHaveLength(7);
+  expect(
+    screen.getByText(strings.themes.count(2, itemsInTheme("signs"))),
+  ).toBeInTheDocument();
+  expect(screen.queryAllByText(strings.themes.noContent)).toHaveLength(
+    themes.filter((theme) => itemsInTheme(theme.id) === 0).length,
+  );
 });
 
 test("an untouched theme shows 0/6", () => {
   render(<Themes progress={emptyProgress("2026.11-seed1")} />);
-  expect(screen.getAllByText(strings.themes.count(0, 6))).toHaveLength(3);
+  expect(screen.getAllByText(strings.themes.count(0, 6))).toHaveLength(
+    themes.filter((theme) => itemsInTheme(theme.id) === 6).length,
+  );
 });

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Ночная остановка на обочине: человек в жилете со световозвращающими полосами</title>
+  <rect width="320" height="200" fill="#14171A" />
+  <rect x="0" y="70" width="320" height="60" fill="#3A4249" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="0" y="130" width="320" height="70" fill="#4A5158" />
+  <rect x="180" y="136" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="206" y="138" width="5" height="12" fill="#FFFFFF" />
+  <g fill="#3A4249">
+    <circle cx="120" cy="156" r="7" />
+    <rect x="114" y="163" width="12" height="22" rx="4" />
+  </g>
+  <g stroke="#F2C230" stroke-width="3">
+    <line x1="112" y1="168" x2="128" y2="168" />
+    <line x1="112" y1="178" x2="128" y2="178" />
+    <line x1="116" y1="163" x2="116" y2="185" />
+    <line x1="124" y1="163" x2="124" y2="185" />
+  </g>
+</svg>

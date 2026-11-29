@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Два ряда машин, поставленных параллельно краю проезжей части</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="110" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="140" x2="320" y2="140" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="60" y="114" width="36" height="16" rx="4" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="110" y="114" width="36" height="16" rx="4" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="160" y="114" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="90" y="146" width="36" height="16" rx="4" fill="#9A9F97" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="140" y="146" width="36" height="16" rx="4" fill="#9A9F97" stroke="#FFFFFF" stroke-width="3" />
+</svg>

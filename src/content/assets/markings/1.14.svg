@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Разметка 1.14 — пешеходный переход («зебра»)</title>
+  <rect width="200" height="200" fill="#EDEAE4" />
+  <rect x="0" y="55" width="200" height="90" fill="#3A4249" />
+  <g fill="#FFFFFF">
+    <rect x="28" y="55" width="12" height="90" />
+    <rect x="46" y="55" width="12" height="90" />
+    <rect x="64" y="55" width="12" height="90" />
+    <rect x="82" y="55" width="12" height="90" />
+    <rect x="100" y="55" width="12" height="90" />
+    <rect x="118" y="55" width="12" height="90" />
+    <rect x="136" y="55" width="12" height="90" />
+    <rect x="154" y="55" width="12" height="90" />
+  </g>
+</svg>

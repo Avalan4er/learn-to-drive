@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Разметка 1.1 — сплошная белая линия</title>
+  <rect width="200" height="200" fill="#EDEAE4" />
+  <rect x="0" y="55" width="200" height="90" fill="#3A4249" />
+  <line x1="10" y1="100" x2="190" y2="100" stroke="#FFFFFF" stroke-width="7" />
+</svg>

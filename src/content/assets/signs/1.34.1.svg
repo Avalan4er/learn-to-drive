@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Знак 1.34.1 «Направление поворота»</title>
+  <rect x="20" y="76" width="160" height="48" rx="6" fill="#FFFFFF" stroke="#1B1F23" stroke-width="4" />
+  <g fill="#C4302B">
+    <polygon points="40,86 62,100 40,114" />
+    <polygon points="76,86 98,100 76,114" />
+    <polygon points="112,86 134,100 112,114" />
+  </g>
+</svg>

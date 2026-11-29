@@ -535,8 +535,9 @@ Execution: sequential; no parallel agents. Heavy tasks are delegated to one sepa
 
 ### Checkpoint C6
 
-- [x] 18 items across 3 themes validate.
-- [x] Every batch has a review report.
+- [x] Curriculum content validates: 13 lessons, 78 items, all 10 themes have content (`contentVersion` `2026.11-batch13`).
+- [x] Every batch has a review report (`docs/content/reviews/batch3.md` … `batch12.md`).
+- [x] Every lesson fact-checked by a fresh-context agent against `literature/extract/`, verdicts in `docs/content/reviews/fact-check.md`.
 - [x] Licenses recorded; `literature/` untracked.
 
 ## Phase 7: Polish + release

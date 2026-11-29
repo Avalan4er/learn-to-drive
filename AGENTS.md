@@ -24,6 +24,7 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 - Register lessons and items in `src/content/lessons/index.ts`, set `themeId` and `order`, bump `contentVersion` (`src/content/version.ts`), and list every new asset id in `src/content/assets/LICENSE.md`.
 - `tests/content/validate.test.ts` enforces: ≥2 forms of different kinds per item, 3–4 options with unique texts and exactly one `answerId`, image forms need `image` + `imageAlt` (alt describes the drawing, never the answer), every referenced asset file exists and is licensed. `assetPath` supports kinds `sign`, `scene`, `marking` only.
 - Never name a book, author, or page in a tracked file. Reference extracts stay in gitignored `literature/`; shipped text is original paraphrase. Workflow and checklist: `docs/content/pipeline.md`, `docs/content/review-checklist.md`.
+- Reading the reference PDFs uses the gitignored local venv `.venv-tools/` (Python 3.13, pypdf + pypdfium2 + pdfplumber): run `.venv-tools\Scripts\python.exe`, never the system `python`, and never add Python deps to `package.json`.
 - Asset-vs-original renders and any other throwaway output go in `.scratch/` (gitignored) — never inside the repo tree, never in the system temp folder. The comparison itself is a mandatory pipeline step, and its result is recorded in the review report.
 
 ## Gotchas

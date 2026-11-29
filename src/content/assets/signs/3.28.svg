@@ -2,5 +2,5 @@
   <title>Знак 3.28</title>
   <circle cx="100" cy="100" r="92" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="8" />
   <circle cx="100" cy="100" r="84" fill="none" stroke="#C4302B" stroke-width="10" />
-  <line x1="44" y1="44" x2="156" y2="156" stroke="#C4302B" stroke-width="22" />
+  <rect x="75" y="28" width="50" height="144" fill="#C4302B" />
 </svg>

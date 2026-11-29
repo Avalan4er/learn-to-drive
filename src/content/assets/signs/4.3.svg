@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Знак 4.3 «Круговое движение»</title>
+  <circle cx="100" cy="100" r="86" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="8" />
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7">
+    <path d="M139 94 A42 42 0 0 0 100 58" fill="none" />
+    <polygon points="92,58 104,52 104,64" stroke-width="0" />
+    <g transform="rotate(120 100 100)">
+      <path d="M139 94 A42 42 0 0 0 100 58" fill="none" />
+      <polygon points="92,58 104,52 104,64" stroke-width="0" />
+    </g>
+    <g transform="rotate(240 100 100)">
+      <path d="M139 94 A42 42 0 0 0 100 58" fill="none" />
+      <polygon points="92,58 104,52 104,64" stroke-width="0" />
+    </g>
+  </g>
+</svg>

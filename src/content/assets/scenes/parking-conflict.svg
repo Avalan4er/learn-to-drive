@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Парковка с разметкой и знаком «Стоянка запрещена» у въезда</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="40" y="45" width="260" height="95" fill="#3A4249" />
+  <g stroke="#FFFFFF" stroke-width="3">
+    <line x1="60" y1="45" x2="60" y2="140" />
+    <line x1="100" y1="45" x2="100" y2="140" />
+    <line x1="140" y1="45" x2="140" y2="140" />
+    <line x1="180" y1="45" x2="180" y2="140" />
+    <line x1="220" y1="45" x2="220" y2="140" />
+  </g>
+  <rect x="0" y="145" width="320" height="45" fill="#7C838C" />
+  <rect x="110" y="156" width="36" height="16" rx="4" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="136" y="158" width="5" height="12" fill="#FFFFFF" />
+  <circle cx="286" cy="168" r="14" fill="#2C5FA8" stroke="#C4302B" stroke-width="5" />
+  <line x1="276" y1="158" x2="296" y2="178" stroke="#C4302B" stroke-width="7" />
+</svg>
