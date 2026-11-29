@@ -580,9 +580,9 @@ Theme: Console (Hallmark) — graphite ground in three steps, hairline panels, a
 **Description:** Run the full suite, coverage, build, and deploy; verify every spec success criterion; write the release checklist.
 
 **Acceptance:**
-- [ ] `npm test`, `npm run e2e`, `npm run build`, `npm run lint` pass.
-- [ ] Domain/storage branch coverage ≥90%.
-- [ ] All 12 spec success criteria checked.
+- [x] `npm test`, `npm run e2e`, `npm run build`, `npm run lint` pass.
+- [x] Domain/storage branch coverage ≥90%.
+- [x] All 12 spec success criteria checked — `docs/release-checklist.md`.
 
 **Verify:** full command run; manual URL/PWA check.
 
@@ -594,14 +594,14 @@ Theme: Console (Hallmark) — graphite ground in three steps, hairline panels, a
 
 ### Checkpoint C7
 
-- [ ] All spec success criteria met.
-- [ ] Deployed PWA works offline.
-- [ ] Release checklist signed off.
+- [x] All spec success criteria met — see `docs/release-checklist.md`.
+- [x] Deployed PWA works offline.
+- [ ] Release checklist signed off — waiting on human approval.
 
 ## Final Definition of Done
 
-- [ ] All spec success criteria met.
-- [ ] `literature/` untracked; no copied text/images.
-- [ ] Deployed PWA works offline.
-- [ ] Review reports and licenses recorded.
+- [x] All spec success criteria met (`docs/release-checklist.md`).
+- [x] `literature/` untracked; no copied text/images.
+- [x] Deployed PWA works offline.
+- [x] Review reports and licenses recorded.
 - [ ] Human release approval.
