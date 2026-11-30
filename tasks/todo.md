@@ -3,6 +3,7 @@
 Source plan: `tasks/plan.md`
 Source spec: `docs/SPEC.md`
 Status: approved 2026-11-28 — execution started (Phase 0 done, CI/Pages verification pending owner)
+Replanned 2026-11-30: Phase 8 task 33 split into batches 33a–33n (one lesson per batch). Remaining: 33a–33n, 34, release approval.
 
 Scope: `S` = 1–2 files, `M` = 3–5 files, `L` = 6+ (split before starting).
 
@@ -601,31 +602,210 @@ Theme: Console (Hallmark) — graphite ground in three steps, hairline panels, a
 
 ## Phase 8: Close the knowledge gaps
 
-### Task 33: Lessons for the uncovered ПДД chapters
+### Task 33: Coverage gate for the uncovered ПДД chapters
 
-**Description:** Extract and ship the source material our 78 items do not teach yet. Counted by `npm run coverage:content` (report in `.scratch/coverage-report.txt`; needs the gitignored `literature/extract/`).
-
-Chapters 1–26: 55 of 201 clauses taught (27%).
-
-- Zero coverage (63 clauses): 3 спецсигналы (6), 4 пешеходы (8), 5 пассажиры (2), 15 ж/д переезды (5), 16 автомагистрали (3), 18 приоритет маршрутных ТС (3), 19 внешние световые приборы (11), 20 буксировка (5), 21 учебная езда (6), 23 перевозка грузов (5), 24 велосипедисты/мопеды/СИМ (13), 25 гужевые повозки (6), 26 нормы времени (4).
-- Near zero: 8 начало движения и маневрирование (1/12 — сигналы поворота, перестроение, разворот, задний ход), 9 расположение на дороге (2/13), 14 пешеходные переходы (1/7 — «уступить пешеходам»), 22 перевозка людей (1/10), 1 общие положения (1/7), 11 обгон (3/7).
-- Appendices: signs 20/239 drawn or named (12 assets) — nothing from 6.x информационные and 7.x сервисные; plates 8.x 8/71; markings 9 of 33 families, vertical 2.x 0/7.
-
-Group the new lessons into existing themes (lights ← 3.x/19.x; intersections ← 14.x/15.x/18.x; maneuvers ← 8.x/9.x/11.x/20.x; documents ← 5.x/22.x/23.x/21.x; speed ← 16.x/24.x) and add a new theme only where a group does not fit.
+**Description:** Umbrella task, no code. Counted by `npm run coverage:content` (report in `.scratch/coverage-report.txt`; needs the gitignored `literature/extract/`). Today: 55 of 201 clauses (27%). Batches 33a–33n teach the 63 clauses of the zero-coverage chapters (3 спецсигналы, 4 пешеходы, 5 пассажиры, 15 ж/д переезды, 16 автомагистрали, 18 маршрутные ТС, 19 световые приборы, 20 буксировка, 21 учебная езда, 23 грузы, 24 велосипедисты/мопеды/СИМ, 25 гужевые повозки, 26 нормы времени) plus the near-zero chapters 8, 9, 11, 14, 22 — projected ~156/201 (~78%). Theme grouping kept as approved: lights ← 3/19, intersections ← 14/4/15/18, maneuvers ← 8/9/11/20, documents ← 22/5/23/21/26, speed ← 16; chapter 24 needs an owner decision (see `tasks/plan.md`, Open Questions).
 
 **Acceptance:**
-- [ ] Every zero-coverage chapter group has at least one lesson, or is explicitly deferred with a reason in `docs/content/reviews/`.
-- [ ] Overall clause coverage ≥60% (`npm run coverage:content`).
-- [ ] New lessons registered (`themeId`, `order`), `contentVersion` bumped, assets licensed, batch review report written.
-- [ ] Content validation green; adding a lesson updates Today/Themes e2e assertions and visual baselines in the same change.
+- [ ] Clause coverage ≥60% (`npm run coverage:content`).
+- [ ] Every zero-coverage chapter has at least one lesson, or an explicit deferral with a reason in `docs/content/reviews/deferrals.md` (chapter 1 «Общие положения» — terminology, deferred by decision).
+- [ ] Appendix gaps (signs 6.x/7.x, vertical markings 2.x, plates beyond the 8 taught) recorded as the V2 backlog in that same file, not silently ignored.
 
 **Verify:** `npm run coverage:content`, `npm test`, `npm run e2e`, `npm run visual`.
 
 **Dependencies:** 26, 29.
 
-**Files:** `src/content/lessons/...`, `src/content/assets/...`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/...`.
+**Scope:** gate only — the work lives in 33a–33n.
 
-**Scope:** L (one batch per chapter group, in the order above).
+### Rules for every batch 33a–33n
+
+Unchanged from `docs/content/pipeline.md`: facts picked from `literature/lesson-map.md`; original paraphrase, no book/author/page in any tracked file; every fact checked against its ПДД clause outside the repo before writing; lesson 4–8 items, ≥2 forms of different kinds per item, 3–4 options with unique texts and exactly one `answerId`; image forms need `image` + truthful `imageAlt`; assets drawn to GOST shapes and compared with the original figure side by side (renders in `.scratch/`); each asset id added to `src/content/assets/LICENSE.md`; lesson registered in `src/content/lessons/index.ts` with `themeId` and `order`; `contentVersion` bumped; review report `docs/content/reviews/batch<lesson#>.md`; verdict appended to `docs/content/reviews/fact-check.md`; one commit per batch.
+
+Verify each batch: `npm test -- content`, `npx tsc --noEmit`, `npm run lint`, `npm run visual` (read the new screenshots), `npm run visual:update`, `npm run coverage:content`.
+
+New lessons append at `order` ≥14, so the Today «Новый урок: …» e2e assertion stays green; `themes.png` is re-baselined in every batch (theme item counts change). Execution stays sequential: one batch at a time, reviewer agent per batch.
+
+### Task 33a: Lesson «Спецсигналы» (ПДД 3)
+
+**Description:** 6 items over chapter 3: priority needs the flashers plus the special sound signal (3.1), yielding and clearing the lane, no overtaking (3.2), a stopped special vehicle (3.3), when the yellow/orange flasher is mandatory and that it gives no priority (3.4), deviation from signs and marking during road works (3.5), white flasher only during an attack (3.6). Theme `lights`, `order` 14, lesson file `l14-special-signals.ts`.
+
+**Acceptance:** chapter 3 clauses taught ≥5; assets compared with the originals; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 26, 29. **Scope:** M.
+**Status:** done 2026-11-30 — chapter 3 taught 6/6, total coverage 61/201 (30%); fresh-context reviewer returned 2 blocking + 5 minor findings, all fixed in this batch (`docs/content/reviews/batch14.md`).
+**Files:** `src/content/lessons/l14-special-signals.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch14.md`.
+
+### Task 33b: Lesson «Внешние световые приборы» (ПДД 19)
+
+**Description:** 8 items: ближний/дальний в тёмное время, ДС на неосвещённой дороге и в городе, ПТФ and when they are allowed, габариты instead of ближний, обозначение мопеда/велосипеда/СИМ, движение в туман. Theme `lights`, `order` 15.
+
+**Acceptance:** chapter 19 clauses taught ≥8; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33a. **Scope:** M.
+**Files:** `src/content/lessons/l15-lights-driving.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch15.md`.
+
+### Checkpoint C8 (after 33a–33b)
+
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run e2e` green; `themes.png` re-baselined.
+- [ ] Chapters 3 and 19 are no longer zero-coverage.
+
+### Task 33c: Lesson «Пешеходные переходы и места остановок» (ПДД 14)
+
+**Description:** 6 items: уступить пешеходам, наземный/подземный/надземный переход, места остановок и где пассажиры пересекают проезжую часть. Theme `intersections`, `order` 16.
+
+**Acceptance:** chapter 14 clauses taught ≥5; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33b. **Scope:** M.
+**Files:** `src/content/lessons/l16-pedestrian-crossings.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch16.md`.
+
+### Task 33d: Lesson «Обязанности пешеходов» (ПДД 4)
+
+**Description:** 6 items: where a pedestrian may cross, not running out onto the road behind an obstacle, crossing outside a crosswalk, walking along the roadside / тротуар, группы. Theme `intersections`, `order` 17.
+
+**Acceptance:** chapter 4 clauses taught ≥6; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33c. **Scope:** M.
+**Files:** `src/content/lessons/l17-pedestrians.ts`, assets if image forms need them, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch17.md`.
+
+### Task 33e: Lesson «Ж/д переезды и маршрутные ТС» (ПДД 15 + 18)
+
+**Description:** 8 items: stop before a crossing with a stop line or a closed barrier, what forbids crossing, трамвай priority on перекрёсток (помеха справа does not apply to маршрутные ТС). Theme `intersections`, `order` 18.
+
+**Acceptance:** chapters 15 and 18 clauses taught ≥7; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33d. **Scope:** M.
+**Files:** `src/content/lessons/l18-railway-tram.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch18.md`.
+
+### Checkpoint C9 (after 33c–33e)
+
+- [ ] Tests, lint, build, e2e green; `themes.png` re-baselined.
+- [ ] Chapters 4, 14, 15, 18 are no longer zero-coverage.
+
+### Task 33f: Lesson «Начало движения и маневрирование» (ПДД 8)
+
+**Description:** 8 items: сигнал поворота — when it is given and when it may be silent, перестроение, разворот and where it is forbidden, задний ход only outside населённых пунктов при... , вход в дорогу from АЗС/двор, moving off after stopping. Theme `maneuvers`, `order` 19.
+
+**Acceptance:** chapter 8 clauses taught ≥8; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33e. **Scope:** M.
+**Files:** `src/content/lessons/l19-maneuvering.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch19.md`.
+
+### Task 33g: Lesson «Расположение ТС на дороге» (ПДД 9)
+
+**Description:** 6 items picked from the 11 gaps: which lanes are used for each maneuver, встречный разъезд при obstacle, трамвай's position, запреты на встречную полосу. Theme `maneuvers`, `order` 20.
+
+**Acceptance:** chapter 9 clauses taught ≥6; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33f. **Scope:** M.
+**Files:** `src/content/lessons/l20-lane-position.ts`, `src/content/assets/{scenes,markings}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch20.md`.
+
+### Task 33h: Lesson «Обгон и буксировка» (ПДД 11 gaps + 20)
+
+**Description:** 8 items: where обгон forbidden, опережение, встречный разъезд when an obstacle blocks your lane, буксировка — who tows whom, where towing is forbidden, signaling by hand when lights are off. Theme `maneuvers`, `order` 21.
+
+**Acceptance:** chapters 11 and 20 clauses taught ≥8; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33g. **Scope:** M.
+**Files:** `src/content/lessons/l21-overtaking-towing.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch21.md`.
+
+### Checkpoint C10 (after 33f–33h)
+
+- [ ] Tests, lint, build, e2e green; `themes.png` re-baselined.
+- [ ] Chapters 8, 9, 11, 20 are no longer zero/near-zero coverage.
+
+### Task 33i: Lesson «Перевозка людей и пассажиров» (ПДД 22 gaps + 5)
+
+**Description:** 8 items: перевозка in a легковой car beyond allowed seats, ремни and where they are mandatory, passengers in a автобус/маршрутное ТС, перевозка in the кузов, обязанности пассажиров. Theme `documents`, `order` 22.
+
+**Acceptance:** chapters 22 and 5 clauses taught ≥8; validation green; coverage reaches ≥60% (`npm run coverage:content`).
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33h. **Scope:** M.
+**Files:** `src/content/lessons/l22-carrying-people.ts`, assets if image forms need them, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch22.md`.
+
+### Task 33j: Lesson «Перевозка грузов и учебная езда» (ПДД 23 + 21)
+
+**Description:** 8 items: mass/size limits and signs/разметка for oversized loads, крепление and закрытие кузова, учебная езда: на каких ТС and where forbidden, «У» знак. Theme `documents`, `order` 23.
+
+**Acceptance:** chapters 23 and 21 clauses taught ≥8; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33i. **Scope:** M.
+**Files:** `src/content/lessons/l23-cargo-training.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch23.md`.
+
+### Checkpoint C11 (after 33i–33j) — the coverage bar
+
+- [ ] Coverage ≥60% recorded in `docs/content/reviews/deferrals.md` with the report output.
+- [ ] Full suite green: `npm test`, `npm run test:coverage`, `npm run build`, `npm run lint`, `npm run e2e`.
+- [ ] Owner review before 33k–33n, which only satisfy the "every chapter covered" criterion.
+
+### Task 33k: Lessons «Велосипедисты, мопеды и СИМ» (ПДД 24)
+
+**Description:** Two lessons of 8 items each (`order` 24 and 25) covering the 13 clauses: where each may ride, тротуар/проезжая часть rules, перестроение и встречный разъезд for them, groups and колонна, distance between СИМ, запреты. Theme: `speed`, or a new theme «Другие участники движения» — owner decision, see `tasks/plan.md`.
+
+**Acceptance:** chapter 24 clauses taught ≥12; both lessons registered and validated; assets compared for image forms.
+
+**Verify:** the batch commands above, once per lesson (batch24, batch25).
+
+**Dependencies:** 33j + the theme decision. **Scope:** M ×2.
+**Files:** `src/content/lessons/l24-bicycles.ts`, `src/content/lessons/l25-mopeds-sim.ts`, `src/content/themes.ts` (only if a new theme), `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch24.md`, `docs/content/reviews/batch25.md`.
+
+### Task 33l: Lesson «Гужевые повозки» (ПДД 25)
+
+**Description:** 6 items: where a повозка may ride, встречный разъезд, провоз имущества on a vehicle, запреты. Theme: the same one chosen for 33k. `order` 26.
+
+**Acceptance:** chapter 25 clauses taught ≥5; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33k. **Scope:** M.
+**Files:** `src/content/lessons/l26-horse-vehicles.ts`, assets, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch26.md`.
+
+### Task 33m: Lesson «Движение по автомагистралям» (ПДД 16)
+
+**Description:** 6 items: what is allowed on a автомагистраль, разворот/задний ход/остановка вне остановочных площадок, съезд and вход only where designated, учебная езда forbidden, трамвай/гужевые prohibition. Theme `speed`, `order` 27.
+
+**Acceptance:** all 3 clauses of chapter 16 taught; assets compared; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33l. **Scope:** M.
+**Files:** `src/content/lessons/l27-highways.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch27.md`.
+
+### Task 33n: Lesson «Нормы времени управления» (ПДД 26)
+
+**Description:** 6 items: тафограф on which ТС, режим труда и отдыха, записи and their storage, запреты для водителей грузовиков и автобусов. Theme `documents`, `order` 28.
+
+**Acceptance:** chapter 26 clauses taught ≥4; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33m. **Scope:** M.
+**Files:** `src/content/lessons/l28-driving-hours.ts`, assets, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch28.md`.
+
+### Checkpoint C12 (after 33k–33n)
+
+- [ ] Every zero-coverage chapter has lessons or a written deferral in `docs/content/reviews/deferrals.md`.
+- [ ] Final coverage recorded there (projected ~78%); licenses recorded; `git ls-files literature` empty.
+- [ ] `npm test`, `npm run lint`, `npm run build`, `npm run e2e`, `npm run visual` green; `themes.png` re-baselined.
 
 ### Task 34: «Сообщить об ошибке» → prefilled GitHub issue
 

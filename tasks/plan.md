@@ -32,6 +32,7 @@ The spec is the contract. Research and design docs validate and refine it; they 
 6. **Daily loop** — reviews, retry, mastery, Themes, export/import.
 7. **Pipeline** — extraction skill, two more lessons, review agent, licensing audit.
 8. **Polish** — accessibility, UI review, final e2e/coverage, release.
+9. **Coverage** — teach the ПДД chapters the current 78 items miss (33a–33n, one lesson per batch), then release approval.
 
 ## Task List
 
@@ -47,6 +48,8 @@ Detailed tasks and checkboxes live in `tasks/todo.md`. Index:
 | 5 Daily loop | 22–25 | Reviews, retry, mastery, settings, e2e |
 | 6 Pipeline | 26–29 | 18 items across 2 themes, review reports, licenses |
 | 7 Polish | 30–32 | Accessibility, UI review, final checks, MVP release |
+| 8 Coverage | 33 (gate) + 33a–33n | ПДД clause coverage ≥60%; every zero-coverage chapter taught or deferred |
+| 8 Release | 34 + sign-off | «Сообщить об ошибке» link; human release approval |
 
 ## Checkpoints
 
@@ -58,6 +61,12 @@ Detailed tasks and checkboxes live in `tasks/todo.md`. Index:
 - **C5 after 25:** daily loop e2e; wrong-answer retry, day rollover, export/import.
 - **C6 after 29:** 18 items, 2 themes, review reports, licensing audit, content validation green.
 - **C7 after 32:** all spec success criteria; release checklist signed off.
+- **C8 after 33b:** chapters 3 and 19 taught; suite green; `themes.png` re-baselined.
+- **C9 after 33e:** chapters 4, 14, 15, 18 taught; e2e green.
+- **C10 after 33h:** chapters 8, 9, 11, 20 taught.
+- **C11 after 33j:** clause coverage ≥60% (`npm run coverage:content`) — the acceptance bar; owner review before the rest.
+- **C12 after 33n:** every zero-coverage chapter taught or deferred; licenses recorded; full suite green.
+- **Release:** human approval (C7's last checkbox and the todo Definition of Done).
 
 ## Risks and Mitigations
 
@@ -74,18 +83,26 @@ Detailed tasks and checkboxes live in `tasks/todo.md`. Index:
 | UI looks generic/AI-made | Medium | Apply unslop skill; design sketches first; review pass |
 | Image-question accessibility | Medium | Alt text; keyboard; note visual limitation; neutral prompt alt |
 | Sequential execution slows delivery | Medium | Small tasks; delegate only heavy work; checkpoint reviews |
+| Coverage counted from hardcoded line ranges over the gitignored extract | High (the ≥60% bar could pass on a wrong count) | Re-run `npm run coverage:content` per batch; re-check the ranges in `scripts/coverage-report.mjs` if `literature/extract/` is regenerated |
+| New rules are factually wrong (световые приборы, буксировка, ж/д переезды) | High (safety) | Same gate as batches 2–13: fact-check per item against the clause, separate reviewer, per-asset shape comparison |
+| 15 new lessons change Today/Themes state learners already have | Low–Medium | Lessons append at `order` ≥14; session caps unchanged; only `themes.png` re-baselined |
+| Content batches are one agent-session each | Medium | One batch at a time, checkpoint every 2–3 batches; nothing lands unreviewed |
 
 ## Execution Model
 
 - One task at a time; no parallel agents.
 - Delegate heavy, self-contained work to a separate agent and wait: T4/T5 (research reports), T7 (lesson map), T26–T29 (pipeline and review).
 - Keep the main thread for integration, decisions, and verification.
-- Sequential dependencies: T6 after T4/T5; T9 before T15–T17; T14 after T10/T12/T13; T18 before T19–T21; T28 after T27; T29 after T28.
+- Sequential dependencies: T6 after T4/T5; T9 before T15–T17; T14 after T10/T12/T13; T18 before T19–T21; T28 after T27; T29 after T28; batches 33a–33n strictly in order (each bumps `contentVersion`).
 - Freeze the content schema (T12) before pipeline work starts.
 
 ## Open Questions
 
-None. One report per app (Anki, Duolingo) was confirmed on 2026-11-28.
+- None for phases 0–7. One report per app (Anki, Duolingo) was confirmed on 2026-11-28.
+- **Theme for chapters 24 and 25** (велосипедисты/мопеды/СИМ, гужевые повозки): put them in `speed`, or add theme «Другие участники движения»? The spec does not fix the theme list, but a new theme changes the Themes screen and needs `themes.png` re-baselined. Needed before 33k.
+- **Do 33k–33n ship at all?** They only satisfy "every zero-coverage chapter has a lesson"; coverage ≥60% is reached at 33i. Deferring chapters 24, 25, 16, 26 with reasons in `docs/content/reviews/deferrals.md` drops 4 of the 14 planned lessons.
+- **Chapter 1 «Общие положения»** (6 clauses left): terminology rather than driving rules — proposed as deferred, needs owner confirmation.
+- **Release approval** (`docs/release-checklist.md`, "Open before sign-off"): NVDA screen-reader pass still untested; the owner decides whether it blocks release.
 
 ## Definition of Done (every task)
 

@@ -162,3 +162,19 @@ Method: clauses = numbered paragraphs of ПДД chapters 1–26 in the extract; 
 - Signs: **20 of 239** numbers appear (12 drawn as assets); plates 8.x: 8/71. Markings: 8 of 26 horizontal families (31%), vertical 0/7.
 - 66 of 78 items teach at least one ПДД clause; 12 teach appendix rules only.
 - Outside the ПДД chapters (sourced from the police/accident extracts, not ПДД): европротокол conditions in `acc-leave-scene`, осмотр/досмотр in `insp.search-witnesses`, the camera caveat in `light.yellow-exception`, and «обгон разрешён после переезда» in `maneuver.overtake-crossing`.
+
+## Lesson 14 — `l14-special-signals` (author-checked, gap batch 33a)
+
+| item | verdict | notes |
+|---|---|---|
+| `special.priority-sound` | PASS | §3.1 (`pdd-fingers.txt:1692–1697`, `:1713–1719`): a lone blue flasher gives no priority — the sound signal must be on, and the driver uses the priority only after making sure others yield; deviation covers разделы 6 except the regulator's signals, 8–18 and приложения 1–2 under the safety condition. |
+| `special.yield-clear-lane` | PASS after distractor fix | §3.2 (`:1735–1744`, `:1766–1780`): yield, and if the special vehicle approaches along the same lane — free it by перестроение or another maneuver; overtaking forbidden, and for blue+red also опережение and same-speed movement in adjacent lanes creating obstacles. Distractor c «остановка на обочине вне спецсигналов» was unreadable → reworded. |
+| `special.stopped-ahead` | PASS after distractor fix | §3.3 (`:1794–1807`): reduce speed to be able to stop immediately; a stopped vehicle with blue and red flashers marks a collision site, emergency works or a convoy passage. Distractor c «пункт проверки документов» was defensible from the inspection lesson → replaced with «пункт пропуска колонны, где остальным ТС разрешено не уступать дорогу» (§3.2 contradicts it). |
+| `special.orange-warning` | PASS after fix | §3.4 (`:1808–1832`): mandatory orange flasher for road works and loading of damaged vehicles, oversized movement, escorting, bicycle-group training and organised children transport; gives no advantage, warns only. Explanation dropped the blanket «тяжеловесных ТС» — §3.4 requires the flasher for them only where deviation from signs 3.4 and 3.11–3.13 is permitted. |
+| `special.orange-deviation` | PASS | §3.5 (`:1834–1844`): deviation from signs except 2.2, 2.4–2.6, 3.11–3.14, 3.17.2, 3.20, from marking and from §9.4–9.8 and §16.1, under the safety condition. |
+| `special.white-flash` | PASS | §3.6 (`:1900–1907`): white flasher with sound only during an attack on postal vehicles or vehicles carrying cash and valuable goods; no advantage, attracts attention of police officers. |
+
+Recount after this batch: **61 of 201 clauses taught (30%)**, chapter 3 now 6/6. Assets compared with the
+reference figures rendered into `.scratch/refs/`: the plow in `roadworks-orange.svg` faced backwards and
+was moved to the front, its orange bar moved onto the roof band, the blue flasher bars moved off the lane
+divider line, and the approach arrow in `special-approach.svg` recolored from amber to white.
