@@ -36,3 +36,5 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 - Adding a lesson changes Today's state and the Themes counts: the e2e assertions («Новый урок: …», number of empty themes) and the visual baselines must be updated in the same change.
 - Day-rollover scenarios use `context.clock.install()` + `fastForward`, never sleeps.
 - Corrupt stored progress is moved to `ltd.v1.progress.corrupt.<ts>` and never silently wiped; keep that behaviour.
+- Subagents: spawn one at a time and wait for its result before acting on it; never run agents in parallel with each other or with edits to the files it is reviewing.
+- Non-ASCII commit messages go through `git commit -F .scratch/commit-msg.txt`, never inline `-m` — PowerShell mangles quoted Cyrillic text.
