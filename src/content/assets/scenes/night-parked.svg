@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Ночная остановка на неосвещённом участке: по углам кузова горят маленькие красные огоньки</title>
+  <rect width="320" height="200" fill="#14171A" />
+  <rect x="0" y="70" width="320" height="60" fill="#3A4249" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="180" y="112" width="40" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <g fill="#C4302B">
+    <circle cx="182" cy="114" r="3" />
+    <circle cx="182" cy="128" r="3" />
+    <circle cx="218" cy="114" r="3" />
+    <circle cx="218" cy="128" r="3" />
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Туман днём: машина едет с коротким конусом фар и низкими яркими лучами у покрытия</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <polygon points="160,121 240,103 240,130" fill="#F5F2EC" opacity="0.35" />
+  <rect x="162" y="123" width="70" height="3" fill="#F5F2EC" />
+  <rect x="162" y="128" width="70" height="3" fill="#F5F2EC" />
+  <rect x="120" y="112" width="40" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="150" y="114" width="5" height="14" fill="#FFFFFF" />
+  <rect x="0" y="36" width="320" height="30" fill="#FFFFFF" opacity="0.6" />
+  <rect x="0" y="136" width="320" height="34" fill="#FFFFFF" opacity="0.5" />
+</svg>

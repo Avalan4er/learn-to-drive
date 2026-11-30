@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Ночная дорога: движущаяся машина с включёнными фарами</title>
+  <rect width="320" height="200" fill="#14171A" />
+  <rect x="0" y="70" width="320" height="60" fill="#3A4249" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <polygon points="160,121 310,103 310,130" fill="#F5F2EC" opacity="0.45" />
+  <rect x="120" y="112" width="40" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="150" y="114" width="5" height="14" fill="#FFFFFF" />
+  <circle cx="122" cy="116" r="3" fill="#C4302B" />
+  <circle cx="122" cy="126" r="3" fill="#C4302B" />
+</svg>

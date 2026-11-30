@@ -178,3 +178,24 @@ Recount after this batch: **61 of 201 clauses taught (30%)**, chapter 3 now 6/6.
 reference figures rendered into `.scratch/refs/`: the plow in `roadworks-orange.svg` faced backwards and
 was moved to the front, its orange bar moved onto the roof band, the blue flasher bars moved off the lane
 divider line, and the approach arrow in `special-approach.svg` recolored from amber to white.
+
+## Lesson 15 - `l15-lights-driving` (author-checked, gap batch 33b)
+
+| item | verdict | notes |
+|---|---|---|
+| `lamp.dark-time-lights` | PASS after distractor fix | §19.1 (`pdd-fingers.txt:4156-4165`): night, insufficient visibility regardless of road lighting, and tunnels - high or low beam on moving mechanical vehicles; trailers and towed vehicles - position lamps. Distractor d <аварийная световая сигнализация> was supported by §20 (`:4297-4299`, hazard lights on the towed vehicle, drawn in `towing-car.svg`) -> replaced with <задние противотуманные фонари>; the explanation names the towing rule separately. |
+| `lamp.highbeam-switch` | PASS | §19.2 (`:4172-4181`): lit roads in settlements, at a meeting not less than 150 m before the oncoming vehicle and earlier if it flashes periodically, any other case to avoid blinding meeting and oncoming traffic; when blinded - hazard on, keep the lane, slow down, stop (`:4182-4184`). |
+| `lamp.parked-night-lights` | PASS after prompt fix | §19.3 (`:4197-4203`): position lamps at a stop/parking at night on unlit sections and in low visibility; additionally low beam, fog lamps and rear fog lamps in low visibility. Prompt now says an ordinary stop or parking, so the hazard distractor is not defensible from the forced-stop rule. |
+| `lamp.fog-lamps` | PASS after wording fix | §19.4 (`:4204-4210`) is permissive ("могут использоваться") in three cases, including instead of low beam per §19.5; explanation rewritten to "могут". Fog lamps light under the fog curtain and are mounted low (`:4211-4221`). |
+| `lamp.daytime-marking` | PASS after wording fix | §19.5 (`:4222-4225`) is mandatory ("должны включаться") on all moving vehicles except bicycles; "механических" dropped. Distractor d about driving on a pavement replaced with <велосипедист, но только вне населённого пункта>, contradicted by the exception everywhere. |
+| `lamp.searchlight` | PASS | §19.6 (`:4239-4246`): only outside settlements and with no oncoming vehicles; in settlements only vehicles with blue flashers plus special sound on an urgent service task; beam narrow and strong (`:4247-4253`). |
+| `lamp.rear-fog-lamp` | PASS | §19.7 (`:4254-4257`): only in low visibility, forbidden to wire to brake signals; extra brightness blinds drivers behind (`:4258-4262`). "в тоннелях" distractor is false - tunnels are not low visibility (`:479-481`) and §19.1 needs headlamps there. |
+| `lamp.overtake-signal` | PASS after distractor fix | §19.10 (`:4267-4271`): sound only for an overtake outside settlements or to prevent a collision. §19.11 (`:4279-4282`): brief low-to-high switch may be given instead of or together with sound ("может"). Distractor b with a turn indicator was arguable -> brake-signal distractor. |
+
+Recount after this batch: **70 of 201 clauses taught (35%)**, chapter 19 now 9/11 (19.8 repealed
+`:4263` and 19.9 removed `:4265` stay uncovered). Assets compared with the light-device figure rendered
+into `.scratch/refs/pdd-fingers-p132.png` (headlights white, turn indicators orange, fog lamps white or
+yellow mounted low, position lamps red): cones clamped inside their lane band, the white front-lamp strip
+removed from `night-parked.svg`, the rider moved into the near lane in `day-road-bike.svg`, a cone added
+to the leading car in `fog-lights-rear.svg`, and the alt of the reused `overtake-gap.svg` corrected to a
+two-way road.

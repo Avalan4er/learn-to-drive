@@ -198,6 +198,15 @@ const taught = {
   14.3: "light.ped-info.turn (partial)",
   17.1: "speed.living-zone-20",
   17.4: "speed.living-zone-20",
+  19.1: "lamp.dark-time-lights",
+  19.2: "lamp.highbeam-switch",
+  19.3: "lamp.parked-night-lights",
+  19.4: "lamp.fog-lamps",
+  19.5: "lamp.daytime-marking",
+  19.6: "lamp.searchlight",
+  19.7: "lamp.rear-fog-lamp",
+  "19.10": "lamp.overtake-signal",
+  19.11: "lamp.overtake-signal",
   22.9: "doc.child-restraint",
 };
 

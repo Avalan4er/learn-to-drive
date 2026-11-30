@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Ночной встречный разъезд: машина с узким длинным лучом фары-прожектора и машина навстречу</title>
+  <rect width="320" height="200" fill="#14171A" />
+  <rect x="0" y="60" width="320" height="80" fill="#3A4249" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <polygon points="150,118 320,111 320,129" fill="#F5F2EC" opacity="0.55" />
+  <rect x="110" y="112" width="40" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="140" y="114" width="5" height="14" fill="#FFFFFF" />
+  <rect x="190" y="70" width="40" height="18" rx="5" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="190" y="72" width="5" height="14" fill="#FFFFFF" />
+</svg>

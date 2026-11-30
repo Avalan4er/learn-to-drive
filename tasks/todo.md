@@ -648,10 +648,12 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33a. **Scope:** M.
 **Files:** `src/content/lessons/l15-lights-driving.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch15.md`.
 
+**Status:** done 2026-11-30 — chapter 19 taught 9/11 (19.8 repealed and 19.9 removed stay uncovered), total coverage 70/201 (35%); 7 new scene assets compared with the light-device figure; fresh-context reviewer returned 4 blocking + 12 minor findings, all fixed in this batch (`docs/content/reviews/batch15.md`). Night lamps of мопеды/СИМ (§ 19.1) deferred to 33k.
+
 ### Checkpoint C8 (after 33a–33b)
 
-- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run e2e` green; `themes.png` re-baselined.
-- [ ] Chapters 3 and 19 are no longer zero-coverage.
+- [x] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run e2e` green; `themes.png` re-baselined.
+- [x] Chapters 3 and 19 are no longer zero-coverage.
 
 ### Task 33c: Lesson «Пешеходные переходы и места остановок» (ПДД 14)
 

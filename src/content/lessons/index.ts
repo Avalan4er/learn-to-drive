@@ -16,6 +16,7 @@ import {
   lesson as l13Lesson,
 } from "./l13-intersections-extra";
 import { items as l14Items, lesson as l14Lesson } from "./l14-special-signals";
+import { items as l15Items, lesson as l15Lesson } from "./l15-lights-driving";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
 export const lessons: Lesson[] = [
@@ -33,6 +34,7 @@ export const lessons: Lesson[] = [
   l12Lesson,
   l13Lesson,
   l14Lesson,
+  l15Lesson,
 ];
 export const items: Item[] = [
   ...l1Items,
@@ -49,4 +51,5 @@ export const items: Item[] = [
   ...l12Items,
   ...l13Items,
   ...l14Items,
+  ...l15Items,
 ];
