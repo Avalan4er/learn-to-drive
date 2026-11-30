@@ -24,6 +24,13 @@ for (let c = 0; c < chap.length; c++) {
   for (let i = chap[c].from; i <= to; i++) {
     for (const m of extract[i].matchAll(clauseRe)) {
       if (Number(m[1]) !== chap[c].n) continue;
+      // отменённый пункт не содержание ПДД: не входит в знаменатель (см. docs/content/reviews/deferrals.md)
+      if (
+        /\u0423\u0442\u0440\u0430\u0442\u0438\u043b \u0441\u0438\u043b\u0443|\u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d/.test(
+          extract[i].slice(m.index),
+        )
+      )
+        continue;
       srcClauses[`${m[1]}.${m[2]}${m[3] ?? ""}`] = chap[c].n;
     }
   }
@@ -195,7 +202,13 @@ const taught = {
   "13.11(1)": "inter.roundabout-entry; inter.main-road",
   13.12: "inter.left-turn; inter.tram-left-turn",
   13.13: "inter.dont-know-priority",
-  14.3: "light.ped-info.turn (partial)",
+  14.1: "ped.unregulated-yield",
+  14.2: "ped.second-car-yield",
+  14.3: "ped.regulated-finishing",
+  14.4: "ped.jam-no-entry",
+  14.5: "ped.blind-cane",
+  14.6: "ped.marshrutka-door",
+  14.7: "ped.children-transport",
   17.1: "speed.living-zone-20",
   17.4: "speed.living-zone-20",
   19.1: "lamp.dark-time-lights",

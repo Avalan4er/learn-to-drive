@@ -604,11 +604,11 @@ Theme: Console (Hallmark) — graphite ground in three steps, hairline panels, a
 
 ### Task 33: Coverage gate for the uncovered ПДД chapters
 
-**Description:** Umbrella task, no code. Counted by `npm run coverage:content` (report in `.scratch/coverage-report.txt`; needs the gitignored `literature/extract/`). Today: 55 of 201 clauses (27%). Batches 33a–33n teach the 63 clauses of the zero-coverage chapters (3 спецсигналы, 4 пешеходы, 5 пассажиры, 15 ж/д переезды, 16 автомагистрали, 18 маршрутные ТС, 19 световые приборы, 20 буксировка, 21 учебная езда, 23 грузы, 24 велосипедисты/мопеды/СИМ, 25 гужевые повозки, 26 нормы времени) plus the near-zero chapters 8, 9, 11, 14, 22 — projected ~156/201 (~78%). Theme grouping kept as approved: lights ← 3/19, intersections ← 14/4/15/18, maneuvers ← 8/9/11/20, documents ← 22/5/23/21/26, speed ← 16; chapter 24 needs an owner decision (see `tasks/plan.md`, Open Questions).
+**Description:** Umbrella task, no code. Counted by `npm run coverage:content` (report in `.scratch/coverage-report.txt`; needs the gitignored `literature/extract/`). Measured 2026-12-01: 76 of 198 clauses (38%). Batches 33a–33n teach the 63 clauses of the zero-coverage chapters (3 спецсигналы, 4 пешеходы, 5 пассажиры, 15 ж/д переезды, 16 автомагистрали, 18 маршрутные ТС, 19 световые приборы, 20 буксировка, 21 учебная езда, 23 грузы, 24 велосипедисты/мопеды/СИМ, 25 гужевые повозки, 26 нормы времени) plus the near-zero chapters 8, 9, 11, 14, 22 — projected ~156 of 198 (~79%) after 33n; tasks 33o–33t take the rest to 198/198. Theme grouping kept as approved: lights ← 3/19, intersections ← 14/4/15/18, maneuvers ← 8/9/11/20, documents ← 22/5/23/21/26, speed ← 16; chapter 24 needs an owner decision (see `tasks/plan.md`, Open Questions).
 
 **Acceptance:**
-- [ ] Clause coverage ≥60% (`npm run coverage:content`).
-- [ ] Every zero-coverage chapter has at least one lesson, or an explicit deferral with a reason in `docs/content/reviews/deferrals.md` (chapter 1 «Общие положения» — terminology, deferred by decision).
+- [ ] Clause coverage = 100% of действующих clauses. Repealed clauses (marked «Утратил силу» or «Исключен») are excluded from the denominator in `scripts/coverage-report.mjs`, so the bar is 198 clauses, not 201 (§ 19.8, § 19.9, § 1.5(1); owner decision 2026-11-30, recorded in `docs/content/reviews/deferrals.md`).
+- [ ] Every chapter has at least one lesson, or an explicit deferral with a reason in `docs/content/reviews/deferrals.md`. Chapter 1 «Общие положения» is no longer deferred: lesson `l19-terms` (task 33o) teaches its terminology.
 - [ ] Appendix gaps (signs 6.x/7.x, vertical markings 2.x, plates beyond the 8 taught) recorded as the V2 backlog in that same file, not silently ignored.
 
 **Verify:** `npm run coverage:content`, `npm test`, `npm run e2e`, `npm run visual`.
@@ -665,6 +665,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 
 **Dependencies:** 33b. **Scope:** M.
 **Files:** `src/content/lessons/l16-pedestrian-crossings.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch16.md`.
+
+**Status:** done 2026-12-01 — chapter 14 taught 7/7, total coverage 76/198 действующих clauses (38%); 7 new scene assets compared with figs. 134–138; fresh-context reviewer returned 2 blocking + 12 minor findings, all fixed in this batch (`docs/content/reviews/batch16.md`).
 
 ### Task 33d: Lesson «Обязанности пешеходов» (ПДД 4)
 
@@ -805,9 +807,80 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 
 ### Checkpoint C12 (after 33k–33n)
 
-- [ ] Every zero-coverage chapter has lessons or a written deferral in `docs/content/reviews/deferrals.md`.
-- [ ] Final coverage recorded there (projected ~78%); licenses recorded; `git ls-files literature` empty.
+- [ ] Every chapter has lessons or a written deferral in `docs/content/reviews/deferrals.md`.
+- [ ] Coverage after 33n recorded there (~78% of the 198 действующих clauses); licenses recorded; `git ls-files literature` empty.
 - [ ] `npm test`, `npm run lint`, `npm run build`, `npm run e2e`, `npm run visual` green; `themes.png` re-baselined.
+
+### Tasks 33o–33t: cover the clauses left after 33n (goal 100%)
+
+Owner decision 2026-11-30: coverage goes to 100% of действующих clauses, not the 60% bar. Repealed clauses of chapter 19 stay excluded. Same batch rules as 33a–33n: one lesson per batch, reviewer agent per batch, one commit.
+
+### Task 33o: Lesson «Термины и определения» (ПДД 1)
+
+**Description:** 6 items: кто такие участники движения и обязан знать Правила (1.3), правостороннее движение и встречная полоса (1.4), безопасные действия и отсутствие помех (1.5), ответственность за нарушение (1.6), что такое перекрёсток/остановка/стоянка among the definitions of 1.2, что устанавливает 1.1. New theme `rules` («Правила и термины»), `order` 29, file `l29-terms.ts`.
+
+**Acceptance:** chapter 1 clauses taught ≥5; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33n. **Scope:** M.
+**Files:** `src/content/themes.ts`, `src/content/lessons/l29-terms.ts`, `src/strings.ts` if theme copy appears there, assets, `src/content/lessons/index.ts`, `src/content/version.ts`, `docs/content/reviews/batch29.md`.
+
+### Task 33p: Lesson «Обязанности водителей: что осталось» (ПДД 2 gaps)
+
+**Description:** 6 items for the clauses of chapter 2 not taught yet (check `npm run coverage:content` chapter 2 list before authoring). Theme `documents`, `order` 30.
+
+**Acceptance:** chapter 2 taught 18/18; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33o. **Scope:** M.
+
+### Task 33q: Lesson «Светофор и регулировщик: что осталось» (ПДД 6 + 7 gaps)
+
+**Description:** items for the untaught clauses of chapter 6 (6 clauses) plus the remaining clause of chapter 7. Theme `lights`, `order` 31.
+
+**Acceptance:** chapters 6 and 7 taught 16/16 and 3/3; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33p. **Scope:** M.
+
+### Task 33r: Lesson «Остановка и стоянка: что осталось» (ПДД 12 gaps)
+
+**Description:** items for the untaught clauses of chapter 12 (2 clauses). Theme `maneuvers`, `order` 32.
+
+**Acceptance:** chapter 12 taught 8/8; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33q. **Scope:** S.
+
+### Task 33s: Lesson «Проезд перекрёстков: что осталось» (ПДД 13 gaps)
+
+**Description:** items for the untaught clauses of chapter 13 (5 clauses). Theme `intersections`, `order` 33.
+
+**Acceptance:** chapter 13 taught 14/14; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33r. **Scope:** M.
+
+### Task 33t: Lesson «Жилая зона: что осталось» (ПДД 17 gaps)
+
+**Description:** items for the untaught clauses of chapter 17 (2 clauses). Theme `speed`, `order` 34.
+
+**Acceptance:** chapter 17 taught 4/4; validation green.
+
+**Verify:** the batch commands above.
+
+**Dependencies:** 33s. **Scope:** S.
+
+### Checkpoint C13 (after 33o–33t) — coverage 100%
+
+- [ ] `npm run coverage:content`: every chapter at 100% of its действующих clauses, total 198/198.
+- [ ] `docs/content/reviews/deferrals.md` records the repealed-clause exclusion and the appendix V2 backlog.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run e2e`, `npm run visual` green; baselines re-baselined.
 
 ### Task 34: «Сообщить об ошибке» → prefilled GitHub issue
 

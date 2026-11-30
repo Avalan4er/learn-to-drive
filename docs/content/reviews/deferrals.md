@@ -1,0 +1,35 @@
+# Content deferrals and coverage decisions
+
+## Repealed ПДД clauses are excluded from the coverage denominator
+
+Decision (owner, 2026-11-30): `scripts/coverage-report.mjs` skips clauses whose text declares them
+repealed or removed («Утратил силу», «Исключен»). Chapter 19 keeps 19.8 (lost force 01.03.2023) and
+19.9 (removed 2008) in the source but not in the denominator, as does § 1.5(1) of chapter 1, so the
+coverage bar is 198 действующих clauses instead of 201. Nothing teaches a rule that no longer exists; the
+exclusion is visible in the report per chapter, not a silent threshold change.
+
+## Chapter 1 «Общие положения» — no longer deferred
+
+Earlier decision deferred chapter 1 as terminology. Superseded 2026-11-30 by the 100% coverage goal:
+task 33o (`tasks/todo.md`) adds lesson `l29-terms` in a new theme «Правила и термины» covering the terms
+of § 1.2 and clauses 1.3–1.6.
+
+## Appendix material deferred to V2
+
+The clause coverage counts ПДД chapters only. The appendix gaps are recorded here rather than silently
+ignored:
+
+- Signs: 26 of 239 numbers 1.x–7.x appear in lesson text; 12 are drawn as assets. The bulk of information
+  (6.x), service (7.x) and operational (4.x) signs is not taught — V2 backlog.
+- Plates 8.x: 8 of 71 taught. Plate-specific rules (8.4 subtypes, 8.25/8.26) — V2 backlog.
+- Vertical markings 2.x: 0 of 7 families taught — V2 backlog.
+- Bicycle / СИМ / мопед equipment and night lamps (§ 19.1 paragraph 2, § 24 equipment list) — taught in
+  batch 33k, not earlier.
+- Appendix «неисправности и условия, при которых запрещена эксплуатация» and first-aid order — separate
+  source extracts, deferred: they belong to the accident/inspection themes and need their own asset set.
+
+## Current coverage (measured, not estimated)
+
+- After batch 15 (2026-11-30): 70 of 201 clauses (35%), denominator 201.
+- After batch 16 (2026-11-30): 76 of 198 clauses (38%); denominator 198 after the repealed-clause exclusion.
+- Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

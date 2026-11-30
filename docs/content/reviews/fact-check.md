@@ -199,3 +199,24 @@ yellow mounted low, position lamps red): cones clamped inside their lane band, t
 removed from `night-parked.svg`, the rider moved into the near lane in `day-road-bike.svg`, a cone added
 to the leading car in `fog-lights-rear.svg`, and the alt of the reused `overtake-gap.svg` corrected to a
 two-way road.
+
+## Lesson 16 - `l16-pedestrian-crossings` (author-checked, gap batch 33c)
+
+| item | verdict | notes |
+|---|---|---|
+| `ped.unregulated-yield` | PASS after distractor fix | §14.1 (`pdd-fingers.txt:3779-3786`): at a нерегулируемый crossing yield to pedestrians crossing or stepping onto the carriageway; marked by 1.14.1/1.14.2 or 5.19.1/5.19.2. Distractors dropped sign numbers after the reviewer found that 5.22 is «Конец жилой зоны» (`:6359`), not a pedestrian path, and that numbers in options inflate the appendix tally. |
+| `ped.second-car-yield` | PASS after wording fix | §14.2 (`:3791-3796`): the following vehicles in the same direction must stop or slow down; continuing only with regard to §14.1. Commentary `:3804-3808` (a pedestrian can appear right before the next car) is why the scene hides the pedestrian behind the stopped car. |
+| `ped.regulated-finishing` | PASS | §14.3 (`:3809-3814`): let pedestrians and persons using СИМ for movement finish crossing the carriageway (tram tracks) in the corresponding direction. |
+| `ped.jam-no-entry` | PASS after distractor fix | §14.4 (`:3816-3818`): forbidden to enter when a jam beyond the crossing forces a stop on it; §12.4 forbids stopping on a crossing at all (`:3503-3504`), so «если сейчас нет пешеходов», «на несколько секунд» and «при мигающем жёлтом» are false. Distractor c dropped the green signal the drawing has no. |
+| `ped.blind-cane` | PASS | §14.5 (`:3819-3821`): blind pedestrians giving a signal with a white cane are passed in all cases, including outside crossings. |
+| `ped.marshrutka-door` | PASS after asset redraw | §14.6 (`:3826-3831`) door side + boarding from the carriageway; tab «Внимание, пассажир!» (`:3832-3841`) → stop before разметка 1.17.2 or before the ТС, move only when the carriageway is clear and the tab is off. The asset became a tram (fig. 137) because 1.17.2 marks трамвайные посадочные площадки (`:7103-7107`) while 1.17.1 marks маршрутные ТС и такси (`:7099-7102`) - the markings lesson teaches exactly that split. |
+| `ped.children-transport` | PASS after asset fix | §14.7 (`:3848-3851`): reduce speed, stop if necessary, let children pass; commentary about schools (`:3854-3857`); the «Перевозка детей` sign is mounted on the vehicle (`:7350`), so the panel now sits on the rear of the body. |
+
+Recount after this batch: **76 of 198 clauses taught (38%)**, chapter 14 now 7/7. The denominator
+dropped to 198 after repealed clauses (§ 1.5(1) `:1028`, § 19.8 `:4263`, § 19.9 `:4265`) were excluded by
+owner decision - recorded in `docs/content/reviews/deferrals.md`, no live clause is dropped. Assets
+compared with figs. 134-138 rendered into `.scratch/refs/pdd-fingers-p116.png` … `p122.png`: the bus
+scene became a tram with the door gap on the lane side and rails, the pedestrian in the two-car scene
+moved behind the stopped car into the far lane, the children panel moved onto the rear of the body with a
+large and a small figure, and the white cane line stayed inside the carriageway. The pedestrian in the
+two-car scene moved onto the stripes in the far lane, beyond the stopped car.
