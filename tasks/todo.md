@@ -736,10 +736,12 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33g. **Scope:** M.
 **Files:** `src/content/lessons/l21-overtaking-towing.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch21.md`.
 
+**Status:** done 2026-12-02 — chapter 11 taught 7/7 (was 3/7), chapter 20 taught 5/5 (was 0/5), total coverage 123/198 действующих clauses (62%); 8 items, 8 new scenes compared with figs. 92, 94, 98, 99/100, 159/160, 161 and one reused; fresh-context reviewer returned 1 blocking + 9 minor findings, all fixed in this batch (`docs/content/reviews/batch21.md`).
+
 ### Checkpoint C10 (after 33f–33h)
 
-- [ ] Tests, lint, build, e2e green; `themes.png` re-baselined.
-- [ ] Chapters 8, 9, 11, 20 are no longer zero/near-zero coverage.
+- [x] Tests, lint, build, e2e green; `themes.png` re-baselined.
+- [x] Chapters 8, 9, 11, 20 are no longer zero/near-zero coverage.
 
 ### Task 33i: Lesson «Перевозка людей и пассажиров» (ПДД 22 gaps + 5)
 

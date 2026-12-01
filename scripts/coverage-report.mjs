@@ -217,6 +217,10 @@ const taught = {
   11.1: "maneuver.overtake-start",
   11.3: "maneuver.overtake-not-hinder",
   11.4: "maneuver.overtake-forbidden; maneuver.overtake-crossing",
+  11.2: "overtake.not-when-ahead",
+  11.5: "overtake.kind-of-manuver",
+  11.6: "overtake.slow-vehicle-yields",
+  11.7: "overtake.oncoming-meeting",
   12.1: "maneuver.stop-shoulders",
   12.2: "park.one-row-parallel",
   12.3: "park.night-rest-outside",
@@ -258,6 +262,11 @@ const taught = {
   19.7: "lamp.rear-fog-lamp",
   "19.10": "lamp.overtake-signal",
   19.11: "lamp.overtake-signal",
+  20.1: "tow.driver-and-experience",
+  20.2: "tow.people-in-towed",
+  "20.2(1)": "tow.driver-and-experience",
+  20.3: "tow.coupling-distance",
+  20.4: "tow.forbidden-cases",
   22.9: "doc.child-restraint",
 };
 
