@@ -24,6 +24,7 @@ import {
 import { items as l17Items, lesson as l17Lesson } from "./l17-pedestrians";
 import { items as l18Items, lesson as l18Lesson } from "./l18-railroad-route";
 import { items as l19Items, lesson as l19Lesson } from "./l19-maneuvering";
+import { items as l20Items, lesson as l20Lesson } from "./l20-lane-position";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
 export const lessons: Lesson[] = [
@@ -46,6 +47,7 @@ export const lessons: Lesson[] = [
   l17Lesson,
   l18Lesson,
   l19Lesson,
+  l20Lesson,
 ];
 export const items: Item[] = [
   ...l1Items,
@@ -67,4 +69,5 @@ export const items: Item[] = [
   ...l17Items,
   ...l18Items,
   ...l19Items,
+  ...l20Items,
 ];

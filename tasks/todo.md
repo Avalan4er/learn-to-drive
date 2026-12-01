@@ -723,6 +723,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33f. **Scope:** M.
 **Files:** `src/content/lessons/l20-lane-position.ts`, `src/content/assets/{scenes,markings}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch20.md`.
 
+**Status:** done 2026-12-01 — chapter 9 taught 13/13 (was 2/13), total coverage 114/198 действующих clauses (58%); 8 items teach all 11 gaps, 6 new scenes compared with figs. 18/19, 81/82, 83/84, 85, 89 and three reused; fresh-context reviewer returned 4 blocking + 4 minor findings, all fixed in this batch (`docs/content/reviews/batch20.md`).
+
 ### Task 33h: Lesson «Обгон и буксировка» (ПДД 11 gaps + 20)
 
 **Description:** 8 items: where обгон forbidden, опережение, встречный разъезд when an obstacle blocks your lane, буксировка — who tows whom, where towing is forbidden, signaling by hand when lights are off. Theme `maneuvers`, `order` 21.
