@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Автобус у обозначенного места остановки начинает движение, машина подъезжает сзади</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="0" y="130" width="320" height="24" fill="#9A9F97" />
+  <path
+    d="M 120 130 L 126 124 L 132 130 L 138 124 L 144 130"
+    fill="none"
+    stroke="#F2C230"
+    stroke-width="3"
+  />
+  <rect x="150" y="112" width="60" height="18" rx="5" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="200" y="114" width="5" height="14" fill="#FFFFFF" />
+  <rect x="80" y="112" width="40" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="110" y="114" width="5" height="14" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Регулируемый переезд: шлагбаум закрыт, красный сигнал горит, машина стоит перед ним</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="60" width="320" height="80" fill="#7C838C" />
+  <rect x="150" y="50" width="34" height="100" fill="#4A5158" />
+  <rect x="156" y="50" width="6" height="100" fill="#1B1F23" />
+  <rect x="178" y="50" width="6" height="100" fill="#1B1F23" />
+  <rect x="112" y="24" width="8" height="34" fill="#1B1F23" />
+  <circle cx="116" cy="28" r="9" fill="#C4302B" stroke="#FFFFFF" stroke-width="2" />
+  <circle cx="116" cy="44" r="9" fill="#C4302B" stroke="#FFFFFF" stroke-width="2" />
+  <rect x="126" y="100" width="6" height="40" fill="#1B1F23" />
+  <line x1="129" y1="102" x2="129" y2="138" stroke="#C4302B" stroke-width="6" />
+  <line x1="129" y1="102" x2="129" y2="138" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="10 12" />
+  <rect x="208" y="60" width="6" height="40" fill="#1B1F23" />
+  <line x1="211" y1="62" x2="211" y2="98" stroke="#C4302B" stroke-width="6" />
+  <line x1="211" y1="62" x2="211" y2="98" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="10 12" />
+  <rect x="60" y="112" width="40" height="18" rx="5" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="90" y="114" width="5" height="14" fill="#FFFFFF" />
+</svg>

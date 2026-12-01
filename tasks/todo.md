@@ -690,12 +690,14 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Verify:** the batch commands above.
 
 **Dependencies:** 33d. **Scope:** M.
-**Files:** `src/content/lessons/l18-railway-tram.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch18.md`.
+**Files:** `src/content/lessons/l18-railroad-route.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch18.md`.
+
+**Status:** done 2026-12-01 — chapter 15 taught 5/5, chapter 18 taught 3/3, total coverage 92/198 действующих clauses (46%); 7 new scene assets compared with figs. 139–144 and 152–157; fresh-context reviewer returned 1 blocking + 7 minor findings, all fixed in this batch (`docs/content/reviews/batch18.md`).
 
 ### Checkpoint C9 (after 33c–33e)
 
-- [ ] Tests, lint, build, e2e green; `themes.png` re-baselined.
-- [ ] Chapters 4, 14, 15, 18 are no longer zero-coverage.
+- [x] Tests, lint, build, e2e green; `themes.png` re-baselined.
+- [x] Chapters 4, 14, 15, 18 are no longer zero-coverage.
 
 ### Task 33f: Lesson «Начало движения и маневрирование» (ПДД 8)
 

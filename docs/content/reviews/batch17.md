@@ -85,7 +85,7 @@ purity, asset presence and licensing, id uniqueness, registration and the covera
 
 ## Not shipped in this batch
 
-- Passenger duties (§ 5) — batch 33e.
+- Passenger duties (§ 5) — batch 33i.
 - Пешеходные переходы with подземный/надземный signs 6.6 and 6.7 named by number: § 4.3 names them, but the
   sign appendix belongs to the sign lessons, so the wording here stays without numbers.
 - Велосипедные зоны exception is stated in the explanation but not drawn — the zone assets are in the

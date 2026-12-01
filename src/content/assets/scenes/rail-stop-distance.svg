@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Переезд без шлагбаума: машина стоит у стоп-линии перед рельсами, знак «Движение без остановки запрещено» у края</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="60" width="320" height="80" fill="#7C838C" />
+  <rect x="150" y="50" width="34" height="100" fill="#4A5158" />
+  <rect x="156" y="50" width="6" height="100" fill="#1B1F23" />
+  <rect x="178" y="50" width="6" height="100" fill="#1B1F23" />
+  <rect x="118" y="102" width="6" height="36" fill="#FFFFFF" />
+  <rect x="78" y="112" width="40" height="18" rx="5" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="108" y="114" width="5" height="14" fill="#FFFFFF" />
+  <polygon
+    points="243,146 261,146 273,158 273,176 261,188 243,188 231,176 231,158"
+    fill="#C4302B"
+    stroke="#FFFFFF"
+    stroke-width="4"
+  />
+  <text
+    x="252"
+    y="172"
+    text-anchor="middle"
+    font-family="sans-serif"
+    font-size="15"
+    fill="#FFFFFF"
+  >STOP</text>
+</svg>
