@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Остановка маршрутного ТС: приподнятая посадочная площадка у края проезжей части, пассажиры ждут автобус на ней</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="0" y="130" width="320" height="24" fill="#9A9F97" />
+  <rect x="140" y="121" width="60" height="9" fill="#9A9F97" stroke="#FFFFFF" stroke-width="2" />
+  <g fill="#1E2328">
+    <circle cx="152" cy="119" r="3" />
+    <rect x="149" y="122" width="6" height="6" rx="2" />
+    <circle cx="176" cy="119" r="3" />
+    <rect x="173" y="122" width="6" height="6" rx="2" />
+  </g>
+  <rect x="204" y="112" width="60" height="18" rx="5" fill="#C4302B" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="254" y="114" width="5" height="14" fill="#FFFFFF" />
+  <rect x="40" y="112" width="40" height="18" rx="5" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="70" y="114" width="5" height="14" fill="#FFFFFF" />
+</svg>

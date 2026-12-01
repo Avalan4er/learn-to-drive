@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Машина с синим и красным маячками на крыше приближается к переходу; пешеход стоит на тротуаре у зебры</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g fill="#FFFFFF">
+    <rect x="210" y="70" width="12" height="60" />
+    <rect x="224" y="70" width="12" height="60" />
+    <rect x="238" y="70" width="12" height="60" />
+    <rect x="252" y="70" width="12" height="60" />
+    <rect x="266" y="70" width="12" height="60" />
+  </g>
+  <rect x="110" y="112" width="40" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="140" y="114" width="5" height="14" fill="#FFFFFF" />
+  <rect x="114" y="114" width="12" height="6" rx="2" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="2" />
+  <rect x="128" y="114" width="11" height="6" rx="2" fill="#C4302B" stroke="#FFFFFF" stroke-width="2" />
+  <rect x="0" y="130" width="320" height="24" fill="#9A9F97" />
+  <g fill="#1E2328">
+    <circle cx="210" cy="136" r="4" />
+    <rect x="207" y="141" width="6" height="8" rx="2" />
+  </g>
+</svg>

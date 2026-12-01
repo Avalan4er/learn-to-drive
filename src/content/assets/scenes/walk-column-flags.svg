@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Организованная пешая колонна: четыре человека в ряд по правой стороне, сопровождающие с красными флажками спереди и сзади</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g fill="#1E2328">
+    <circle cx="160" cy="104" r="2.5" />
+    <rect x="157" y="107" width="6" height="5" rx="2" />
+    <circle cx="160" cy="110" r="2.5" />
+    <rect x="157" y="113" width="6" height="5" rx="2" />
+    <circle cx="160" cy="116" r="2.5" />
+    <rect x="157" y="119" width="6" height="5" rx="2" />
+    <circle cx="160" cy="122" r="2.5" />
+    <rect x="157" y="125" width="6" height="5" rx="2" />
+  </g>
+  <g fill="#1E2328">
+    <circle cx="120" cy="104" r="3" />
+    <rect x="117" y="107" width="6" height="6" rx="2" />
+    <circle cx="200" cy="104" r="3" />
+    <rect x="197" y="107" width="6" height="6" rx="2" />
+  </g>
+  <g fill="#C4302B" stroke="#FFFFFF" stroke-width="2">
+    <rect x="125" y="102" width="8" height="6" rx="1" />
+    <rect x="187" y="102" width="8" height="6" rx="1" />
+  </g>
+  <rect x="60" y="112" width="40" height="18" rx="5" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="90" y="114" width="5" height="14" fill="#FFFFFF" />
+</svg>

@@ -220,3 +220,24 @@ scene became a tram with the door gap on the lane side and rails, the pedestrian
 moved behind the stopped car into the far lane, the children panel moved onto the rear of the body with a
 large and a small figure, and the white cane line stayed inside the carriageway. The pedestrian in the
 two-car scene moved onto the stripes in the far lane, beyond the stopped car.
+
+## Lesson 17 - `l17-pedestrians` (author-checked, gap batch 33d)
+
+| item | verdict | notes |
+|---|---|---|
+| `walk.edge-oncoming` | PASS after wording fix | §4.1 (`pdd-fingers.txt:1911-1938`): тротуары, пешеходная и велопешеходная дорожки, при отсутствии - обочина; без них - по краю проезжей части в один ряд, на дороге с разделительной полосой по внешнему краю, навстречу транспорту (`:1927-1928`); коляски и ведущие велосипед/мопед/мотоцикл/СИМ - по ходу (`:1929-1932`); громоздкие предметы и коляски могут идти по краю, если мешают другим пешеходам на тротуаре (`:1913-1917`); световозвращающие элементы рекомендуются, вне населённых пунктов обязаны (`:1933-1938`). Commentary: навстречу increases the pedestrian's view (`:1944-1946`), коляска/велосипед have reflectors at the rear so going with traffic makes them visible (`:1953-1956`). Grammar fix: «пешеходы уступают»; the reflective sentence now names переход дороги and движение по обочине or краю. |
+| `walk.column-flags` | PASS | §4.2 (`:1960-1966`): по направлению движения ТС, по правой стороне, не более четырёх человек в ряд; спереди и сзади с левой стороны сопровождающие с красными флажками, в тёмное время - фонари спереди белого, сзади красного. Groups of children: тротуары и пешеходные дорожки, при отсутствии обочины, светлое время, сопровождение взрослых (`:1967-1970`); по краю проезжей части и в тёмное время детей водить запрещено (`:1977-1979`). |
+| `walk.cross-at-crossing` | PASS | §4.3 (`:1980-1997`): переходы (подземный, надземный), при отсутствии - на перекрёстках по линии тротуаров или обочин (рис. 29); диагональ на регулируемом перекрёстке только при разметке 1.14.3 (`:1987-1990`); вне перехода и перекрёстка - под прямым углом на участках без разделительной полосы и ограждений, где дорога просматривается в обе стороны (`:1991-1995`); велосипедные зоны не под правилом (`:1996-1997`). |
+| `walk.ped-signal` | PASS | §4.4 (`:2012-2015`) verbatim. The regulator-over-light answer matches §6.15 (`:2442-2448`) and the traffic-light lesson, so no lesson contradicts another. |
+| `walk.behind-obstacle` | PASS after prompt fix | §4.5 (`:2016-2025`): на переходе выйти после оценки расстояния и скорости; вне перехода - не создавать помех и не выходить из-за стоящего ТС или иного препятствия, ограничивающего обзорность. The «машины обязаны уступить» distractor stays false: the duty to yield does not let the pedestrian step out without checking (`:2038-2045`). Prompt typo «за длиной» → «за длинной». |
+| `walk.island-stop` | PASS after punctuation fix | §4.6 (`:2046-2059`): не задерживаться на проезжей части; не успевшие - остановиться на островке безопасности или на линии, разделяющей потоки противоположных направлений, продолжить с учётом сигнала. Comma added before the participle phrase. |
+| `walk.special-refrain` | PASS after distractor fix | §4.7 (`:2060-2072`): воздержаться от перехода при приближении ТС с синим (синим и красным) маячком и звуковым сигналом; находящимся на проезжей части - незамедлительно освободить её; уступают все участники. The island distractor replaced by «продолжить переход, когда машина поравняется» - reaching an island could be argued as clearing the carriageway, so it was not a clean falsifier. |
+| `walk.wait-platform` | PASS after wording fix | §4.8 (`:2073-2085`): ждать только на приподнятых посадочных площадках, при их отсутствии - на тротуаре или обочине; без площадки выходить на проезжую часть для посадки лишь после остановки; после высадки не задерживаясь освободить её. Case slip «проезжей часть» fixed; the answer now separates waiting on the platform from boarding from the carriageway. |
+
+Recount after this batch: **84 of 198 clauses taught (42%)**, chapter 4 now 8/8. Assets compared with
+figs. 29 and 30 rendered into `.scratch/refs/pdd-fingers-p52.png` … `p56.png`: the intersection scene now
+puts the pedestrian in the left half of the side road and the approaching car in its right half; the
+bus-stop hazard scene keeps the pedestrian behind the stopped vehicle, with the second car in the same
+lane instead of the original's oncoming one (divergence recorded in `docs/content/reviews/batch17.md`);
+the beacon bars moved inside the car body; the boarding platform lost the yellow zigzag that sat away
+from the bus's stopping place.

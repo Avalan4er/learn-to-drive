@@ -21,6 +21,7 @@ import {
   items as l16Items,
   lesson as l16Lesson,
 } from "./l16-pedestrian-crossings";
+import { items as l17Items, lesson as l17Lesson } from "./l17-pedestrians";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
 export const lessons: Lesson[] = [
@@ -40,6 +41,7 @@ export const lessons: Lesson[] = [
   l14Lesson,
   l15Lesson,
   l16Lesson,
+  l17Lesson,
 ];
 export const items: Item[] = [
   ...l1Items,
@@ -58,4 +60,5 @@ export const items: Item[] = [
   ...l14Items,
   ...l15Items,
   ...l16Items,
+  ...l17Items,
 ];

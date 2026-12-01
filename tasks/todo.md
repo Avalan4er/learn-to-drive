@@ -670,14 +670,16 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 
 ### Task 33d: Lesson «Обязанности пешеходов» (ПДД 4)
 
-**Description:** 6 items: where a pedestrian may cross, not running out onto the road behind an obstacle, crossing outside a crosswalk, walking along the roadside / тротуар, группы. Theme `intersections`, `order` 17.
+**Description:** 8 items, one per clause of chapter 4: где идти без тротуара и навстречу транспорту, пешая колонна и группы детей, где переходить дорогу (переход, перекрёсток, вне перехода), сигналы регулировщика и пешеходного светофора, оценка перехода и выход из-за препятствия, островок безопасности, спецсигналы, посадочная площадка. Theme `intersections`, `order` 17.
 
-**Acceptance:** chapter 4 clauses taught ≥6; validation green.
+**Acceptance:** chapter 4 clauses taught 8/8 (100%); assets compared; validation green.
 
 **Verify:** the batch commands above.
 
 **Dependencies:** 33c. **Scope:** M.
 **Files:** `src/content/lessons/l17-pedestrians.ts`, assets if image forms need them, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch17.md`.
+
+**Status:** done 2026-12-01 — chapter 4 taught 8/8, total coverage 84/198 действующих clauses (42%); 7 new scene assets compared with figs. 29 and 30; fresh-context reviewer returned 5 blocking + 11 minor findings, all fixed in this batch (`docs/content/reviews/batch17.md`).
 
 ### Task 33e: Lesson «Ж/д переезды и маршрутные ТС» (ПДД 15 + 18)
 
