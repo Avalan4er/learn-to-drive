@@ -710,6 +710,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33e. **Scope:** M.
 **Files:** `src/content/lessons/l19-maneuvering.ts`, `src/content/assets/scenes/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch19.md`.
 
+**Status:** done 2026-12-01 — chapter 8 taught 12/12 (was 1/12), total coverage 103/198 действующих clauses (52%); 7 new scene assets compared with figs. 55, 62, 63/67, 65/66, 72, 74, 79 and three reused; fresh-context reviewer returned 3 blocking + 6 minor findings, all fixed in this batch (`docs/content/reviews/batch19.md`).
+
 ### Task 33g: Lesson «Расположение ТС на дороге» (ПДД 9)
 
 **Description:** 6 items picked from the 11 gaps: which lanes are used for each maneuver, встречный разъезд при obstacle, трамвай's position, запреты на встречную полосу. Theme `maneuvers`, `order` 20.
