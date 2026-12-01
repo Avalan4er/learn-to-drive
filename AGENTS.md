@@ -38,3 +38,4 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 - Corrupt stored progress is moved to `ltd.v1.progress.corrupt.<ts>` and never silently wiped; keep that behaviour.
 - Subagents: spawn one at a time and wait for its result before acting on it; never run agents in parallel with each other or with edits to the files it is reviewing.
 - Non-ASCII commit messages go through `git commit -F .scratch/commit-msg.txt`, never inline `-m` — PowerShell mangles quoted Cyrillic text.
+- Commit messages stay short: subject plus a few lines (what changed, coverage numbers, reviewer outcome). Never restate the paraphrased rule text — that lives in the lesson and `docs/content/reviews/batch<N>.md`.
