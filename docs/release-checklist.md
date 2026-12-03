@@ -23,5 +23,5 @@ Run of 2026-11-29 against `docs/SPEC.md` success criteria. Every line is evidenc
 
 ## Open before sign-off
 
-- Screen reader (NVDA) pass not run: axe + keyboard scenarios are automated, AT behaviour is recorded as untested in `tasks/todo.md` T30.
+- Screen reader (NVDA) pass: owner decision 2026-12-03 — does not block release; recorded as the V2 backlog in `docs/content/reviews/deferrals.md`. axe + keyboard scenarios stay automated in `npm run e2e`.
 - Human release approval still required (`tasks/todo.md`, Definition of Done).

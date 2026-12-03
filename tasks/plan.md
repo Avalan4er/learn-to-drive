@@ -99,10 +99,10 @@ Detailed tasks and checkboxes live in `tasks/todo.md`. Index:
 ## Open Questions
 
 - None for phases 0–7. One report per app (Anki, Duolingo) was confirmed on 2026-11-28.
-- **Theme for chapters 24 and 25** (велосипедисты/мопеды/СИМ, гужевые повозки): put them in `speed`, or add theme «Другие участники движения»? The spec does not fix the theme list, but a new theme changes the Themes screen and needs `themes.png` re-baselined. Needed before 33k.
-- **Do 33k–33n ship at all?** They only satisfy "every zero-coverage chapter has a lesson"; coverage ≥60% is reached at 33i. Deferring chapters 24, 25, 16, 26 with reasons in `docs/content/reviews/deferrals.md` drops 4 of the 14 planned lessons.
-- **Chapter 1 «Общие положения»** (6 clauses left): terminology rather than driving rules — proposed as deferred, needs owner confirmation.
-- **Release approval** (`docs/release-checklist.md`, "Open before sign-off"): NVDA screen-reader pass still untested; the owner decides whether it blocks release.
+- **Theme for chapters 24 and 25** (велосипедисты/мопеды/СИМ, гужевые повозки): decided 2026-12-03 — new theme «Другие участники движения» in `src/content/themes.ts`, used by `l24-bicycles`, `l25-mopeds-sim` and `l26-horse-vehicles`. The Themes screen changes, so `themes.png` is re-baselined in those batches.
+- **Do 33k–33n ship at all?** Decided 2026-12-03 — yes: the owner raised the coverage goal to 100% of действующих clauses, so chapters 24, 25, 16 and 26 are taught rather than deferred.
+- **Chapter 1 «Общие положения»** (6 clauses left): superseded 2026-11-30 — taught as terminology by task 33o, not deferred.
+- **Release approval** (`docs/release-checklist.md`, "Open before sign-off"): decided 2026-12-03 — the NVDA screen-reader pass does not block release; it is recorded there as a V2 follow-up, and the automated axe audit in `npm run e2e` stays mandatory.
 
 ## Definition of Done (every task)
 
