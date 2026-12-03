@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Учебный автомобиль с треугольным опознавательным знаком на крыше</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="60" width="320" height="80" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="180" y="110" width="66" height="22" rx="5" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="242" y="112" width="5" height="12" fill="#FFFFFF" />
+  <polygon points="206,106 188,132 224,132" fill="#FFFFFF" stroke="#C4302B" stroke-width="3" />
+  <g stroke="#1E2328" stroke-width="3" fill="none">
+    <path d="M203 116 L203 126 L209 126 L209 116" />
+  </g>
+</svg>

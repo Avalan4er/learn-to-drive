@@ -765,12 +765,14 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Verify:** the batch commands above.
 
 **Dependencies:** 33i. **Scope:** M.
-**Files:** `src/content/lessons/l23-cargo-training.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch23.md`.
+**Files:** `src/content/lessons/l23-cargo-and-training.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch23.md`.
+
+**Status:** done 2026-12-03 — chapter 23 taught 5/5 (was 0/5), chapter 21 taught 6/6 (was 0/6), total coverage 145/198 действующих clauses (73%); 8 items, 5 new scenes compared with figs. 162 and 165; fresh-context reviewer returned 3 blocking + 14 minor findings, all fixed in this batch (`docs/content/reviews/batch23.md`).
 
 ### Checkpoint C11 (after 33i–33j) — the coverage bar
 
-- [ ] Coverage ≥60% recorded in `docs/content/reviews/deferrals.md` with the report output.
-- [ ] Full suite green: `npm test`, `npm run test:coverage`, `npm run build`, `npm run lint`, `npm run e2e`.
+- [x] Coverage ≥60% recorded in `docs/content/reviews/deferrals.md` with the report output.
+- [x] Full suite green: `npm test`, `npm run test:coverage`, `npm run build`, `npm run lint`, `npm run e2e`.
 - [ ] Owner review before 33k–33n, which only satisfy the "every chapter covered" criterion.
 
 ### Task 33k: Lessons «Велосипедисты, мопеды и СИМ» (ПДД 24)

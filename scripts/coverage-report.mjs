@@ -269,6 +269,12 @@ const taught = {
   "20.2(1)": "tow.driver-and-experience",
   20.3: "tow.coupling-distance",
   20.4: "tow.forbidden-cases",
+  21.1: "edu.off-road-first",
+  21.2: "edu.instructor-and-documents",
+  21.3: "edu.instructor-and-documents",
+  21.4: "edu.age-and-forbidden-roads",
+  21.5: "edu.training-vehicle",
+  21.6: "edu.age-and-forbidden-roads",
   22.1: "carry.truck-driver-years",
   22.2: "carry.truck-bed-equipment",
   "22.2(1)": "carry.two-wheeler-years",
@@ -279,6 +285,11 @@ const taught = {
   22.7: "carry.boarding-and-doors",
   22.8: "carry.truck-bed-equipment",
   22.9: "doc.child-restraint",
+  23.1: "cargo.mass-and-axes",
+  23.2: "cargo.control-and-conditions",
+  23.3: "cargo.control-and-conditions",
+  23.4: "cargo.oversize-marks",
+  23.5: "cargo.heavy-and-dangerous",
 };
 
 const rows = [];

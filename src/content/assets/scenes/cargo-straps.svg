@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Груз в кузове грузовика, закрепленный поперечными ремнями</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="60" width="320" height="80" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="120" y="110" width="88" height="24" rx="3" fill="#9A9F97" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="208" y="112" width="44" height="20" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="246" y="114" width="5" height="14" fill="#FFFFFF" />
+  <rect x="126" y="114" width="76" height="16" rx="2" fill="#C4302B" />
+  <g stroke="#FFFFFF" stroke-width="3">
+    <line x1="140" y1="112" x2="140" y2="132" />
+    <line x1="172" y1="112" x2="172" y2="132" />
+  </g>
+</svg>

@@ -32,4 +32,7 @@ ignored:
 
 - After batch 15 (2026-11-30): 70 of 201 clauses (35%), denominator 201.
 - After batch 16 (2026-11-30): 76 of 198 clauses (38%); denominator 198 after the repealed-clause exclusion.
+- After batch 22 (2026-12-03): 134 of 198 clauses (68%).
+- After batch 23 (2026-12-03): 145 of 198 clauses (73%) — Checkpoint C11 (bar ≥60%) met; the owner goal is 100%
+  of действующих clauses, which tasks 33o–33t close.
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).
