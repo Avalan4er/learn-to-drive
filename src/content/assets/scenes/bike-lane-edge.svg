@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Велосипедист у правого края проезжей части, машина впереди него</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g stroke="#FFFFFF" stroke-width="2" fill="none">
+    <circle cx="120" cy="124" r="6" />
+    <circle cx="144" cy="124" r="6" />
+    <path d="M120 124 L132 114 L144 124 M132 114 L137 108" />
+  </g>
+  <g fill="#1B1F23">
+    <circle cx="133" cy="106" r="5" />
+    <rect x="128" y="111" width="10" height="8" rx="3" />
+  </g>
+  <rect x="210" y="106" width="42" height="18" rx="5" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="248" y="108" width="5" height="12" fill="#FFFFFF" />
+</svg>

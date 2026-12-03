@@ -32,8 +32,10 @@ function refsOf(item: Item): ImageRef[] {
 }
 
 describe("themes", () => {
-  test("the ten spec themes exist in order", () => {
-    expect(themes.map((t) => t.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  test("the eleven spec themes exist in order", () => {
+    expect(themes.map((t) => t.order)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+    ]);
     expect(new Set(themes.map((t) => t.id)).size).toBe(themes.length);
     for (const theme of themes) {
       expect(theme.title).toMatch(CYRILLIC);
@@ -46,6 +48,8 @@ describe("lessons", () => {
   test("lesson ids are unique and point at a known theme", () => {
     const ids = lessons.map((l) => l.id);
     expect(new Set(ids).size).toBe(ids.length);
+    const orders = lessons.map((l) => l.order);
+    expect(new Set(orders).size).toBe(orders.length);
     const themeIds = new Set(themes.map((t) => t.id));
     for (const lesson of lessons) {
       expect(themeIds.has(lesson.themeId)).toBe(true);

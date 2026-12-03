@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Мопед у правого края проезжей части, водитель в круглом шлеме</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="0" y="130" width="320" height="40" fill="#9A9F97" />
+  <g stroke="#FFFFFF" stroke-width="3" fill="none">
+    <circle cx="140" cy="122" r="5" />
+    <circle cx="168" cy="122" r="5" />
+    <line x1="140" y1="120" x2="168" y2="120" />
+  </g>
+  <g fill="#1B1F23">
+    <circle cx="154" cy="106" r="6" />
+    <rect x="149" y="112" width="10" height="9" rx="3" />
+  </g>
+</svg>

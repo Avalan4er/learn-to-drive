@@ -247,6 +247,7 @@ Accessibility baseline: keyboard operable, visible focus, AA contrast, `role="st
 8. Документы и обязанности
 9. Остановка инспектором
 10. ДТП и неисправности
+11. Другие участники движения
 
 MVP seed: 3 lessons × 6 items = 18 items across at least 2 themes. Each item: ≥2 forms and an original one-line explanation. The pipeline can add lessons without app changes.
 

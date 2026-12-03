@@ -290,6 +290,19 @@ const taught = {
   23.3: "cargo.control-and-conditions",
   23.4: "cargo.oversize-marks",
   23.5: "cargo.heavy-and-dangerous",
+  24.1: "bike.over-14-places",
+  24.2: "bike.road-edge-when",
+  "24.2(1)": "sim.pedestrian-surfaces; sim.road-edge-conditions",
+  24.3: "bike.age-7-to-14",
+  24.4: "bike.age-under-7",
+  24.5: "bike.single-row; bike.columns",
+  24.6: "sim.speed-and-pedestrians",
+  "24.6(1)": "bike.cross-outside-yield",
+  24.7: "moped.lane-and-shoulder",
+  24.8: "moped.helmet-and-hands; bike.turn-and-crossing-bans",
+  24.9: "bike.towing",
+  "24.10": "bike.dark-time",
+  24.11: "bike.zone-priority",
 };
 
 const rows = [];

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Колонна велосипедистов в два ряда, разделённая на группы с расстоянием между ними</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="64" width="320" height="80" fill="#7C838C" />
+  <line x1="0" y1="104" x2="320" y2="104" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g stroke="#FFFFFF" stroke-width="2" fill="none">
+    <circle cx="84" cy="116" r="4" />
+    <circle cx="102" cy="116" r="4" />
+    <path d="M84 116 L93 110 L102 116" />
+    <circle cx="84" cy="132" r="4" />
+    <circle cx="102" cy="132" r="4" />
+    <path d="M84 132 L93 126 L102 132" />
+    <circle cx="224" cy="116" r="4" />
+    <circle cx="242" cy="116" r="4" />
+    <path d="M224 116 L233 110 L242 116" />
+    <circle cx="224" cy="132" r="4" />
+    <circle cx="242" cy="132" r="4" />
+    <path d="M224 132 L233 126 L242 132" />
+  </g>
+  <g fill="#1B1F23">
+    <circle cx="93" cy="107" r="3" />
+    <circle cx="93" cy="123" r="3" />
+    <circle cx="233" cy="107" r="3" />
+    <circle cx="233" cy="123" r="3" />
+  </g>
+</svg>

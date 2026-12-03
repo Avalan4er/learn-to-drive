@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Средство индивидуальной мобильности у правого края проезжей части</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g stroke="#1B1F23" stroke-width="2" fill="none">
+    <circle cx="120" cy="124" r="4" />
+    <circle cx="142" cy="124" r="4" />
+    <line x1="120" y1="122" x2="142" y2="122" />
+  </g>
+  <g fill="#1B1F23">
+    <circle cx="131" cy="108" r="4" />
+    <rect x="127" y="112" width="8" height="9" rx="3" />
+  </g>
+  <rect x="210" y="106" width="42" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="248" y="108" width="5" height="12" fill="#FFFFFF" />
+</svg>

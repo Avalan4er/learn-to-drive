@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Велосипедист в полосе с красным крестом на линии поворота налево</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <line x1="0" y1="115" x2="320" y2="115" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="12 12" />
+  <g stroke="#FFFFFF" stroke-width="2" fill="none">
+    <circle cx="120" cy="124" r="5" />
+    <circle cx="144" cy="124" r="5" />
+    <path d="M120 124 L132 114 L144 124" />
+  </g>
+  <g fill="#1B1F23">
+    <circle cx="133" cy="106" r="5" />
+    <rect x="128" y="111" width="10" height="8" rx="3" />
+  </g>
+  <path d="M136 120 L112 104 L92 84" stroke="#C4302B" stroke-width="3" stroke-dasharray="8 6" fill="none" />
+  <g stroke="#C4302B" stroke-width="3">
+    <line x1="98" y1="80" x2="110" y2="92" />
+    <line x1="110" y1="80" x2="98" y2="92" />
+  </g>
+</svg>

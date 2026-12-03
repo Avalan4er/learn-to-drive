@@ -773,7 +773,7 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 
 - [x] Coverage ≥60% recorded in `docs/content/reviews/deferrals.md` with the report output.
 - [x] Full suite green: `npm test`, `npm run test:coverage`, `npm run build`, `npm run lint`, `npm run e2e`.
-- [ ] Owner review before 33k–33n, which only satisfy the "every chapter covered" criterion.
+- [x] Owner review before 33k–33n, which only satisfy the "every chapter covered" criterion. Answered 2026-12-03: chapters 24/25/26 go into a new theme «Другие участники движения», the NVDA pass is a V2 follow-up (`docs/content/reviews/deferrals.md`, `docs/release-checklist.md`).
 
 ### Task 33k: Lessons «Велосипедисты, мопеды и СИМ» (ПДД 24)
 
@@ -785,6 +785,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 
 **Dependencies:** 33j + the theme decision. **Scope:** M ×2.
 **Files:** `src/content/lessons/l24-bicycles.ts`, `src/content/lessons/l25-mopeds-sim.ts`, `src/content/themes.ts` (only if a new theme), `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch24.md`, `docs/content/reviews/batch25.md`.
+
+**Status:** done 2026-12-04 — chapter 24 taught 13/13 (was 0/13), total coverage 158/198 действующих clauses (80%); two lessons of 8 items in the new theme `others` (orders 24 and 25), 11 new scenes plus `sim-edge` added after the review, compared with the clause text since chapter 24 prints no figures; fresh-context reviewer returned 4 blocking + 14 minor findings, all fixed in this batch (`docs/content/reviews/batch24.md`, `docs/content/reviews/batch25.md`).
 
 ### Task 33l: Lesson «Гужевые повозки» (ПДД 25)
 

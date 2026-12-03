@@ -27,6 +27,8 @@ ignored:
   batch 33k, not earlier.
 - Appendix «неисправности и условия, при которых запрещена эксплуатация» and first-aid order — separate
   source extracts, deferred: they belong to the accident/inspection themes and need their own asset set.
+- Screen reader (NVDA) pass — V2 backlog (owner decision 2026-12-03): the automated axe audit and the keyboard
+  scenario in `npm run e2e` cover the release; a manual NVDA pass over every screen is scheduled after release.
 
 ## Current coverage (measured, not estimated)
 
@@ -35,4 +37,7 @@ ignored:
 - After batch 22 (2026-12-03): 134 of 198 clauses (68%).
 - After batch 23 (2026-12-03): 145 of 198 clauses (73%) — Checkpoint C11 (bar ≥60%) met; the owner goal is 100%
   of действующих clauses, which tasks 33o–33t close.
+- After batch 24 (2026-12-04): 158 of 198 clauses (80%) — chapter 24 «Дополнительные требования к движению
+  велосипедистов, водителей мопедов и лиц, использующих СИМ» now 13/13 (was 0/13), taught by `l24-bicycles` and
+  `l25-mopeds-sim` in the new theme «Другие участники движения».
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

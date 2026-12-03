@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Детский велосипед на тротуаре рядом со взрослым</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <rect x="0" y="130" width="320" height="40" fill="#9A9F97" />
+  <rect x="210" y="106" width="42" height="18" rx="5" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="248" y="108" width="5" height="12" fill="#FFFFFF" />
+  <g stroke="#1B1F23" stroke-width="2" fill="none">
+    <circle cx="120" cy="152" r="5" />
+    <circle cx="140" cy="152" r="5" />
+    <path d="M120 152 L130 144 L140 152 M130 144 L134 139" />
+  </g>
+  <g fill="#1B1F23">
+    <circle cx="130" cy="137" r="4" />
+    <rect x="126" y="141" width="8" height="8" rx="3" />
+    <circle cx="176" cy="136" r="5" />
+    <rect x="171" y="141" width="10" height="16" rx="3" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Ночной велосипедист с жёлтыми световозвращающими полосами на одежде</title>
+  <rect width="320" height="200" fill="#14171A" />
+  <rect x="0" y="70" width="320" height="60" fill="#3A4249" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g stroke="#FFFFFF" stroke-width="2" fill="none">
+    <circle cx="120" cy="124" r="6" />
+    <circle cx="144" cy="124" r="6" />
+    <path d="M120 124 L132 114 L144 124" />
+  </g>
+  <g fill="#4A5158">
+    <circle cx="133" cy="106" r="5" />
+    <rect x="128" y="111" width="10" height="9" rx="3" />
+  </g>
+  <g stroke="#F2C230" stroke-width="3">
+    <line x1="127" y1="115" x2="139" y2="115" />
+    <line x1="133" y1="111" x2="133" y2="120" />
+  </g>
+</svg>
