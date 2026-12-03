@@ -11,6 +11,6 @@
     <rect x="204" y="120" width="12" height="8" rx="4" />
   </g>
   <line x1="196" y1="122" x2="236" y2="122" stroke="#1B1F23" stroke-width="3" />
-  <circle cx="200" cy="127" r="5" fill="#1B1F23" />
-  <circle cx="232" cy="127" r="5" fill="#1B1F23" />
+  <circle cx="200" cy="122" r="4" fill="#1B1F23" />
+  <circle cx="232" cy="122" r="4" fill="#1B1F23" />
 </svg>

@@ -754,6 +754,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33h. **Scope:** M.
 **Files:** `src/content/lessons/l22-carrying-people.ts`, assets if image forms need them, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch22.md`.
 
+**Status:** done 2026-12-03 — chapter 22 taught 10/10 (was 1/10), chapter 5 taught 2/2 (was 0/2), total coverage 134/198 действующих clauses (68%); 8 items, 5 new scenes compared with figs. 163 and 164 plus one reused; fresh-context reviewer returned 3 blocking + 12 minor findings, all fixed in this batch (`docs/content/reviews/batch22.md`).
+
 ### Task 33j: Lesson «Перевозка грузов и учебная езда» (ПДД 23 + 21)
 
 **Description:** 8 items: mass/size limits and signs/разметка for oversized loads, крепление and закрытие кузова, учебная езда: на каких ТС and where forbidden, «У» знак. Theme `documents`, `order` 23.

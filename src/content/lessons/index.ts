@@ -29,6 +29,7 @@ import {
   items as l21Items,
   lesson as l21Lesson,
 } from "./l21-overtaking-towing";
+import { items as l22Items, lesson as l22Lesson } from "./l22-carrying-people";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
 export const lessons: Lesson[] = [
@@ -53,6 +54,7 @@ export const lessons: Lesson[] = [
   l19Lesson,
   l20Lesson,
   l21Lesson,
+  l22Lesson,
 ];
 export const items: Item[] = [
   ...l1Items,
@@ -76,4 +78,5 @@ export const items: Item[] = [
   ...l19Items,
   ...l20Items,
   ...l21Items,
+  ...l22Items,
 ];
