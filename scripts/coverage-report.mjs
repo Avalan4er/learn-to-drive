@@ -303,6 +303,12 @@ const taught = {
   24.9: "bike.towing",
   "24.10": "bike.dark-time",
   24.11: "bike.zone-priority",
+  25.1: "horse.age-14",
+  25.2: "horse.one-row; horse.columns",
+  25.3: "horse.limited-visibility",
+  25.4: "horse.daylight-right-edge",
+  25.5: "horse.railway-crossing",
+  25.6: "horse.bans",
 };
 
 const rows = [];

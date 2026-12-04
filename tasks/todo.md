@@ -799,6 +799,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33k. **Scope:** M.
 **Files:** `src/content/lessons/l26-horse-vehicles.ts`, assets, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch26.md`.
 
+**Status:** done 2026-12-05 — chapter 25 taught 6/6 (was 0/6), total coverage 164/198 действующих clauses (83%); 7 items in theme `others`, order 26, 6 new scenes compared with the clause text since chapter 25 prints no figures; fresh-context reviewer returned 0 blocking + 3 minor findings, all fixed in this batch (`docs/content/reviews/batch26.md`).
+
 ### Task 33m: Lesson «Движение по автомагистралям» (ПДД 16)
 
 **Description:** 6 items: what is allowed on a автомагистраль, разворот/задний ход/остановка вне остановочных площадок, съезд and вход only where designated, учебная езда forbidden, трамвай/гужевые prohibition. Theme `speed`, `order` 27.

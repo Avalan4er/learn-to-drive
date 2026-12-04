@@ -40,4 +40,6 @@ ignored:
 - After batch 24 (2026-12-04): 158 of 198 clauses (80%) — chapter 24 «Дополнительные требования к движению
   велосипедистов, водителей мопедов и лиц, использующих СИМ» now 13/13 (was 0/13), taught by `l24-bicycles` and
   `l25-mopeds-sim` in the new theme «Другие участники движения».
+- After batch 26 (2026-12-05): 164 of 198 clauses (83%) — chapter 25 «Гужевые повозки» now 6/6 (was 0/6),
+  taught by `l26-horse-vehicles` in the same theme.
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

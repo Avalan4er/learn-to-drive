@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Ночные животные на дороге, перечёркнутые красным крестом</title>
+  <rect width="320" height="200" fill="#14171A" />
+  <rect x="0" y="70" width="320" height="60" fill="#3A4249" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g fill="#FFFFFF">
+    <rect x="126" y="110" width="26" height="10" rx="4" />
+    <circle cx="156" cy="110" r="4" />
+    <rect x="166" y="110" width="26" height="10" rx="4" />
+    <circle cx="196" cy="110" r="4" />
+  </g>
+  <g stroke="#C4302B" stroke-width="5">
+    <line x1="112" y1="98" x2="210" y2="132" />
+    <line x1="210" y1="98" x2="112" y2="132" />
+  </g>
+</svg>

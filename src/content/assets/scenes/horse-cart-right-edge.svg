@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Гужевая повозка с лошадью у правого края проезжей части, машина впереди неё</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g stroke="#FFFFFF" stroke-width="2" fill="none">
+    <circle cx="102" cy="124" r="4" />
+    <circle cx="118" cy="124" r="4" />
+  </g>
+  <rect x="96" y="110" width="28" height="11" rx="3" fill="#4A5158" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="132" y="112" width="20" height="8" rx="4" fill="#1B1F23" />
+  <circle cx="154" cy="112" r="3" fill="#1B1F23" />
+  <line x1="152" y1="115" x2="126" y2="116" stroke="#1B1F23" stroke-width="2" />
+  <rect x="214" y="106" width="42" height="18" rx="5" fill="#2C5FA8" stroke="#FFFFFF" stroke-width="3" />
+  <rect x="252" y="108" width="5" height="12" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Прогон животных через железнодорожные пути: стадо разделено на группы</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g stroke="#1B1F23" stroke-width="3">
+    <line x1="158" y1="58" x2="158" y2="142" />
+    <line x1="202" y1="58" x2="202" y2="142" />
+    <line x1="148" y1="70" x2="212" y2="70" />
+    <line x1="148" y1="86" x2="212" y2="86" />
+    <line x1="148" y1="102" x2="212" y2="102" />
+    <line x1="148" y1="118" x2="212" y2="118" />
+    <line x1="148" y1="134" x2="212" y2="134" />
+  </g>
+  <rect x="66" y="114" width="18" height="8" rx="4" fill="#1B1F23" />
+  <circle cx="86" cy="114" r="3" fill="#1B1F23" />
+  <rect x="96" y="114" width="18" height="8" rx="4" fill="#1B1F23" />
+  <circle cx="116" cy="114" r="3" fill="#1B1F23" />
+  <circle cx="134" cy="112" r="4" fill="#1B1F23" />
+  <rect x="130" y="116" width="8" height="12" rx="3" fill="#1B1F23" />
+  <rect x="228" y="114" width="18" height="8" rx="4" fill="#1B1F23" />
+  <circle cx="248" cy="114" r="3" fill="#1B1F23" />
+  <rect x="258" y="114" width="18" height="8" rx="4" fill="#1B1F23" />
+  <circle cx="278" cy="114" r="3" fill="#1B1F23" />
+</svg>

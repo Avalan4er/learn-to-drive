@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Колонна гужевых повозок: две группы, разделённые пустым участком</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <g>
+    <rect x="56" y="108" width="22" height="10" rx="3" fill="#4A5158" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="61" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="73" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="82" y="110" width="12" height="6" rx="3" fill="#1B1F23" />
+    <rect x="100" y="108" width="22" height="10" rx="3" fill="#4A5158" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="105" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="117" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="126" y="110" width="12" height="6" rx="3" fill="#1B1F23" />
+  </g>
+  <g>
+    <rect x="196" y="108" width="22" height="10" rx="3" fill="#4A5158" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="201" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="213" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="222" y="110" width="12" height="6" rx="3" fill="#1B1F23" />
+    <rect x="240" y="108" width="22" height="10" rx="3" fill="#4A5158" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="245" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="257" cy="121" r="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    <rect x="266" y="110" width="12" height="6" rx="3" fill="#1B1F23" />
+  </g>
+</svg>

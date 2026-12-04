@@ -401,3 +401,22 @@ one vertical reflective stripe, the device question got its own scene `scenes/si
 gained a pedestrian. СИМ is written out in words, so the appendix tally is unchanged; mapping keys `"24.2(1)"`,
 `"24.6(1)"` and `"24.10"` are quoted. New theme «Другие участники движения» (`others`, order 11) added to
 `src/content/themes.ts` and to `docs/SPEC.md`.
+
+## Lesson 26 - `l26-horse-vehicles` (author-checked, gap batch 33l)
+
+| item | verdict | source |
+|---|---|---|
+| `horse.age-14` | PASS | §25.1 (`pdd-fingers.txt:4850-4852`): управлять гужевой повозкой (санями), быть погонщиком вьючных, верховых животных или стада при движении по дорогам разрешается лицам не моложе 14 лет. |
+| `horse.one-row` | PASS | §25.2 (`:4853-4856`): гужевые повозки (сани), верховые и вьючные животные должны двигаться только в один ряд возможно правее; по обочине — если это не создаёт помех пешеходам. |
+| `horse.columns` | PASS | §25.2 (`:4857-4861`): колонны делятся на группы по 10 верховых и вьючных животных и по 5 повозок (саней), расстояние между группами 80–100 м для облегчения обгона. |
+| `horse.limited-visibility` | PASS | §25.3 (`:4864-4867`): водитель гужевой повозки (саней) при выезде на дорогу с прилегающей территории или со второстепенной дороги в местах с ограниченной обзорностью должен вести животное под уздцы. |
+| `horse.daylight-right-edge` | PASS | §25.4 (`:4868-4874`): животных перегоняют, как правило, в светлое время суток; погонщики направляют их как можно ближе к правому краю дороги; каждое животное не оборудуешь внешними световыми приборами и световозвращающими элементами. |
+| `horse.railway-crossing` | PASS | §25.5 (`:4875-4881`): при прогоне через железнодорожные пути стадо делится на группы такой численности, чтобы с учётом количества погонщиков был обеспечен безопасный прогон каждой группы; это позволяет временно прекратить прогон при появлении поезда и возобновить его после прохода. |
+| `horse.bans` | PASS after wording check | §25.6 (`:4882-4890`): запрещено оставлять животных на дороге без надзора; прогонять животных через железнодорожные пути и дороги вне специально отведённых мест, а также в тёмное время суток и в условиях недостаточной видимости (кроме прогонов скота на разных уровнях); вести животных по дороге с асфальто- и цементобетонным покрытием при наличии иных путей. |
+
+Recount after this batch: **164 of 198 clauses taught (83%)**, chapter 25 now 6/6 (was 0/6). Chapter 25
+prints no figures, so the six scenes were compared against the clause text rather than a photograph
+(`.scratch/refs/pdd-fingers-p148.png` … `p149.png`): the herdsman group was shifted to centre the ink, the night
+animals were made white so they stay visible on the dark road under the red cross. Clause numbers are named in
+words, so the appendix tally is unchanged (signs 12, markings 5); mapping keys `25.1`–`25.6` are plain numeric
+keys.

@@ -36,6 +36,7 @@ import {
 } from "./l23-cargo-and-training";
 import { items as l24Items, lesson as l24Lesson } from "./l24-bicycles";
 import { items as l25Items, lesson as l25Lesson } from "./l25-mopeds-sim";
+import { items as l26Items, lesson as l26Lesson } from "./l26-horse-vehicles";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
 export const lessons: Lesson[] = [
@@ -64,6 +65,7 @@ export const lessons: Lesson[] = [
   l23Lesson,
   l24Lesson,
   l25Lesson,
+  l26Lesson,
 ];
 export const items: Item[] = [
   ...l1Items,
@@ -91,4 +93,5 @@ export const items: Item[] = [
   ...l23Items,
   ...l24Items,
   ...l25Items,
+  ...l26Items,
 ];

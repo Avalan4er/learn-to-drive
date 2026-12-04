@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img">
+  <title>Погонщик направляет животных как можно ближе к правому краю дороги</title>
+  <rect width="320" height="200" fill="#EDEAE4" />
+  <rect x="0" y="70" width="320" height="60" fill="#7C838C" />
+  <line x1="0" y1="100" x2="320" y2="100" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="16 14" />
+  <circle cx="126" cy="112" r="4" fill="#1B1F23" />
+  <rect x="122" y="116" width="8" height="12" rx="3" fill="#1B1F23" />
+  <rect x="142" y="116" width="20" height="8" rx="4" fill="#1B1F23" />
+  <circle cx="164" cy="116" r="3" fill="#1B1F23" />
+  <rect x="174" y="116" width="20" height="8" rx="4" fill="#1B1F23" />
+  <circle cx="196" cy="116" r="3" fill="#1B1F23" />
+</svg>
