@@ -48,4 +48,7 @@ ignored:
   средством и отдыха» now 4/4 (was 0/4), taught by `l28-driving-hours` in theme «Документы и обязанности».
 - After batch 29 (2026-12-05): 176 of 198 clauses (89%) — chapter 1 «Общие положения» now 6/6 (was 1/6),
   taught by `l29-terms` in the new theme «Правила и термины».
+- After batch 30 (2026-12-05): 182 of 198 clauses (92%) — chapter 2 «Общие обязанности водителей» now 18/18
+  (was 12/18), the six gaps taught by `l30-driver-duties`; the 2.3.2/2.3.3 coverage entries were corrected
+  in the same batch.
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

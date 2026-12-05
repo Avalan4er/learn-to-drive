@@ -860,6 +860,8 @@ Owner decision 2026-11-30: coverage goes to 100% of действующих claus
 
 **Dependencies:** 33o. **Scope:** M.
 
+**Status:** done 2026-12-05 — chapter 2 taught 18/18 (was 12/18), total coverage 182/198 действующих clauses (92%); 8 items in theme `documents`, order 30, no new assets (six reused licensed scenes); fresh-context reviewer returned 1 major + 1 minor + 2 nits: the 2.3 condensation rewritten, the dangling trailer phrase fixed, patrol prompts state the permanent-patrol condition, and the pre-existing wrong 2.3.2/2.3.3 coverage entries repointed at the new `doc.med-exam`/`doc.provide-vehicle` items (`docs/content/reviews/batch30.md`).
+
 ### Task 33q: Lesson «Светофор и регулировщик: что осталось» (ПДД 6 + 7 gaps)
 
 **Description:** items for the untaught clauses of chapter 6 (6 clauses) plus the remaining clause of chapter 7. Theme `lights`, `order` 31.
