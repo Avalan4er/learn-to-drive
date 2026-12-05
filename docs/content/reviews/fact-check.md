@@ -487,3 +487,19 @@ map entries for 2.3.2 and 2.3.3 were corrected in this batch (they had pointed a
 and `insp.exit-car`, which do not teach examinations or vehicle provision). No new assets: six scenario
 forms reuse licensed scenes (`officer-car`, `hrs-truck-motorway`, `document-check`, `accident-scene`) with
 the alts of the lessons that already ship them, re-verified against the SVG geometry by the reviewer.
+
+## Lesson 31 - `l31-light-signals` (author-checked, gap batch 33q)
+
+| item | verdict | source |
+|---|---|---|
+| `light.signal-colors` | PASS | §6.1 (`pdd-fingers.txt:2112-2134`): зелёный, жёлтый, красный и бело-лунный сигналы; круглые, стрелки, силуэт пешехода/велосипеда, X-образные; транспортные и пешеходные светофоры; X-образные — для регулирования по полосам. |
+| `light.sound-for-blind` | PASS | §6.6 (`:2240-2245`): звуковой сигнал для незрячих пешеходов включается на время зелёного сигнала. |
+| `light.tram-t-shape` | PASS | §6.8 (`:2290-2325`): бело-лунные сигналы в виде буквы «Т» для трамваев и маршрутных ТС; нижний + один/несколько верхних; три верхних — запрещено; остальные ТС — обычные светофоры; маршрутное уступает трамваю. |
+| `light.railway-blink-white` | PASS | §6.9 (`:2326-2342`): мигающий бело-лунный на переезде разрешает движение (значение зелёного); при выключенных сигналах — движение при отсутствии поезда в видимости. |
+| `light.whistle` | PASS | §6.12 (`:2393-2394`): дополнительный сигнал свистком — привлечь внимание участников движения. |
+| `light.railway-sound-red` | PASS | §6.16 (`:2451-2456`): на переезде с красным мигающим может подаваться звуковой сигнал дополнительно о запрещении движения. |
+| `tow.sign-on-towed` | PASS | §7.3 (`:2530-2537`): при отсутствии/неисправности аварийной сигнализации на буксируемом механическом ТС на его задней части закрепляется знак аварийной остановки. |
+
+Recount after this batch: **189 of 198 clauses taught (95%)**, chapters 6 and 7 now 16/16 and 3/3. No new
+assets: seven scenario forms reuse licensed scenes with the alts of the lessons that already ship them,
+re-verified against the SVG geometry by the reviewer.

@@ -51,4 +51,7 @@ ignored:
 - After batch 30 (2026-12-05): 182 of 198 clauses (92%) — chapter 2 «Общие обязанности водителей» now 18/18
   (was 12/18), the six gaps taught by `l30-driver-duties`; the 2.3.2/2.3.3 coverage entries were corrected
   in the same batch.
+- After batch 31 (2026-12-05): 189 of 198 clauses (95%) — chapter 6 «Сигналы светофора и регулировщика» now
+  16/16 (was 10/16) and chapter 7 «Применение аварийной сигнализации» now 3/3 (was 2/3), taught by
+  `l31-light-signals`.
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

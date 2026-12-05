@@ -872,6 +872,8 @@ Owner decision 2026-11-30: coverage goes to 100% of действующих claus
 
 **Dependencies:** 33p. **Scope:** M.
 
+**Status:** done 2026-12-05 — chapters 6 and 7 taught 16/16 and 3/3 (were 10/16 and 2/3), total coverage 189/198 действующих clauses (95%); 7 items in theme `lights`, order 31, no new assets (seven reused licensed scenes); fresh-context reviewer returned 1 major + 2 minor + 3 nits: the tow-scenario prompt rewritten as a hypothetical, the broken distractor and the two scene-assertion prompts fixed, «Х-образные» unified to Cyrillic, and the regulator raised-hand gesture recorded as incidental to the 6.12 question (`docs/content/reviews/batch31.md`).
+
 ### Task 33r: Lesson «Остановка и стоянка: что осталось» (ПДД 12 gaps)
 
 **Description:** items for the untaught clauses of chapter 12 (2 clauses). Theme `maneuvers`, `order` 32.
