@@ -4,7 +4,7 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 
 ## Commands
 
-- `npm run lint` (Biome — markdown and `.opencode`/`literature` are excluded), `npx tsc --noEmit`, `npm test`, `npm run test:coverage`.
+- `npm run lint` (Biome check; `npm run format` writes fixes), `npx tsc --noEmit`, `npm test`, `npm run test:coverage`. Biome excludes all `*.md`, build output dirs (`dist`, `coverage`, `playwright-report`, `test-results`, `.features-gen`), and tooling folders (`.opencode`, `.venv-tools`, `literature`, `.scratch`).
 - `npm run test:coverage` fails below 90% branch coverage for `src/domain` and `src/storage` (thresholds in `vitest.config.ts`).
 - `npm run coverage:content` counts ПДД clause/sign/marking coverage in `src/content/lessons` against the gitignored `literature/extract/pdd-fingers.txt`; full report lands in `.scratch/coverage-report.txt`.
 - `npm run e2e` = build → `bddgen` → Playwright against `npm run preview` (`localhost:4173/learn-to-drive/`). Single scenario: `npx bddgen && npx playwright test <file> -g "<scenario>"`. Playwright owns port 4173 — kill any preview server started manually first.
@@ -19,6 +19,7 @@ Offline PWA teaching Russian driving rules (ПДД). Russian UI and content. `lo
 - Design tokens follow the Console theme (`docs/design/screens.md`): amber = the person (streak, primary control, current nav), cool blue = the instrument (readings, counts, progress fill). Fonts are self-hosted in `public/fonts/` (IBM Plex Sans + JetBrains Mono, latin + Cyrillic) — never load fonts from a CDN, the offline PWA would lose them.
 - `tsconfig.json` excludes `tests/e2e` and `tests/visual`: Playwright files are run, not type-checked.
 - `index.html` must stay at the repo root — Vite requires `<root>/index.html` as the build entry.
+- `tasks/` holds the completed MVP plan (`tasks/plan.md`) and the content-extraction task doc — history, not current instructions.
 
 ## Content batches
 
