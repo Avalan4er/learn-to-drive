@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
-import { contentVersion, items, lessons } from "../../src/content/index";
+import { contentVersion, items } from "../../src/content/index";
 import type { Question } from "../../src/domain/session";
 import { strings } from "../../src/strings";
 import { Session } from "../../src/ui/screens/Session";
@@ -167,25 +167,15 @@ test("the report link prefills a GitHub issue with the question data", () => {
   const first = questions[0]!;
   const item = items.find((entry) => entry.id === first.itemId);
   const form = item?.forms.find((entry) => entry.id === first.formId);
-  const lesson = lessons.find((entry) => entry.id === item?.lessonId);
   expect(item).toBeDefined();
   expect(form).toBeDefined();
-  expect(lesson).toBeDefined();
 
   const title = url.searchParams.get("title") ?? "";
   const body = url.searchParams.get("body") ?? "";
   expect(title).toContain(item!.id);
-  expect(body).toContain(item!.lessonId);
-  expect(body).toContain(lesson!.title);
-  expect(body).toContain(item!.id);
-  expect(body).toContain(item!.concept);
-  expect(body).toContain(form!.prompt);
-  for (const option of form!.options) {
-    expect(body).toContain(option.text ?? option.alt ?? "");
-  }
-  expect(body).toContain(`Правильный ответ: ${form!.answerId}`);
-  if (form!.imageAlt !== undefined) {
-    expect(body).toContain(form!.imageAlt);
-  }
-  expect(body).toContain(contentVersion);
+  expect(body).toContain(`id: ${item!.lessonId} -> ${form!.id}`);
+  expect(body).toContain(`content ver: ${contentVersion}`);
+  expect(body).toContain("Опишите проблему:");
+  // The whole link becomes GitHub's `return_to`; long ones fail its sign-in.
+  expect(body.length).toBeLessThan(1000);
 });
