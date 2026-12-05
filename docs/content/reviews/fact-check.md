@@ -438,3 +438,17 @@ lane is drawn as a dark body with a white outline under a widened cross, the tec
 divider band, the forced stop shows hazard dots and a warning triangle, and the sign plate is a blue rectangle
 with a white car seen from the front (ink centred). The sign plate adds one honestly drawn sign
 (asset-drawn signs 12 → 13); clause numbers are named in words, so the markings tally is unchanged (5).
+
+## Lesson 28 - `l28-driving-hours` (author-checked, gap batch 33n)
+
+| item | verdict | source |
+|---|---|---|
+| `hours.break-45` | PASS | §26.1 (`pdd-fingers.txt:4893-4904`): не позднее 4 часов 30 минут времени управления — перерыв не менее 45 минут; перерыв делится на части, первая не менее 15 минут, последняя не менее 30 минут. |
+| `hours.daily-limit` | PASS | §26.2 (`:4905-4912`): 9 часов в течение периода, не превышающего 24 часов, с момента завершения ежедневного или еженедельного отдыха; увеличение до 10 часов не более 2 раз в календарную неделю. |
+| `hours.week-and-fortnight` | PASS | §26.2 (`:4911-4912`): 56 часов в календарную неделю, 90 часов в течение 2 календарных недель. |
+| `hours.daily-rest` | PASS | §26.3 (`:4913-4930`): непрерывный отдых не менее 11 часов в течение периода, не превышающего 24 часов; сокращение до 9 часов не более 3 раз в течение периода между двумя последовательными периодами еженедельного отдыха. |
+| `hours.weekly-rest` | PASS | §26.3 (`:4931-4945`): непрерывный отдых не менее 45 часов, начинающийся не позднее окончания шести 24-часовых периодов с момента завершения еженедельного отдыха; сокращение до 24 часов не более одного раза в течение 2 подряд календарных недель. |
+| `hours.extension-and-scope` | PASS | §26.4 (`:4946-4959`) и Примечание (`:4960-4975`): увеличение периода управления не более чем на 1 час (случай 26.1) и на 2 часа (абзац второй пункта 26.2 — суточный лимит); раздел применяется к грузовым автомобилям массой более 3500 кг, автобусам и самозанятым перевозчикам такси; по требованию должностных лиц федерального контроля — доступ к тахографу и карте водителя. |
+
+Recount after this batch: **171 of 198 clauses taught (86%)**, chapter 26 now 4/4 (was 0/4). Chapter 26 prints
+no figures; the two scenes follow the batch-27 motorway template and were compared with the clause text.

@@ -44,4 +44,6 @@ ignored:
   taught by `l26-horse-vehicles` in the same theme.
 - After batch 27 (2026-12-05): 167 of 198 clauses (84%) — chapter 16 «Движение по автомагистралям» now 3/3
   (was 0/3), taught by `l27-highways` in theme «Скорость и дистанция».
+- After batch 28 (2026-12-05): 171 of 198 clauses (86%) — chapter 26 «Нормы времени управления транспортным
+  средством и отдыха» now 4/4 (was 0/4), taught by `l28-driving-hours` in theme «Документы и обязанности».
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

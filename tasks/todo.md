@@ -825,6 +825,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33m. **Scope:** M.
 **Files:** `src/content/lessons/l28-driving-hours.ts`, assets, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch28.md`.
 
+**Status:** done 2026-12-05 — chapter 26 taught 4/4 (was 0/4), total coverage 171/198 действующих clauses (86%); 6 items in theme `documents`, order 28, 2 new scenes compared with the clause text since chapter 26 prints no figures; fresh-context reviewer returned 0 blocking + 1 minor finding, fixed in this batch, 1 nit recorded (`docs/content/reviews/batch28.md`).
+
 ### Checkpoint C12 (after 33k–33n)
 
 - [ ] Every chapter has lessons or a written deferral in `docs/content/reviews/deferrals.md`.
