@@ -812,6 +812,8 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 **Dependencies:** 33l. **Scope:** M.
 **Files:** `src/content/lessons/l27-highways.ts`, `src/content/assets/{scenes,signs}/…`, `src/content/lessons/index.ts`, `src/content/version.ts`, `src/content/assets/LICENSE.md`, `docs/content/reviews/batch27.md`.
 
+**Status:** done 2026-12-05 — chapter 16 taught 3/3 (was 0/3), total coverage 167/198 действующих clauses (84%); 6 items in theme `speed`, order 27, 5 scenes plus the sign plate compared with рис. 146–150; fresh-context reviewer returned 0 blocking + 5 minor findings, all fixed or recorded in this batch (`docs/content/reviews/batch27.md`).
+
 ### Task 33n: Lesson «Нормы времени управления» (ПДД 26)
 
 **Description:** 6 items: тафограф on which ТС, режим труда и отдыха, записи and their storage, запреты для водителей грузовиков и автобусов. Theme `documents`, `order` 28.

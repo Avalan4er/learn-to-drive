@@ -42,4 +42,6 @@ ignored:
   `l25-mopeds-sim` in the new theme «Другие участники движения».
 - After batch 26 (2026-12-05): 164 of 198 clauses (83%) — chapter 25 «Гужевые повозки» now 6/6 (was 0/6),
   taught by `l26-horse-vehicles` in the same theme.
+- After batch 27 (2026-12-05): 167 of 198 clauses (84%) — chapter 16 «Движение по автомагистралям» now 3/3
+  (was 0/3), taught by `l27-highways` in theme «Скорость и дистанция».
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

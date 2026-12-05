@@ -309,6 +309,9 @@ const taught = {
   25.4: "horse.daylight-right-edge",
   25.5: "horse.railway-crossing",
   25.6: "horse.bans",
+  16.1: "hw.who-forbidden; hw.trucks-second-lane; hw.stopping-and-gaps; hw.reversing-and-training",
+  16.2: "hw.forced-stop",
+  16.3: "hw.road-for-cars",
 };
 
 const rows = [];

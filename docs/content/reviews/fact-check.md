@@ -420,3 +420,21 @@ prints no figures, so the six scenes were compared against the clause text rathe
 animals were made white so they stay visible on the dark road under the red cross. Clause numbers are named in
 words, so the appendix tally is unchanged (signs 12, markings 5); mapping keys `25.1`–`25.6` are plain numeric
 keys.
+
+## Lesson 27 - `l27-highways` (author-checked, gap batch 33m)
+
+| item | verdict | source |
+|---|---|---|
+| `hw.who-forbidden` | PASS | §16.1 (`pdd-fingers.txt:3941-3947`): на автомагистралях запрещается движение пешеходов, лиц на СИМ, домашних животных, велосипедов, мопедов, тракторов и самоходных машин, иных ТС, скорость которых по технической характеристике или состоянию менее 40 км/ч. |
+| `hw.trucks-second-lane` | PASS | §16.1 (`:3948-3952`): движение грузовых автомобилей с разрешённой максимальной массой более 3,5 т далее второй полосы (рис. 146). |
+| `hw.stopping-and-gaps` | PASS | §16.1 (`:3953-3957`, `:3972-3978`): остановка вне специальных площадок для стоянки; разворот и въезд в технологические разрывы разделительной полосы; разрывы — для транспорта, обслуживающего и ремонтирующего дорогу, и для оперативных служб. |
+| `hw.reversing-and-training` | PASS | §16.1 (`:3964`, `:3979`): движение задним ходом (рис. 148); обучение вождению на автомагистралях запрещено. |
+| `hw.forced-stop` | PASS | §16.2 (`:3980-3987`, `:3989-3996`): при вынужденной остановке на проезжей части водитель обозначает ТС по требованиям раздела 7 и принимает меры, чтобы вывести его на полосу правее линии, обозначающей край проезжей части (рис. 149). |
+| `hw.road-for-cars` | PASS | §16.3 (`:3997-4011`): требования раздела распространяются также на дороги, обозначенные знаком «Дорога для автомобилей» (рис. 150); меньший скоростной режим, возможное отсутствие разделительной полосы и развязок в разных уровнях, отсутствие обязательного статуса главной дороги. Числовые скорости в экстракте утрачены, поэтому в уроке оставлено сравнение «меньший скоростной режим». |
+
+Recount after this batch: **167 of 198 clauses taught (84%)**, chapter 16 now 3/3 (was 0/3). Assets compared
+with рис. 146–150 rendered into `.scratch/refs/pdd-fingers-p124.png` … `p127.png`: the truck beyond the second
+lane is drawn as a dark body with a white outline under a widened cross, the technological gap breaks the
+divider band, the forced stop shows hazard dots and a warning triangle, and the sign plate is a blue rectangle
+with a white car seen from the front (ink centred). The sign plate adds one honestly drawn sign
+(asset-drawn signs 12 → 13); clause numbers are named in words, so the markings tally is unchanged (5).
