@@ -46,4 +46,6 @@ ignored:
   (was 0/3), taught by `l27-highways` in theme «Скорость и дистанция».
 - After batch 28 (2026-12-05): 171 of 198 clauses (86%) — chapter 26 «Нормы времени управления транспортным
   средством и отдыха» now 4/4 (was 0/4), taught by `l28-driving-hours` in theme «Документы и обязанности».
+- After batch 29 (2026-12-05): 176 of 198 clauses (89%) — chapter 1 «Общие положения» now 6/6 (was 1/6),
+  taught by `l29-terms` in the new theme «Правила и термины».
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

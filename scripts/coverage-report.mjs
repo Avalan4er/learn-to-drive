@@ -145,7 +145,12 @@ const signPrefixes = [1, 2, 3, 4, 5, 6, 7].map(
 
 // --- taught clauses (item -> clause) ---
 const taught = {
-  1.2: "park.term-stop-stand; inter.yard-not-crossing",
+  1.1: "terms.what-rules-establish",
+  1.2: "park.term-stop-stand; inter.yard-not-crossing; terms.stop-vs-park",
+  1.3: "terms.participants-know",
+  1.4: "terms.right-hand",
+  1.5: "terms.no-danger",
+  1.6: "terms.liability",
   2.1: "doc.registration-and-trailer",
   "2.1.1": "doc.licence-on-demand",
   "2.1.2": "doc.registration-and-trailer",

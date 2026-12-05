@@ -32,9 +32,9 @@ function refsOf(item: Item): ImageRef[] {
 }
 
 describe("themes", () => {
-  test("the eleven spec themes exist in order", () => {
+  test("the twelve spec themes exist in order", () => {
     expect(themes.map((t) => t.order)).toEqual([
-      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
     ]);
     expect(new Set(themes.map((t) => t.id)).size).toBe(themes.length);
     for (const theme of themes) {

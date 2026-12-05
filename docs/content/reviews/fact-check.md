@@ -452,3 +452,19 @@ with a white car seen from the front (ink centred). The sign plate adds one hone
 
 Recount after this batch: **171 of 198 clauses taught (86%)**, chapter 26 now 4/4 (was 0/4). Chapter 26 prints
 no figures; the two scenes follow the batch-27 motorway template and were compared with the clause text.
+
+## Lesson 29 - `l29-terms` (author-checked, gap batch 33o)
+
+| item | verdict | source |
+|---|---|---|
+| `terms.what-rules-establish` | PASS | §1.1 (`pdd-fingers.txt:76-80`): Правила устанавливают единый порядок дорожного движения; другие нормативные акты основываются на ПДД и не противоречат им. |
+| `terms.participants-know` | PASS | §1.3 (`:990-995`): знать и соблюдать требования Правил, сигналов светофора, знаков и разметки; выполнять распоряжения регулировщика в пределах предоставленных ему прав. |
+| `terms.right-hand` | PASS | §1.4 (`:996-997`): на дорогах установлено правостороннее движение. |
+| `terms.no-danger` | PASS | §1.5 (`:1014-1027`): не создавать опасности и не причинять вреда; запреты повреждать покрытие, самовольно ставить средства организации движения, оставлять помехи; лицо, создавшее помеху, устраняет её или информирует участников и сообщает в полицию. |
+| `terms.liability` | PASS | §1.6 (`:1030-1031`): нарушившие Правила лица несут ответственность в соответствии с действующим законодательством. |
+| `terms.stop-vs-park` | PASS | §1.2 (`:586-590`, `:654-660`, `:915-918`): остановка — до 5 минут, либо больше для посадки/высадки/загрузки/разгрузки; стоянка — более 5 минут по другим причинам; перекрёсток — пересечение, примыкание или разветвление на одном уровне, выезды с прилегающих территорий не перекрёстки. |
+
+Recount after this batch: **176 of 198 clauses taught (89%)**, chapter 1 now 6/6 (was 1/6). No new assets:
+six scenario forms reuse licensed scenes (`sign-side`, `regulator`, `night-meeting`, `accident-objects`,
+`officer-car`, `yard-exit`) with the alts of the lessons that already ship them, re-verified against the SVG
+geometry by the reviewer.

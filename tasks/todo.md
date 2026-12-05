@@ -848,6 +848,8 @@ Owner decision 2026-11-30: coverage goes to 100% of действующих claus
 **Dependencies:** 33n. **Scope:** M.
 **Files:** `src/content/themes.ts`, `src/content/lessons/l29-terms.ts`, `src/strings.ts` if theme copy appears there, assets, `src/content/lessons/index.ts`, `src/content/version.ts`, `docs/content/reviews/batch29.md`.
 
+**Status:** done 2026-12-05 — chapter 1 taught 6/6 (was 1/6), total coverage 176/198 действующих clauses (89%); 6 items in the new theme `rules` (order 12), lesson order 29, no new assets (six reused licensed scenes, alts re-verified against the SVGs); fresh-context reviewer returned 0 blocking + 1 minor finding, fixed in this batch, 1 nit recorded (`docs/content/reviews/batch29.md`).
+
 ### Task 33p: Lesson «Обязанности водителей: что осталось» (ПДД 2 gaps)
 
 **Description:** 6 items for the clauses of chapter 2 not taught yet (check `npm run coverage:content` chapter 2 list before authoring). Theme `documents`, `order` 30.
