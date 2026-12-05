@@ -7,6 +7,7 @@ import { pickForm } from "../../domain/srs";
 import type { ItemId } from "../../domain/types";
 import { strings } from "../../strings";
 import { assetUrl } from "../assets";
+import { buildReportUrl } from "../report-issue";
 
 const formsById = new Map<string, { item: Item; form: Form }>(
   items.flatMap((item) =>
@@ -117,6 +118,14 @@ export function Session({
       <p id={promptId} className="prompt">
         {form.prompt}
       </p>
+      <a
+        className="report-link"
+        href={buildReportUrl(item, form)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {strings.session.reportIssue}
+      </a>
       {picked === null ? (
         <fieldset
           ref={optionsRef}

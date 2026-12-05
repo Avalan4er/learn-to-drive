@@ -923,17 +923,19 @@ Owner decision 2026-11-30: coverage goes to 100% of действующих claus
 Body carries: lesson id + title, item id + concept, the prompt, all option texts, the stored `answerId`, `imageAlt` when the form has an image, and `contentVersion`.
 
 **Acceptance:**
-- [ ] Link present on the question screen, real `<a>` with visible focus and a Russian label in `src/strings.ts`; axe audit stays violation-free.
-- [ ] Prefilled title/body contain the ids and texts above (asserted on the rendered `href` in `tests/ui/Session.test.tsx`).
+- [x] Link present on the question screen, real `<a>` with visible focus and a Russian label in `src/strings.ts`; axe audit stays violation-free.
+- [x] Prefilled title/body contain the ids and texts above (asserted on the rendered `href` in `tests/ui/Session.test.tsx`).
 - [ ] `content-bug` label created in the repo (GitHub ignores unknown labels).
 
 **Verify:** unit test on the href; `npm run e2e` (accessibility scenario); manual click-through to a draft issue.
 
 **Dependencies:** 16, 30.
 
-**Files:** `src/ui/screens/Session.tsx`, `src/strings.ts`, `tests/ui/Session.test.tsx`.
+**Files:** `src/ui/screens/Session.tsx`, `src/strings.ts`, `tests/ui/Session.test.tsx`, `src/ui/report-issue.ts`, `src/index.css`.
 
 **Scope:** S.
+
+**Status:** done 2026-12-05 (code) — `buildReportUrl` in `src/ui/report-issue.ts` builds the prefilled `issues/new` link (labels=content-bug; body carries lesson id+title, item id+concept, prompt, all option texts, answerId, imageAlt and contentVersion); a quiet `<a>` sits under every question prompt with a Russian label and a 24px focus ring; href asserted in `tests/ui/Session.test.tsx`; lint/tsc/97 unit tests and the e2e axe audit green, session visual baselines re-captured. **Remaining manual step:** create the `content-bug` label in GitHub (Settings → Labels → New label) — `gh` is not installed here and the link degrades gracefully without it (GitHub drops unknown labels).
 
 ## Final Definition of Done
 

@@ -39,6 +39,7 @@ export const strings = {
     exitTitle: "Сохранить текущий прогресс и выйти?",
     exitConfirm: "Выйти",
     exitCancel: "Продолжить",
+    reportIssue: "Сообщить об ошибке",
   },
   summary: {
     done: (correct: number, wrong: number) =>
