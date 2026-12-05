@@ -276,6 +276,8 @@ const taught = {
   15.4: "rail.stop-place",
   15.5: "rail.stranded",
   17.1: "speed.living-zone-20",
+  17.2: "speed.no-through-traffic; speed.no-engine-parking; speed.heavy-vehicle-parking",
+  17.3: "speed.exit-yield",
   17.4: "speed.living-zone-20",
   18.1: "route.tram-priority",
   18.2: "route.bus-lane",

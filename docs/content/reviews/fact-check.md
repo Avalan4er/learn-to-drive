@@ -534,3 +534,18 @@ assets: five scenario forms reuse licensed scenes (`turn-left`, `tl-arrow-left`,
 reviewer; the reviewer's near-verbatim explanations were rewritten from understanding and the green-arrow
 scenario was rebuilt as a contrast question (the drawing shows a green arrow under a green main, which is
 exactly the state where §13.5 imposes no duty).
+
+## Lesson 34 - `l34-speed-gaps` (author-checked, gap batch 33t)
+
+| item | verdict | source |
+|---|---|---|
+| `speed.no-through-traffic` | PASS | §17.2 (`pdd-fingers.txt:4027-4028`): в жилой зоне запрещены сквозное движение механических транспортных средств и учебная езда. |
+| `speed.no-engine-parking` | PASS | §17.2 (`:4029`): запрещена стоянка с работающим двигателем. |
+| `speed.heavy-vehicle-parking` | PASS | §17.2 (`:4029-4032`): стоянка грузовых автомобилей с разрешённой максимальной массой более 3,5 т и автобусов — только вне специально выделенных и обозначенных знаками/разметкой мест (то есть только в таких местах). |
+| `speed.exit-yield` | PASS | §17.3 (`:4036-4039`): при выезде из жилой зоны водители и лица на СИМ уступают другим участникам дорожного движения; §17.4 (`:4040-4041`) распространяет раздел на дворовые территории. |
+
+Recount after this batch: **198 of 198 clauses taught (100%)** — Checkpoint C13 met; chapter 17 «Жилая
+зона» now 4/4 (was 2/4). No new assets: four scenario forms reuse licensed scenes (`living-zone`,
+`night-parked`, `parking-two-rows`, `yard-exit`) with the alts of the lessons that already ship them,
+re-verified against the SVG geometry by the reviewer; the reviewer's two minor findings (near-verbatim
+options, under-determined mass condition) were fixed in place.

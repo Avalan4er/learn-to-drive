@@ -60,4 +60,7 @@ ignored:
 - After batch 33 (2026-12-05): 196 of 198 clauses (99%) — chapter 13 «Проезд перекрёстков» now 14/14 (was
   9/14), the five gaps taught by `l33-intersections-gaps`; the reviewer's near-verbatim explanations were
   rewritten and the green-arrow scenario rebuilt as a contrast question in the same batch.
+- After batch 34 (2026-12-05): **198 of 198 clauses (100%)** — chapter 17 «Жилая зона» now 4/4 (was 2/4),
+  the gaps taught by `l34-speed-gaps`; Checkpoint C13 met, every chapter at 100% of its действующих
+  clauses.
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

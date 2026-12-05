@@ -47,6 +47,7 @@ import {
   items as l33Items,
   lesson as l33Lesson,
 } from "./l33-intersections-gaps";
+import { items as l34Items, lesson as l34Lesson } from "./l34-speed-gaps";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
 export const lessons: Lesson[] = [
@@ -83,6 +84,7 @@ export const lessons: Lesson[] = [
   l31Lesson,
   l32Lesson,
   l33Lesson,
+  l34Lesson,
 ];
 export const items: Item[] = [
   ...l1Items,
@@ -118,4 +120,5 @@ export const items: Item[] = [
   ...l31Items,
   ...l32Items,
   ...l33Items,
+  ...l34Items,
 ];

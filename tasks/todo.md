@@ -908,11 +908,13 @@ Owner decision 2026-11-30: coverage goes to 100% of действующих claus
 
 **Dependencies:** 33s. **Scope:** S.
 
+**Status:** done 2026-12-05 — chapter 17 taught 4/4 (was 2/4), total coverage 198/198 действующих clauses (100%), Checkpoint C13 met; 4 items in theme `speed`, order 34, no new assets (four reused licensed scenes); fresh-context reviewer returned 2 minors + 1 nit: the near-verbatim option reworded and the mass condition moved into the heavy-vehicle prompt; the scene nit judged acceptable per precedent (`docs/content/reviews/batch34.md`).
+
 ### Checkpoint C13 (after 33o–33t) — coverage 100%
 
-- [ ] `npm run coverage:content`: every chapter at 100% of its действующих clauses, total 198/198.
-- [ ] `docs/content/reviews/deferrals.md` records the repealed-clause exclusion and the appendix V2 backlog.
-- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run e2e`, `npm run visual` green; baselines re-baselined.
+- [x] `npm run coverage:content`: every chapter at 100% of its действующих clauses, total 198/198.
+- [x] `docs/content/reviews/deferrals.md` records the repealed-clause exclusion and the appendix V2 backlog.
+- [x] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run e2e`, `npm run visual` green; baselines re-baselined.
 
 ### Task 34: «Сообщить об ошибке» → prefilled GitHub issue
 
