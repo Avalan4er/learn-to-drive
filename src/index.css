@@ -65,10 +65,21 @@ body {
   background: color-mix(in oklab, var(--accent) 25%, transparent);
 }
 
+/* Full-height column so the nav sits at the bottom of the screen, not after
+   the content; border-box keeps min-height equal to the viewport. */
 .app {
-  max-width: 640px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   margin: 0 auto;
+  max-width: 640px;
+  min-height: 100dvh;
   padding: 24px 16px 32px;
+}
+
+/* Air above the nav hairline even when the column has no leftover space. */
+main {
+  margin: 0 0 24px;
 }
 
 /* Display: sentence case, weight 500, hierarchy from size and colour, never 700. */
@@ -154,11 +165,11 @@ h2 {
   height: 56px;
 }
 
-/* Hairline panel cut from the surface. */
+/* Hairline panel cut from the surface. Controls carry the 6px radius. */
 button {
   background: var(--paper-2);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-control);
   color: var(--ink-2);
   font: inherit;
   padding: 12px;
@@ -256,6 +267,17 @@ button:focus-visible {
   gap: 8px;
 }
 
+/* A sign picker reads as tiles, not as four rows with a glyph in the corner. */
+.options:has(> button > img.option-image) {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.options:has(> button > img.option-image) button {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
 /* The value must fill the track exactly: the UA default insets it by a pixel. */
 progress {
   appearance: none;
@@ -289,6 +311,15 @@ progress::-moz-progress-bar {
   color: var(--wrong);
 }
 
+/* One quiet banner: the corrupt-data notice. */
+.notice {
+  background: var(--paper-2);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-card);
+  margin: 0 0 16px;
+  padding: 12px;
+}
+
 .confirm {
   background: var(--paper-2);
   border: 1px solid var(--rule-2);
@@ -303,7 +334,7 @@ nav {
   border-top: 1px solid var(--rule);
   display: flex;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: auto;
   padding-top: 12px;
 }
 

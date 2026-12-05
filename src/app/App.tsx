@@ -99,8 +99,12 @@ function Shell() {
     <div className="app">
       {/* One main landmark; nav is the other. axe reports content outside landmarks. */}
       <main>
-        {corrupted && <p role="status">{strings.corruptNotice}</p>}
         <h1>{strings.screens[route]}</h1>
+        {corrupted && (
+          <p role="status" className="notice">
+            {strings.corruptNotice}
+          </p>
+        )}
         {route === "today" && (
           <Today
             progress={progress}
