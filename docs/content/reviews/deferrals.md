@@ -57,4 +57,7 @@ ignored:
 - After batch 32 (2026-12-05): 191 of 198 clauses (96%) — chapter 12 «Остановка и стоянка» now 8/8 (was
   6/8), the gaps taught by `l32-parking-gaps`; the reviewer's three verbatim explanations were restructured
   in the same batch.
+- After batch 33 (2026-12-05): 196 of 198 clauses (99%) — chapter 13 «Проезд перекрёстков» now 14/14 (was
+  9/14), the five gaps taught by `l33-intersections-gaps`; the reviewer's near-verbatim explanations were
+  rewritten and the green-arrow scenario rebuilt as a contrast question in the same batch.
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

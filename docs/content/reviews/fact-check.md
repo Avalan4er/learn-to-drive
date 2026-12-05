@@ -517,3 +517,20 @@ Recount after this batch: **191 of 198 clauses taught (96%)**, chapter 12 now 8/
 four scenario forms reuse licensed scenes (`parking-two-rows`, `night-parked`, `child-front-seat`) with the
 alts of the lessons that already ship them, re-verified against the SVG geometry by the reviewer; the three
 verbatim-copied explanations found by the reviewer were restructured in place.
+
+## Lesson 33 - `l33-intersections-gaps` (author-checked, gap batch 33s)
+
+| item | verdict | source |
+|---|---|---|
+| `inter.left-turn-green` | PASS | §13.4 (`pdd-fingers.txt:3631-3638`): поворот налево/разворот на зелёный — уступить встречным, едущим прямо или направо; то же между трамваями. |
+| `inter.arrow-direction` | PASS | §13.5 (`:3647-3651`): движение по стрелке доп. секции, включённой с жёлтым/красным — уступить движущимся с других направлений. |
+| `inter.tram-signal` | PASS | §13.6 (`:3659-3671`): общий сигнал трамваю и безрельсовым — преимущество трамвая независимо от направления; исключение — стрелка доп. секции с красным/жёлтым. |
+| `inter.exit-on-green` | PASS | §13.7 (`:3676-3682`): въехав на разрешающий, выехать независимо от сигнала на выезде; но при стоп-линиях перед светофорами — руководствоваться сигналами каждого. |
+| `inter.start-on-green` | PASS | §13.8 (`:3700-3704`): на разрешающий сигнал уступить завершающим проезд и пешеходам, не закончившим переход данного направления. |
+
+Recount after this batch: **196 of 198 clauses taught (99%)**, chapter 13 now 14/14 (was 9/14). No new
+assets: five scenario forms reuse licensed scenes (`turn-left`, `tl-arrow-left`, `cross-tram`, `stop-line`,
+`tl-green`) with the alts of the lessons that already ship them, re-verified against the SVG geometry by the
+reviewer; the reviewer's near-verbatim explanations were rewritten from understanding and the green-arrow
+scenario was rebuilt as a contrast question (the drawing shows a green arrow under a green main, which is
+exactly the state where §13.5 imposes no duty).

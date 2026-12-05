@@ -896,6 +896,8 @@ Owner decision 2026-11-30: coverage goes to 100% of действующих claus
 
 **Dependencies:** 33r. **Scope:** M.
 
+**Status:** done 2026-12-05 — chapter 13 taught 14/14 (was 9/14), total coverage 196/198 действующих clauses (99%); 5 items in theme `intersections`, order 33, no new assets (five reused licensed scenes); fresh-context reviewer returned 2 blockers + 4 minors + 2 nits: the five near-verbatim explanations were rewritten from understanding, the green-arrow scenario (which showed a green arrow under a green main — the state where 13.5 imposes no duty) was rebuilt as a contrast question, the four scene-assertion prompts were tied to what the drawings show, and the 13.5 text prompt now carries its yellow/red condition (`docs/content/reviews/batch33.md`).
+
 ### Task 33t: Lesson «Жилая зона: что осталось» (ПДД 17 gaps)
 
 **Description:** items for the untaught clauses of chapter 17 (2 clauses). Theme `speed`, `order` 34.
