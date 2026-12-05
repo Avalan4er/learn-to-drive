@@ -829,9 +829,9 @@ New lessons append at `order` ≥14, so the Today «Новый урок: …» e
 
 ### Checkpoint C12 (after 33k–33n)
 
-- [ ] Every chapter has lessons or a written deferral in `docs/content/reviews/deferrals.md`.
-- [ ] Coverage after 33n recorded there (~78% of the 198 действующих clauses); licenses recorded; `git ls-files literature` empty.
-- [ ] `npm test`, `npm run lint`, `npm run build`, `npm run e2e`, `npm run visual` green; `themes.png` re-baselined.
+- [x] Every chapter has lessons or a written deferral in `docs/content/reviews/deferrals.md`.
+- [x] Coverage after 33n recorded there (171 of the 198 действующих clauses, 86%); licenses recorded; `git ls-files literature` empty.
+- [x] `npm test`, `npm run lint`, `npm run build`, `npm run e2e`, `npm run visual` green; `themes.png` re-baselined.
 
 ### Tasks 33o–33t: cover the clauses left after 33n (goal 100%)
 
