@@ -943,4 +943,4 @@ Body carries: lesson id + title, item id + concept, the prompt, all option texts
 - [x] `literature/` untracked; no copied text/images.
 - [x] Deployed PWA works offline.
 - [x] Review reports and licenses recorded.
-- [ ] Human release approval.
+- [x] Human release approval. — approved 2026-12-05; 25 commits (knowledge-gap batches 33a–33t + Task 34) pushed to `origin/main` at `84ae822`, deploy workflow triggered. Post-release to-do: create the `content-bug` label in GitHub.
