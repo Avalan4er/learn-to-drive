@@ -54,4 +54,7 @@ ignored:
 - After batch 31 (2026-12-05): 189 of 198 clauses (95%) — chapter 6 «Сигналы светофора и регулировщика» now
   16/16 (was 10/16) and chapter 7 «Применение аварийной сигнализации» now 3/3 (was 2/3), taught by
   `l31-light-signals`.
+- After batch 32 (2026-12-05): 191 of 198 clauses (96%) — chapter 12 «Остановка и стоянка» now 8/8 (was
+  6/8), the gaps taught by `l32-parking-gaps`; the reviewer's three verbatim explanations were restructured
+  in the same batch.
 - Full chapter-by-chapter table: `.scratch/coverage-report.txt` (`npm run coverage:content`).

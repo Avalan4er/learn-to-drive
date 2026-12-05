@@ -503,3 +503,17 @@ the alts of the lessons that already ship them, re-verified against the SVG geom
 Recount after this batch: **189 of 198 clauses taught (95%)**, chapters 6 and 7 now 16/16 and 3/3. No new
 assets: seven scenario forms reuse licensed scenes with the alts of the lessons that already ship them,
 re-verified against the SVG geometry by the reviewer.
+
+## Lesson 32 - `l32-parking-gaps` (author-checked, gap batch 33r)
+
+| item | verdict | source |
+|---|---|---|
+| `park.door-obstacle` | PASS | §12.7 (`pdd-fingers.txt:3557-3559`): открывать двери запрещено, если это создаст помехи другим участникам дорожного движения. |
+| `park.leave-vehicle` | PASS | §12.8 (`:3560-3563`): водитель покидает место и оставляет ТС, лишь приняв меры, исключающие самопроизвольное движение или использование в его отсутствие. |
+| `park.child-under-7` | PASS | §12.8 (`:3564-3566`): оставлять на время стоянки ребёнка младше 7 лет в ТС без совершеннолетнего лица запрещено. |
+| `park.secure-parking` | PASS | §12.8 и комментарий (`:3567-3578`): заглушить двигатель и включить стояночный тормоз; дополнительно первая/задняя передача или положение паркинга; другие способы обездвиживания, например упоры. |
+
+Recount after this batch: **191 of 198 clauses taught (96%)**, chapter 12 now 8/8 (was 6/8). No new assets:
+four scenario forms reuse licensed scenes (`parking-two-rows`, `night-parked`, `child-front-seat`) with the
+alts of the lessons that already ship them, re-verified against the SVG geometry by the reviewer; the three
+verbatim-copied explanations found by the reviewer were restructured in place.

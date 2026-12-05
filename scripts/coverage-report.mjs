@@ -247,6 +247,8 @@ const taught = {
   12.4: "park.three-meters-solid; park.five-m-before-crossing",
   12.5: "park.sidewalk-cars; park.five-m-before-crossing",
   12.6: "maneuver.forced-stop-warning",
+  12.7: "park.door-obstacle",
+  12.8: "park.leave-vehicle; park.child-under-7; park.secure-parking",
   13.1: "inter.turn-pedestrians",
   13.2: "mark.waffle; inter.jam-no-entry",
   13.3: "inter.yellow-blink-crossing; light.yellow-blinking",

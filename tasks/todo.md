@@ -884,6 +884,8 @@ Owner decision 2026-11-30: coverage goes to 100% of действующих claus
 
 **Dependencies:** 33q. **Scope:** S.
 
+**Status:** done 2026-12-05 — chapter 12 taught 8/8 (was 6/8), total coverage 191/198 действующих clauses (96%); 4 items in theme `maneuvers`, order 32, no new assets (three reused licensed scenes); fresh-context reviewer returned 1 major (three verbatim-copied explanations) + 2 nits: the explanations were restructured in place, the nits recorded (`docs/content/reviews/batch32.md`).
+
 ### Task 33s: Lesson «Проезд перекрёстков: что осталось» (ПДД 13 gaps)
 
 **Description:** items for the untaught clauses of chapter 13 (5 clauses). Theme `intersections`, `order` 33.

@@ -42,6 +42,7 @@ import { items as l28Items, lesson as l28Lesson } from "./l28-driving-hours";
 import { items as l29Items, lesson as l29Lesson } from "./l29-terms";
 import { items as l30Items, lesson as l30Lesson } from "./l30-driver-duties";
 import { items as l31Items, lesson as l31Lesson } from "./l31-light-signals";
+import { items as l32Items, lesson as l32Lesson } from "./l32-parking-gaps";
 
 /** Content batches are added here; the curriculum order is set by each lesson's `order`. */
 export const lessons: Lesson[] = [
@@ -76,6 +77,7 @@ export const lessons: Lesson[] = [
   l29Lesson,
   l30Lesson,
   l31Lesson,
+  l32Lesson,
 ];
 export const items: Item[] = [
   ...l1Items,
@@ -109,4 +111,5 @@ export const items: Item[] = [
   ...l29Items,
   ...l30Items,
   ...l31Items,
+  ...l32Items,
 ];
